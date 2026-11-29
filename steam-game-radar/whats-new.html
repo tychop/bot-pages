@@ -41,12 +41,15 @@ details.grp.zero>summary .n{background:var(--panel2);color:var(--muted)}
 .gbody{padding:0 18px 18px}
 .help{color:var(--muted);font-size:14px;margin:0 0 4px}
 .cap{color:var(--dim);font-size:13px;margin:0 0 12px}
-.rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
-.row{display:flex;gap:12px;align-items:flex-start;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}
-.row .th{flex:none;width:112px;height:auto;aspect-ratio:616/353;align-self:flex-start;border-radius:8px;object-fit:cover;background:#0b0f18;display:block}
-.row .th.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px;text-align:center}
-.row .tx{min-width:0;flex:1}
-.row .t{font-weight:700;line-height:1.3}
+.rows{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}.row:hover{border-color:var(--accent);transform:translateY(-2px)}.row.plain{cursor:default}.row.plain:hover{transform:none;border-color:var(--line)}
+.row .th{display:block;width:100%;height:auto;aspect-ratio:616/353;object-fit:cover;background:#0b0f18}
+.row .th.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;text-align:center}
+.row .tx{min-width:0;padding:12px 14px 14px}
+.row.plain .tx{padding:14px}
+.row .t{font-weight:800;font-size:17px;line-height:1.3}
+.row .t a.open::after{content:"";position:absolute;inset:0;z-index:1}.row .t a.open:focus-visible{outline:none}.row .t a.open:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px;border-radius:14px}
+.row .view{display:inline-block;margin-top:6px;color:var(--accent);font-size:13px;font-weight:700}
 .row .t a{color:var(--text)}.row .t a:hover{color:var(--accent)}
 .row .m{color:var(--muted);font-size:13.5px;margin-top:3px}
 .row .m b{color:var(--text)}
@@ -55,12 +58,28 @@ details.grp.zero>summary .n{background:var(--panel2);color:var(--muted)}
 .tag.bad{background:rgba(248,113,113,.16);color:var(--bad)}
 .up{color:var(--good)}.down{color:var(--bad)}
 .more{margin-top:12px}
-.site{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.site li{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:10px 14px}
-.site time{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .empty{color:var(--muted);padding:6px 0}
 footer{color:var(--dim);font-size:13px;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:520px){.row .th{width:88px}details.grp>summary{padding:12px 14px;font-size:17px}.gbody{padding:0 14px 14px}.rows{grid-template-columns:100%}}
+@media(min-width:1700px){.rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:719px){.rows{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){details.grp>summary{padding:12px 14px;font-size:17px}.gbody{padding:0 14px 14px}}
+#dlg{position:fixed;inset:0;z-index:90;background:rgba(3,4,8,.86);display:none;align-items:flex-start;justify-content:center;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3vh 16px}#dlg.open{display:flex}
+.dlg-box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:880px;width:100%;min-width:0;padding:0 0 24px;overflow:hidden}
+.dlg-x{position:absolute;top:12px;right:12px;z-index:2;background:rgba(7,9,15,.78);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:26px;line-height:1;width:44px;height:44px;padding:0;cursor:pointer}
+.dhero{display:block;width:100%;height:auto;aspect-ratio:616/353;object-fit:cover;background:#0b0f18}
+.dpad{padding:18px 24px 0}.dpad h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.dsub{color:var(--muted);margin:0 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:800;font-size:16px;text-decoration:none!important;text-align:center}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#04121a}
+.hint{color:var(--dim);font-size:13px;margin:0 0 14px}
+.dpad h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.ctx{margin:0;padding:0;list-style:none;display:grid;gap:8px}.ctx li{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:10px 14px}.ctx li strong{display:block}.ctx .m{color:var(--muted);font-size:14px}.ctx .m b{color:var(--text)}.ctx .m s{color:var(--dim)}
+.why{color:#c9d0e2;margin:0}
+.facts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin:0}.facts div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}.facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}.facts dd{margin:2px 0 0;font-weight:600}
+.shotgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.shotgrid a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.shotgrid img{display:block;width:100%;height:auto;aspect-ratio:600/338;object-fit:cover;background:#0b0f18}
+.loadnote{color:var(--muted)}
+@media(max-width:520px){.dpad{padding:16px 16px 0}.btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -83,6 +102,7 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 60px;border-top:1px solid 
   <div id="groups"></div>
   <footer>Prices are EUR from the Netherlands Steam store. Each update is compared with the previous published snapshot of this radar. Rows show the real values from both updates; groups list the most-reviewed rows (the real total is always shown). Sort rows only re-orders the rows already shown.</footer>
 </main>
+<div id="dlg" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dlg-title"><div class="dlg-box"><button class="dlg-x" type="button" aria-label="Close details">×</button><div id="dlg-body"></div></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,10 +145,14 @@ function sorted(g,mode){
  const key=mode==='chg'?chg:pop;
  return rows.sort((a,b)=>cmp(key(a),key(b))||cmp(pop(a),pop(b)));
 }
+const DIMS=a=>/header\.jpg$/.test(a)?[460,215]:[616,353];
+const href=id=>`#${CUR.date}/g/${id}`;
 function rowHtml(id,o){
- if(id==='genres')return `<div class="row"><div class="tx"><div class="t">${esc(o.label)}</div><div class="m"><b>${num(o.count)}</b> games${o.leadId?` · most reviewed: <a class="gl" data-appid="${o.leadId}" href="${store(o.leadId)}" target="_blank" rel="noopener">${esc(o.leadName)}</a>`:''}</div></div></div>`;
- const img=o.art?`<img class="th" src="${esc(artUrl(o.id,o.art))}" alt="" loading="lazy" decoding="async" width="616" height="353">`:'<div class="th none">no art</div>';
- return `<div class="row">${img}<div class="tx"><div class="t"><a class="gl" data-appid="${o.id}" href="${store(o.id)}" target="_blank" rel="noopener" title="Open ${esc(o.name)} in Steam">${esc(o.name)}</a></div><div class="m">${META[id](o)}</div></div></div>`;
+ if(id==='genres')return `<div class="row plain"><div class="tx"><div class="t">${esc(o.label)}</div><div class="m"><b>${num(o.count)}</b> games${o.leadId?` · most reviewed: <a class="open" data-appid="${o.leadId}" href="${href(o.leadId)}">${esc(o.leadName)}</a>`:''}</div></div></div>`;
+ let img;
+ if(o.art){const [w,h]=DIMS(o.art);img=`<img class="th" src="${esc(artUrl(o.id,o.art))}" alt="" loading="lazy" decoding="async" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}">`;}
+ else img='<div class="th none">No image available</div>';
+ return `<article class="row">${img}<div class="tx"><div class="t"><a class="open" data-appid="${o.id}" href="${href(o.id)}">${esc(o.name)}</a></div><div class="m">${META[id](o)}</div><span class="view">View details →</span></div></article>`;
 }
 function groupHtml(g,mode,open){
  const list=sorted(g,mode),n=Math.min(shown[g.id]||PAGE,list.length);
@@ -136,19 +160,14 @@ function groupHtml(g,mode,open){
  const body=g.total?`<p class="help">${esc(g.help)}</p>${cap}<div class="rows">${list.slice(0,n).map(o=>rowHtml(g.id,o)).join('')}</div>${n<list.length?`<button class="more" type="button" data-more="${g.id}">Show ${Math.min(PAGE,list.length-n)} more (${num(list.length-n)} left)</button>`:''}`:`<p class="help">${esc(g.help)}</p><p class="empty">None in this update.</p>`;
  return `<details class="grp${g.total?'':' zero'}" id="grp-${g.id}"${open?' open':''}><summary>${esc(g.title)} <span class="n">${num(g.total)}</span></summary><div class="gbody">${body}</div></details>`;
 }
-function siteHtml(u,open){
- const items=u.site.length?`<ul class="site">${u.site.map(s=>`<li><time datetime="${esc(s.date)}">${day(s.date)}</time>${esc(s.text)}</li>`).join('')}</ul>`:'<p class="empty">No site changes listed for this update.</p>';
- return `<details class="grp${u.site.length?'':' zero'}" id="grp-site"${open?' open':''}><summary>Site &amp; UI changes <span class="n">${u.site.length}</span></summary><div class="gbody">${items}</div></details>`;
-}
 function render(){
  const u=CUR,mode=$('u-sort').value,open=new Set();
  document.querySelectorAll('#groups details[open]').forEach(d=>open.add(d.id));
  const first=!document.querySelector('#groups details');
  const filled=u.groups.filter(g=>g.total);
  filled.slice(0,3).forEach(g=>first&&open.add('grp-'+g.id));
- if(first)open.add('grp-site');
- $('groups').innerHTML=(u.baseline?'':u.groups.map(g=>groupHtml(g,mode,open.has('grp-'+g.id))).join(''))+siteHtml(u,open.has('grp-site'));
- $('chips').innerHTML=(u.baseline?[]:filled).map(g=>`<button type="button" data-jump="grp-${g.id}">${esc(g.title)}<b>${num(g.total)}</b></button>`).join('')+(u.site.length?`<button type="button" data-jump="grp-site">Site &amp; UI<b>${u.site.length}</b></button>`:'');
+ $('groups').innerHTML=(u.baseline?'':u.groups.map(g=>groupHtml(g,mode,open.has('grp-'+g.id))).join(''));
+ $('chips').innerHTML=(u.baseline?[]:filled).map(g=>`<button type="button" data-jump="grp-${g.id}">${esc(g.title)}<b>${num(g.total)}</b></button>`).join('');
  const diff=u.prevN==null?'':` (${u.n>=u.prevN?'+':'−'}${num(Math.abs(u.n-u.prevN))} compared with the previous update)`;
  $('sub').textContent=u.baseline?`${day(u.date)} · first snapshot: ${num(u.n)} games on the radar. There is no earlier update to compare with yet; the next update will show what changed.`:`${day(u.date)} update compared with ${day(u.since)}: ${num(u.n)} games on the radar${diff}.`;
  $('note').textContent=u.baseline?'':`Changes between the ${day(u.since)} and ${day(u.date)} updates. Only real differences are listed.`;
@@ -160,12 +179,96 @@ async function load(date){
  $('groups').innerHTML='';render();
  window.dispatchEvent(new Event('whatsnew:render'));
 }
-function steam(appid,webUrl){let timer;const done=()=>{clearTimeout(timer);window.removeEventListener('blur',done);document.removeEventListener('visibilitychange',vis);window.removeEventListener('pagehide',done);};const vis=()=>{if(document.visibilityState==='hidden')done();};window.addEventListener('blur',done);document.addEventListener('visibilitychange',vis);window.addEventListener('pagehide',done);timer=setTimeout(()=>{done();if(!window.open(webUrl,'_blank','noopener'))location.href=webUrl;},1500);location.href=`steam://store/${appid}`;}
+// ---- game detail view (deep link #<update>/g/<appid>; Back closes it)
+const DECK=['Unknown','Unsupported','Playable','Verified'],CTL=['None','Partial','Full'],DEV=['Indie','Small publisher','Publisher'],MODES=[[1,'Single-player only'],[2,'Local co-op'],[4,'Online co-op'],[8,'PvP']];
+let HOME=null;const detCache=new Map();
+const getHome=()=>HOME||(HOME=getJSON('home.json').catch(e=>{HOME=null;throw e;}));
+async function loadDetail(id){
+ const H=await getHome(),sh=Math.floor(id/10)%H.ds;
+ if(!detCache.has(sh))detCache.set(sh,getJSON(`data/d/${sh}.json`).catch(e=>{detCache.delete(sh);throw e;}));
+ const d=(await detCache.get(sh))[id];if(!d)return null;
+ const row=d[4]?obj(H.cf.concat(H.xf),d[4]):null;
+ return{desc:d[0],shots:d[1].map(x=>artUrl(id,/^[0-9a-f]{40}$/.test(x)?`ss_${x}.jpg`:x)),developer:d[2],publisher:d[3],row,genres:row&&Array.isArray(row.genres)?row.genres.map(i=>H.gi[i]&&H.gi[i][1]).filter(Boolean):[]};
+}
+function ctxFor(id){
+ const out=[];
+ for(const g of CUR.groups){
+  if(g.id==='genres'){for(const r of g.rows){const o=obj(g.cols,r);if(o.leadId===id)out.push(`<li><strong>${esc(g.title)}</strong><div class="m">Most-reviewed game of the new genre <b>${esc(o.label)}</b> (${num(o.count)} games).</div></li>`);}continue;}
+  const r=g.rows.find(r=>r[0]===id);if(r){const o=obj(g.cols,r);out.push({o,html:`<li><strong>${esc(g.title)}</strong><div class="m">${META[g.id](o)}</div></li>`});}
+ }
+ return out;
+}
+const fact=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
+function factsHtml(r,d,ctxo){
+ const out=[];
+ if(r){
+  out.push(fact('Price',r.price==null?NA:`${off(r.discount)}<b>${eur(r.price)}</b>${r.discount&&r.orig?` <s>${eur(r.orig)}</s>`:''}`));
+  out.push(fact('Reviews',r.pct==null?(r.reviews==null?NA:`${num(r.reviews)} reviews`):`${r.pct}% positive · ${num(r.reviews)} reviews`));
+  out.push(fact('Release date',ymd(r.release)));
+  out.push(fact('Genres',d.genres.length?esc(d.genres.join(', ')):NA));
+  out.push(fact('Steam Machine',r.machine==null?NA:DECK[r.machine]||'Unknown'));
+  out.push(fact('Steam Deck',r.deck==null?NA:DECK[r.deck]||'Unknown'));
+  out.push(fact('Controller support',r.controller==null?NA:CTL[r.controller]));
+  out.push(fact('Player modes',esc(MODES.filter(([b])=>r.modes&b).map(x=>x[1]).join(', ')||NA)));
+  out.push(fact('Developer size',r.devSize==null?NA:DEV[r.devSize]));
+  out.push(fact('Languages',r.languages==null?NA:num(r.languages)));
+ }else if(ctxo&&ctxo.release!=null){out.push(fact('Release',esc(ctxo.release)));}
+ out.push(fact('Developer',esc(d.developer||NA)));out.push(fact('Publisher',esc(d.publisher||NA)));
+ return `<dl class="facts">${out.join('')}</dl>`;
+}
+const dlg=$('dlg');let trigger=null,pushed=false,openId=null,token=0;
+function detailHtml(id,ctx,d,state){
+ const first=ctx.find(c=>c.o)?.o||null,name=(first&&first.name)||(d&&d.row&&d.row.name)||`Steam app ${id}`;
+ const art=(first&&first.art)||(d&&d.row&&d.row.art)||null;
+ let hero='';if(art){const [w,h]=DIMS(art);hero=`<img class="dhero" src="${esc(artUrl(id,art))}" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" alt="">`;}
+ const ctxHtml=`<h3>What changed in this update</h3><ul class="ctx">${ctx.length?ctx.map(c=>c.html||c).join(''):`<li><div class="m">This game is not among the changes listed for ${esc(day(CUR.date))}.</div></li>`}</ul>`;
+ let more;
+ if(state==='loading')more='<p class="loadnote" role="status">Loading details…</p>';
+ else if(state==='error')more='<p class="loadnote">Could not load more details. The buttons above still work.</p>';
+ else if(!d)more='<p class="loadnote">This game is no longer in the radar data, so only the values from the update are shown.</p>';
+ else more=`${d.desc?`<h3>About</h3><p class="why">${esc(d.desc)}</p>`:''}<h3>Details</h3>${factsHtml(d.row,d,first)}${d.shots.length?`<h3>Screenshots</h3><div class="shotgrid">${d.shots.map((x,i)=>`<a href="${esc(x)}" target="_blank" rel="noopener"><img src="${esc(x.replace(/\.jpg$/,'.600x338.jpg'))}" data-full="${esc(x)}" width="600" height="338" alt="${esc(name)} screenshot ${i+1}" loading="lazy" decoding="async"></a>`).join('')}</div>`:''}`;
+ return `${hero}<div class="dpad"><h2 id="dlg-title">${esc(name)}</h2><p class="dsub">${esc(day(CUR.date))} update</p><div class="btns"><a class="btn pri" id="d-steam" href="steam://store/${id}">Open in Steam</a><a class="btn" id="d-web" href="${store(id)}" target="_blank" rel="noopener">Open on the web</a></div><p class="hint">Open in Steam launches the Steam app. Without Steam installed, use Open on the web.</p>${ctxHtml}${more}</div>`;
+}
+async function showGame(id){
+ const my=++token,ctx=ctxFor(id);openId=id;
+ if(!dlg.classList.contains('open')){trigger=trigger||document.activeElement;}
+ $('dlg-body').innerHTML=detailHtml(id,ctx,null,'loading');
+ dlg.classList.add('open');dlg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';dlg.scrollTop=0;dlg.querySelector('.dlg-x').focus();
+ window.dispatchEvent(new Event('whatsnew:detail'));
+ let d=null,st='ok';try{d=await loadDetail(id);}catch(e){st='error';}
+ if(my!==token||openId!==id)return;
+ $('dlg-body').innerHTML=detailHtml(id,ctx,d,st);
+ window.dispatchEvent(new Event('whatsnew:detail'));
+}
+function hideGame(){
+ token++;openId=null;dlg.classList.remove('open');dlg.setAttribute('aria-hidden','true');$('dlg-body').innerHTML='';document.body.style.overflow='';
+ const t=trigger;trigger=null;if(t&&t.focus&&document.contains(t))t.focus({preventScroll:true});
+}
+function closeGame(){
+ if(openId==null)return;
+ if(pushed&&/\/g\/\d+$/.test(location.hash)){pushed=false;history.back();}
+ else{history.replaceState(null,'',`#${CUR.date}`);hideGame();}
+}
+const parse=()=>{const m=location.hash.slice(1).match(/^(\d{4}-\d\d-\d\d)(?:\/g\/(\d+))?$/);return m?{date:m[1],id:m[2]?+m[2]:null}:{date:null,id:null};};
+async function route(fromEvent){
+ const r=parse();
+ if(r.date&&CUR&&r.date!==CUR.date&&IDX.updates.some(u=>u.date===r.date)){$('u-pick').value=r.date;await load(r.date);}
+ if(r.id!=null){if(fromEvent&&openId==null)pushed=true;showGame(r.id);}
+ else if(openId!=null){pushed=false;hideGame();}
+}
+window.addEventListener('hashchange',()=>route(true));
 document.addEventListener('click',e=>{
- const a=e.target.closest('a.gl[data-appid]');if(a&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();steam(a.dataset.appid,a.href);return;}
+ const a=e.target.closest('a.open');if(a)trigger=a;
  const m=e.target.closest('[data-more]');if(m){const id=m.dataset.more;shown[id]=(shown[id]||PAGE)+PAGE;render();return;}
  const j=e.target.closest('[data-jump]');if(j){const d=$(j.dataset.jump);if(d){d.open=true;d.scrollIntoView?.({block:'start'});d.querySelector('summary').focus({preventScroll:true});}}
+ if(e.target===dlg||e.target.closest('.dlg-x'))closeGame();
 });
+document.addEventListener('keydown',e=>{
+ if(!dlg.classList.contains('open'))return;
+ if(e.key==='Escape'){e.preventDefault();closeGame();return;}
+ if(e.key==='Tab'){const f=[...dlg.querySelectorAll('a[href],button')].filter(x=>!x.disabled);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}}
+});
+dlg.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.dataset.full&&e.target.src!==e.target.dataset.full)e.target.src=e.target.dataset.full;},true);
 $('u-sort').addEventListener('change',()=>{for(const k in shown)delete shown[k];if(CUR)render();});
 $('u-pick').addEventListener('change',e=>{history.replaceState(null,'','#'+e.target.value);load(e.target.value);});
 $('u-open').addEventListener('click',()=>document.querySelectorAll('#groups details').forEach(d=>d.open=true));
@@ -175,9 +278,10 @@ $('u-close').addEventListener('click',()=>document.querySelectorAll('#groups det
  if(IDX.b)B=IDX.b;
  $('sched').textContent=`Updated weekly: ${IDX.schedule}`;
  $('u-pick').innerHTML=IDX.updates.map(u=>`<option value="${esc(u.date)}">${day(u.date)}${u.since?' (vs '+day(u.since)+')':' (first snapshot)'}</option>`).join('');
- const want=location.hash.slice(1),pick=IDX.updates.find(u=>u.date===want)||IDX.updates[0];
+ const want=parse(),pick=IDX.updates.find(u=>u.date===want.date)||IDX.updates[0];
  if(!pick){$('sub').textContent='No updates yet.';return;}
  $('u-pick').value=pick.date;await load(pick.date);
+ if(want.id!=null)showGame(want.id);
 })();
 </script>
 </body>
