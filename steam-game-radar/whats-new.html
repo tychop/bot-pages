@@ -22,6 +22,8 @@ h1{font-size:clamp(30px,4.4vw,54px);line-height:1.05;margin:.2em 0 .2em;letter-s
 .sched{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(15,20,32,.7);font-size:14px;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
 .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 0 6px}
+label.chk{min-height:44px;cursor:pointer;color:var(--text)}label.chk input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.dgate{padding:64px 24px 8px}.dgate h2{margin:0 0 8px}
 label.sel{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);min-width:0}
 select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;min-height:44px;max-width:100%}
 button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px;min-height:44px;touch-action:manipulation}
@@ -95,7 +97,7 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 60px;border-top:1px solid 
   <div class="tools">
     <label class="sel">Update <select id="u-pick" aria-label="Choose an update"></select></label>
     <label class="sel">Sort rows <select id="u-sort" aria-label="Sort rows within each group"><option value="pop">Most reviews</option><option value="chg">Biggest change</option><option value="name">A–Z</option></select></label>
-    <button id="u-open" type="button">Open all</button><button id="u-close" type="button">Close all</button>
+    <label class="sel chk" title="Games Steam marks with Adult Only Sexual Content or Frequent Nudity or Sexual Content. Hidden by default; untick to show them."><input type="checkbox" id="u-adult" checked> Hide adult games</label><button id="u-open" type="button">Open all</button><button id="u-close" type="button">Close all</button>
   </div>
   <nav class="chips" id="chips" aria-label="Jump to a group"></nav>
   <p class="note" id="note"></p>
@@ -115,6 +117,11 @@ const sg=(n,u='')=>n==null?NA:(n>0?'+':n<0?'−':'')+Math.abs(n)+u;
 const store=id=>`https://store.steampowered.com/app/${id}/`;
 let IDX=null,CUR=null,B='https://shared.akamai.steamstatic.com/store_item_assets/';
 const shown={};
+let HIDE=true;
+const adultCol=g=>g.cols.indexOf('adult');
+const vis=g=>{const c=adultCol(g);return{rows:HIDE&&c>=0?g.rows.filter(r=>!r[c]):g.rows,total:HIDE?g.total-(g.adultTotal||0):g.total};};
+function adultInit(){HIDE=IDX.ah!==false;for(const k of IDX.legacy||[])try{localStorage.removeItem(k);}catch{}try{const v=localStorage.getItem(IDX.key);if(v==='1')HIDE=false;else if(v==='0')HIDE=true;}catch{}$('u-adult').checked=HIDE;}
+function setHide(v){HIDE=v;$('u-adult').checked=v;try{localStorage.setItem(IDX.key,v?'0':'1');}catch{}for(const k in shown)delete shown[k];if(CUR)render();}
 async function getJSON(f){const r=await fetch(f);if(!r.ok)throw Error(f+': HTTP '+r.status);return r.json();}
 const artUrl=(id,a)=>!a?'':/^https?:/.test(a)?a:B+(a.startsWith('steam/')?a:`steam/apps/${id}/${a}`);
 const obj=(cols,r)=>{const o={};cols.forEach((c,i)=>o[c]=r[i]===undefined?null:r[i]);return o;};
@@ -139,7 +146,7 @@ const POP={upcoming:o=>o.rank==null?null:-o.rank};
 // n/a sorts last whatever the direction.
 function cmp(a,b){if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;return b-a;}
 function sorted(g,mode){
- const rows=g.rows.map(r=>obj(g.cols,r)),pop=POP[g.id]||(o=>o.reviews),chg=CHG[g.id]||pop;
+ const rows=vis(g).rows.map(r=>obj(g.cols,r)),pop=POP[g.id]||(o=>o.reviews),chg=CHG[g.id]||pop;
  if(g.id==='genres')return rows.sort((a,b)=>cmp(a.count,b.count));
  if(mode==='name')return rows.sort((a,b)=>a.name==null?(b.name==null?0:1):b.name==null?-1:a.name.localeCompare(b.name));
  const key=mode==='chg'?chg:pop;
@@ -155,21 +162,22 @@ function rowHtml(id,o){
  return `<article class="row">${img}<div class="tx"><div class="t"><a class="open" data-appid="${o.id}" href="${href(o.id)}">${esc(o.name)}</a></div><div class="m">${META[id](o)}</div><span class="view">View details →</span></div></article>`;
 }
 function groupHtml(g,mode,open){
- const list=sorted(g,mode),n=Math.min(shown[g.id]||PAGE,list.length);
- const cap=g.total>g.shown?`<p class="cap">Showing the ${num(g.shown)} with the ${esc(g.capBy||'most reviews')} (of ${num(g.total)}).</p>`:'';
- const body=g.total?`<p class="help">${esc(g.help)}</p>${cap}<div class="rows">${list.slice(0,n).map(o=>rowHtml(g.id,o)).join('')}</div>${n<list.length?`<button class="more" type="button" data-more="${g.id}">Show ${Math.min(PAGE,list.length-n)} more (${num(list.length-n)} left)</button>`:''}`:`<p class="help">${esc(g.help)}</p><p class="empty">None in this update.</p>`;
- return `<details class="grp${g.total?'':' zero'}" id="grp-${g.id}"${open?' open':''}><summary>${esc(g.title)} <span class="n">${num(g.total)}</span></summary><div class="gbody">${body}</div></details>`;
+ const list=sorted(g,mode),n=Math.min(shown[g.id]||PAGE,list.length),V=vis(g).total;
+ const cap=V>list.length?`<p class="cap">Showing the ${num(list.length)} with the ${esc(g.capBy||'most reviews')} (of ${num(V)}).</p>`:'';
+ const body=V?`<p class="help">${esc(g.help)}</p>${cap}<div class="rows">${list.slice(0,n).map(o=>rowHtml(g.id,o)).join('')}</div>${n<list.length?`<button class="more" type="button" data-more="${g.id}">Show ${Math.min(PAGE,list.length-n)} more (${num(list.length-n)} left)</button>`:''}`:`<p class="help">${esc(g.help)}</p><p class="empty">None in this update.</p>`;
+ return `<details class="grp${V?'':' zero'}" id="grp-${g.id}"${open?' open':''}><summary>${esc(g.title)} <span class="n">${num(V)}</span></summary><div class="gbody">${body}</div></details>`;
 }
 function render(){
  const u=CUR,mode=$('u-sort').value,open=new Set();
  document.querySelectorAll('#groups details[open]').forEach(d=>open.add(d.id));
  const first=!document.querySelector('#groups details');
- const filled=u.groups.filter(g=>g.total);
+ const filled=u.groups.filter(g=>vis(g).total);
  filled.slice(0,3).forEach(g=>first&&open.add('grp-'+g.id));
  $('groups').innerHTML=(u.baseline?'':u.groups.map(g=>groupHtml(g,mode,open.has('grp-'+g.id))).join(''));
- $('chips').innerHTML=(u.baseline?[]:filled).map(g=>`<button type="button" data-jump="grp-${g.id}">${esc(g.title)}<b>${num(g.total)}</b></button>`).join('');
- const diff=u.prevN==null?'':` (${u.n>=u.prevN?'+':'−'}${num(Math.abs(u.n-u.prevN))} compared with the previous update)`;
- $('sub').textContent=u.baseline?`${day(u.date)} · first snapshot: ${num(u.n)} games on the radar. There is no earlier update to compare with yet; the next update will show what changed.`:`${day(u.date)} update compared with ${day(u.since)}: ${num(u.n)} games on the radar${diff}.`;
+ $('chips').innerHTML=(u.baseline?[]:filled).map(g=>`<button type="button" data-jump="grp-${g.id}">${esc(g.title)}<b>${num(vis(g).total)}</b></button>`).join('');
+ const N=u.n-(HIDE?u.adultN||0:0),P=u.prevN==null?null:u.prevN-(HIDE?u.prevAdultN||0:0);
+ const diff=P==null?'':` (${N>=P?'+':'−'}${num(Math.abs(N-P))} compared with the previous update)`;
+ $('sub').textContent=u.baseline?`${day(u.date)} · first snapshot: ${num(N)} games on the radar. There is no earlier update to compare with yet; the next update will show what changed.`:`${day(u.date)} update compared with ${day(u.since)}: ${num(N)} games on the radar${diff}.`;
  $('note').textContent=u.baseline?'':`Changes between the ${day(u.since)} and ${day(u.date)} updates. Only real differences are listed.`;
  document.title=`What's new · ${day(u.date)} · Steam Machine Game Radar`;
 }
@@ -193,7 +201,7 @@ async function loadDetail(id){
 function ctxFor(id){
  const out=[];
  for(const g of CUR.groups){
-  if(g.id==='genres'){for(const r of g.rows){const o=obj(g.cols,r);if(o.leadId===id)out.push(`<li><strong>${esc(g.title)}</strong><div class="m">Most-reviewed game of the new genre <b>${esc(o.label)}</b> (${num(o.count)} games).</div></li>`);}continue;}
+  if(g.id==='genres'){for(const r of g.rows){const o=obj(g.cols,r);if(o.leadId===id&&!(HIDE&&o.adult))out.push(`<li><strong>${esc(g.title)}</strong><div class="m">Most-reviewed game of the new genre <b>${esc(o.label)}</b> (${num(o.count)} games).</div></li>`);}continue;}
   const r=g.rows.find(r=>r[0]===id);if(r){const o=obj(g.cols,r);out.push({o,html:`<li><strong>${esc(g.title)}</strong><div class="m">${META[g.id](o)}</div></li>`});}
  }
  return out;
@@ -216,6 +224,7 @@ function factsHtml(r,d,ctxo){
  out.push(fact('Developer',esc(d.developer||NA)));out.push(fact('Publisher',esc(d.publisher||NA)));
  return `<dl class="facts">${out.join('')}</dl>`;
 }
+const gateHtml=()=>`<div class="dgate"><h2 id="dlg-title">Adult game hidden</h2><p class="why">Adult games are hidden. Use the button below, or untick “Hide adult games” on this page, to see this game.</p><div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="d-adult">Show adult games</button></div></div>`;
 const dlg=$('dlg');let trigger=null,pushed=false,openId=null,token=0;
 function detailHtml(id,ctx,d,state){
  const first=ctx.find(c=>c.o)?.o||null,name=(first&&first.name)||(d&&d.row&&d.row.name)||`Steam app ${id}`;
@@ -232,12 +241,14 @@ function detailHtml(id,ctx,d,state){
 async function showGame(id){
  const my=++token,ctx=ctxFor(id);openId=id;
  if(!dlg.classList.contains('open')){trigger=trigger||document.activeElement;}
- $('dlg-body').innerHTML=detailHtml(id,ctx,null,'loading');
+ const gated=ctx.some(c=>c.o&&c.o.adult);
+ $('dlg-body').innerHTML=HIDE&&gated?gateHtml():detailHtml(id,ctx,null,'loading');
  dlg.classList.add('open');dlg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';dlg.scrollTop=0;dlg.querySelector('.dlg-x').focus();
  window.dispatchEvent(new Event('whatsnew:detail'));
+ if(HIDE&&gated)return;
  let d=null,st='ok';try{d=await loadDetail(id);}catch(e){st='error';}
  if(my!==token||openId!==id)return;
- $('dlg-body').innerHTML=detailHtml(id,ctx,d,st);
+ $('dlg-body').innerHTML=HIDE&&d&&d.row&&d.row.adult?gateHtml():detailHtml(id,ctx,d,st);
  window.dispatchEvent(new Event('whatsnew:detail'));
 }
 function hideGame(){
@@ -261,6 +272,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a.open');if(a)trigger=a;
  const m=e.target.closest('[data-more]');if(m){const id=m.dataset.more;shown[id]=(shown[id]||PAGE)+PAGE;render();return;}
  const j=e.target.closest('[data-jump]');if(j){const d=$(j.dataset.jump);if(d){d.open=true;d.scrollIntoView?.({block:'start'});d.querySelector('summary').focus({preventScroll:true});}}
+ if(e.target.closest('#d-adult')){const id=openId;setHide(false);if(id!=null)showGame(id);return;}
  if(e.target===dlg||e.target.closest('.dlg-x'))closeGame();
 });
 document.addEventListener('keydown',e=>{
@@ -269,6 +281,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Tab'){const f=[...dlg.querySelectorAll('a[href],button')].filter(x=>!x.disabled);if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}}
 });
 dlg.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.dataset.full&&e.target.src!==e.target.dataset.full)e.target.src=e.target.dataset.full;},true);
+$('u-adult').addEventListener('change',e=>setHide(e.target.checked));
 $('u-sort').addEventListener('change',()=>{for(const k in shown)delete shown[k];if(CUR)render();});
 $('u-pick').addEventListener('change',e=>{history.replaceState(null,'','#'+e.target.value);load(e.target.value);});
 $('u-open').addEventListener('click',()=>document.querySelectorAll('#groups details').forEach(d=>d.open=true));
@@ -276,6 +289,7 @@ $('u-close').addEventListener('click',()=>document.querySelectorAll('#groups det
 (async()=>{
  try{IDX=await getJSON('data/w/index.json');}catch(e){$('sub').textContent='Could not load the update list. '+e.message;return;}
  if(IDX.b)B=IDX.b;
+ adultInit();
  $('sched').textContent=`Updated weekly: ${IDX.schedule}`;
  $('u-pick').innerHTML=IDX.updates.map(u=>`<option value="${esc(u.date)}">${day(u.date)}${u.since?' (vs '+day(u.since)+')':' (first snapshot)'}</option>`).join('');
  const want=parse(),pick=IDX.updates.find(u=>u.date===want.date)||IDX.updates[0];

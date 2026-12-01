@@ -165,7 +165,7 @@ footer h3{color:var(--text)}footer table td{white-space:normal;font-size:13px}op
   <label class="chk"><input type="checkbox" id="f-deck"><span></span>Deck Verified</label>
   <label class="chk"><input type="checkbox" id="f-free"><span></span>Free</label>
   <label class="chk" title="At least 90% positive Steam reviews and at most 100,000 estimated owners (SteamSpy upper bound)"><input type="checkbox" id="f-gem"><span></span>Hidden gems</label>
-  <label class="chk" title="Games Steam marks with Adult Only Sexual Content or Frequent Nudity or Sexual Content. Shown by default; tick this to hide them."><input type="checkbox" id="f-adult"><span></span>Hide adult games</label>
+  <label class="chk" title="Games Steam marks with Adult Only Sexual Content or Frequent Nudity or Sexual Content. Hidden by default; untick this to show them."><input type="checkbox" id="f-adult" checked><span></span>Hide adult games</label>
 </div>
 <nav class="wrap chips" id="genre-chips" aria-label="Featured genres"></nav></div>
 <main class="wrap">
@@ -198,9 +198,10 @@ let PAGE=H.p,pageSizeChoice='10';
 const PAGE_SIZES=['10','25','50','100'];
 try{const saved=localStorage.getItem('radar-page-size');if(PAGE_SIZES.includes(saved)){pageSizeChoice=saved;PAGE=+saved;}else if(saved!==null)localStorage.setItem('radar-page-size','10');}catch{}
 const GEN=H.gi.map(([key,label])=>({key,label}));
-const GL=H.g.map(r=>({key:r[0],label:r[1],cat:r[2],count:r[3],reviews:r[4],leadName:r[6]}));
+const GL=H.g.map(r=>({key:r[0],label:r[1],cat:r[2],base:[r[3],r[4],r[6]],full:null}));
+GL.push({key:'adult',label:'Adult',cat:'Curated',base:[0,0,''],full:null});
 const GBY=Object.fromEntries(GL.map(g=>[g.key,g]));
-const GCOUNT=Object.fromEntries(GEN.map((g,i)=>[i,GBY[g.key]?.count||0]));
+const GCOUNT={};
 const XF=H.cf.concat(H.xf);
 function unpack(row,fields){const o={};fields.forEach((f,i)=>o[f]=row[i]===undefined?null:row[i]);o.ea=!!(o.flags&1);o.free=!!(o.flags&2);o.eaPack=!!(o.flags&4);o.pkg=!!(o.flags&8);if(o.adult==null)o.adult=!!(o.flags&16);else o.adult=!!o.adult;o.score=o.score==null?null:o.score/1e6;if(o.gem!=null)o.gem=o.gem/1e6;return o;}
 const artUrl=(id,a)=>!a?'':/^https?:/.test(a)?a:B+(a.startsWith('steam/')?a:`steam/apps/${id}/${a}`);
@@ -236,10 +237,18 @@ const M=[
  ['machine','Steam Machine status','Game info',g=>g.machine==null?null:g.machine,g=>g.machine==null?NA:deckName(g.machine),1,'items','Verified > Playable > Unsupported > Unknown'],
  ['controller','Controller support','Game info',g=>g.controller,g=>g.controller==null?NA:CTL[g.controller],1,'items','Full > Partial > None (Steam categories)']];
 const MET=Object.fromEntries(M.map(m=>[m[0],{key:m[0],label:m[1],group:m[2],val:m[3],fmt:m[4],dir:m[5],src:m[6],note:m[7]}]));
-const state={q:'',sort:'rank',sale:false,deck:false,free:false,gem:false,mode:'',ctl:'',dev:'',machine:'',hideAdult:false,gq:'',gsort:'count',gcat:''};let drawToken=0;
-try{localStorage.removeItem('radar-show-adult');}catch{}
-try{if(localStorage.getItem('radar-hide-adult')==='1')state.hideAdult=true;}catch{}
-function visibleGenres(){return state.hideAdult?GL.filter(g=>g.key!=='adult'):GL;}
+const state={q:'',sort:'rank',sale:false,deck:false,free:false,gem:false,mode:'',ctl:'',dev:'',machine:'',hideAdult:H.ah!==false,gq:'',gsort:'count',gcat:''};let drawToken=0;
+const ADULT_KEY=/*ADULT_KEY*/"radar-adult-v2";
+for(const k of /*ADULT_LEGACY*/["radar-hide-adult","radar-show-adult"])try{localStorage.removeItem(k);}catch{}
+try{const v=localStorage.getItem(ADULT_KEY);if(v==='1')state.hideAdult=false;else if(v==='0')state.hideAdult=true;}catch{}
+const saveAdult=()=>{try{localStorage.setItem(ADULT_KEY,state.hideAdult?'0':'1');}catch{}};
+function syncCounts(){for(const g of GL){const v=(!state.hideAdult&&g.full)||g.base;g.count=v[0];g.reviews=v[1];g.leadName=v[2];}GEN.forEach((g,i)=>{GCOUNT[i]=GBY[g.key]?.count||0;});}
+let adultMeta=null;
+async function ensureAdultMeta(){if(adultMeta)return;try{const m=await getJSON('data/adult.json');for(const r of m.g){let g=GBY[r[0]];if(!g){g={key:r[0],label:r[1],cat:r[2],base:[0,0,''],full:null};GL.push(g);GBY[g.key]=g;}g.label=r[1];g.cat=r[2];g.full=[r[3],r[4],r[6]];}adultMeta=m;}catch(e){console.error(e);}}
+const totalN=()=>H.n+(state.hideAdult?0:H.adultN),totalUp=()=>H.up+(state.hideAdult?0:(H.upAdult||0));
+if(!state.hideAdult)await ensureAdultMeta();
+syncCounts();
+function visibleGenres(){return GL.filter(g=>g.count>0&&!(state.hideAdult&&g.key==='adult'));}
 function genreKeysFromRaw(raw){const out=[];for(const part of String(raw||'').split(',')){let k=decodeURIComponent(part.trim());if(!k)continue;if(H.alias[k])k=H.alias[k];if((GBY[k]||k==='up')&&!out.includes(k))out.push(k);}return out;}
 function visibleKeys(keys){return keys.filter(k=>k==='up'||(GBY[k]&&!(state.hideAdult&&k==='adult')));}
 function sortKeys(keys){return keys.slice().sort((a,b)=>a.localeCompare(b));}
@@ -248,8 +257,8 @@ function genreSummary(keys){const k=visibleKeys(keys).filter(x=>x!=='up');if(key
 function hashFor(keys,page=1){const genres=sortKeys(visibleKeys(keys).filter(k=>k!=='up'));if(!genres.length)return keys.includes('up')||(keys.length===1&&keys[0]==='up')?`#genre/up/${page}`:'#home';if(genres.length===1)return `#genre/${encodeURIComponent(genres[0])}/${page}`;return `#genres/${genres.map(encodeURIComponent).join(',')}${page>1?'/'+page:''}`;}
 const CHIP_KEYS=/*GENRE_CHIPS*/["adventure","action","simulation","rpg","action-rpg","strategy","exploration","shooter","open-world","arcade","sandbox"];
 const CHIP_LABELS=/*GENRE_CHIP_LABELS*/{"action-rpg":"ARPG"};
-function drawWn(){const w=H.w,el=$('wn');if(!w)return;const L=[['n','new'],['s','newly on sale'],['e','sales ended'],['p','base price changes'],['r','review moves'],['x','removed'],['g','new genres']].filter(([k])=>w[k]).map(([k,t])=>`<span><b>${w[k].toLocaleString()}</b> ${t}</span>`).join('');el.innerHTML=`<strong>What's new</strong><time>${new Date(w.d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}</time>${L||'<span>First snapshot</span>'}<span class="go">See what changed →</span>`;el.hidden=false;}
-function fillGenreNav(){const L=visibleGenres();const menu=$('genre-menu-list');const opts=[...L].sort((a,b)=>a.label.localeCompare(b.label)).map(g=>`<label class="genre-opt"><input type="checkbox" value="${esc(g.key)}" id="gopt-${esc(g.key)}"><span>${esc(g.label)}</span><span class="n">${g.count.toLocaleString()}</span></label>`).join('');menu.innerHTML=`<button type="button" class="genre-special" id="genre-up" data-genre-up>Upcoming · most wishlisted (${H.up.toLocaleString()})</button>`+opts;const by=Object.fromEntries(L.map(g=>[g.key,g]));const chips=['<a href="#home" class="chip">All genres</a>'];for(const key of CHIP_KEYS){const g=by[key];if(!g)continue;chips.push(`<a href="#genre/${esc(g.key)}/1" class="chip">${esc(CHIP_LABELS[key]||g.label)}</a>`);}chips.push('<a href="#genre/up/1" class="chip">Upcoming</a>');$('genre-chips').innerHTML=chips.join('');syncGenrePicker(route());}
+function drawWn(){const w=H.w,el=$('wn');if(!w)return;const v=k=>(w[k]||0)+(state.hideAdult?0:(w.a&&w.a[k])||0);const L=[['n','new'],['s','newly on sale'],['e','sales ended'],['p','base price changes'],['r','review moves'],['x','removed'],['g','new genres']].filter(([k])=>v(k)).map(([k,t])=>`<span><b>${v(k).toLocaleString()}</b> ${t}</span>`).join('');el.innerHTML=`<strong>What's new</strong><time>${new Date(w.d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}</time>${L||'<span>First snapshot</span>'}<span class="go">See what changed →</span>`;el.hidden=false;}
+function fillGenreNav(){const L=visibleGenres();const menu=$('genre-menu-list');const opts=[...L].sort((a,b)=>a.label.localeCompare(b.label)).map(g=>`<label class="genre-opt"><input type="checkbox" value="${esc(g.key)}" id="gopt-${esc(g.key)}"><span>${esc(g.label)}</span><span class="n">${g.count.toLocaleString()}</span></label>`).join('');menu.innerHTML=`<button type="button" class="genre-special" id="genre-up" data-genre-up>Upcoming · most wishlisted (${totalUp().toLocaleString()})</button>`+opts;const by=Object.fromEntries(L.map(g=>[g.key,g]));const chips=['<a href="#home" class="chip">All genres</a>'];for(const key of CHIP_KEYS){const g=by[key];if(!g)continue;chips.push(`<a href="#genre/${esc(g.key)}/1" class="chip">${esc(CHIP_LABELS[key]||g.label)}</a>`);}chips.push('<a href="#genre/up/1" class="chip">Upcoming</a>');$('genre-chips').innerHTML=chips.join('');syncGenrePicker(route());}
 function genreMenuOpen(){return !$('genre-menu').hidden;}
 function closeGenreMenu(){if($('genre-menu').hidden)return;$('genre-menu').hidden=true;$('f-genre').setAttribute('aria-expanded','false');if($('genre-menu').contains(document.activeElement))$('f-genre').focus();}
 function openGenreMenu(){$('genre-menu').hidden=false;$('f-genre').setAttribute('aria-expanded','true');$('genre-menu-q').value='';filterGenreMenu('');const checked=$('genre-menu-list').querySelector('input:checked');(checked||$('genre-menu-q')).focus();if(checked){const row=checked.closest('.genre-opt');if(row&&typeof row.scrollIntoView==='function')row.scrollIntoView({block:'nearest'});}}
@@ -269,7 +278,7 @@ function normalizeHash(){const r=route();let want=null;if(r.key==='multi')want=h
 function go(k,page=1){let h;if(Array.isArray(k))h=hashFor(k,page);else if(k==='home')h='#home';else if(k==='all')h=`#genre/all/${page}`;else h=hashFor([k],page);if(location.hash===h)draw().catch(showError);else location.hash=h;}
 const filtersOn=()=>state.sale||state.deck||state.free||state.gem||state.mode||state.ctl||state.dev||state.machine;
 function refresh(){const r=route();if(r.page!==1)go(r.keys.length?r.keys:(r.key==='home'?'all':r.key),1);else draw().catch(showError);}
-$('updated').textContent=H.u;$('ed').textContent=` · Edition ${H.e} · ${H.n.toLocaleString()} games · ${GL.length} genres`;
+$('updated').textContent=H.u;const drawEd=()=>{$('ed').textContent=` · Edition ${H.e} · ${totalN().toLocaleString()} games · ${visibleGenres().length} genres`;};drawEd();
 $('sub').textContent=`Every Steam genre tag, every qualifying game (at least ${H.minReviews} reviews), ranked by review confidence. 10 per page by default (25, 50 or 100 on request).`;
 fillGenreNav();drawWn();
 const groups=[...new Set(M.map(m=>m[2]))];
@@ -289,10 +298,11 @@ $('f-page-size').value=pageSizeChoice;
 $('f-page-size').addEventListener('change',e=>{const value=e.target.value;if(!PAGE_SIZES.includes(value)){e.target.value=pageSizeChoice;return;}pageSizeChoice=value;PAGE=+value;try{localStorage.setItem('radar-page-size',value);}catch{}refresh();});
 for(const [id,key] of [['f-sale','sale'],['f-deck','deck'],['f-free','free'],['f-gem','gem']])$(id).addEventListener('change',e=>{state[key]=e.target.checked;refresh();});
 $('f-adult').checked=state.hideAdult;
-$('f-adult').addEventListener('change',e=>{state.hideAdult=e.target.checked;try{localStorage.setItem('radar-hide-adult',state.hideAdult?'1':'0');}catch{}fillGenreNav();refresh();});
+const applyAdult=async()=>{if(!state.hideAdult)await ensureAdultMeta();syncCounts();fillGenreNav();drawEd();drawWn();refresh();};
+$('f-adult').addEventListener('change',e=>{state.hideAdult=e.target.checked;saveAdult();return applyAdult();});
 for(const [id,key] of [['f-mode','mode'],['f-ctl','ctl'],['f-dev','dev'],['f-machine','machine']])$(id).addEventListener('change',e=>{state[key]=e.target.value;refresh();});
 $('f-more').addEventListener('click',()=>{const f=$('filters');f.hidden=!f.hidden;$('f-more').setAttribute('aria-expanded',String(!f.hidden));});
-$('reset').addEventListener('click',()=>{Object.assign(state,{q:'',sort:'rank',sale:false,deck:false,free:false,gem:false,mode:'',ctl:'',dev:'',machine:'',hideAdult:false});$('f-search').value='';$('f-sort').value='rank';for(const id of ['f-sale','f-deck','f-free','f-gem','f-adult'])$(id).checked=false;for(const id of ['f-mode','f-ctl','f-dev'])$(id).value='';$('f-machine').value='';try{localStorage.setItem('radar-hide-adult','0');localStorage.removeItem('radar-show-adult');}catch{}fillGenreNav();go('home');});
+$('reset').addEventListener('click',()=>{Object.assign(state,{q:'',sort:'rank',sale:false,deck:false,free:false,gem:false,mode:'',ctl:'',dev:'',machine:'',hideAdult:H.ah!==false});$('f-search').value='';$('f-sort').value='rank';for(const id of ['f-sale','f-deck','f-free','f-gem'])$(id).checked=false;$('f-adult').checked=state.hideAdult;for(const id of ['f-mode','f-ctl','f-dev'])$(id).value='';$('f-machine').value='';try{localStorage.removeItem(ADULT_KEY);}catch{}syncCounts();fillGenreNav();drawEd();drawWn();go('home');});
 $('g-search').addEventListener('input',e=>{state.gq=e.target.value.trim().toLocaleLowerCase();drawTiles();});
 $('g-sort').addEventListener('change',e=>{state.gsort=e.target.value;drawTiles();});
 $('g-cat').addEventListener('change',e=>{state.gcat=e.target.value;drawTiles();});
@@ -361,13 +371,13 @@ async function draw(){
  const token=++drawToken,r=normalizeHash(),searching=!!state.q,home=r.key==='home'&&!searching&&!filtersOn(),multi=r.key==='multi';
  const known=r.key==='home'||r.key==='all'||r.key==='up'||multi||GBY[r.key];syncGenrePicker(r);
  $('home-view').hidden=!home;$('results-view').hidden=home;
- if(home){const hl=state.hideAdult?H.h.filter(([,row])=>!unpack(row,H.cf).adult):H.h;$('highlights').innerHTML=hl.map(([lead,row],i)=>card(unpack(row,H.cf),0,lead)).join('');drawTiles();$('groups').innerHTML='';$('pagination').innerHTML='';$('showing').textContent=`Home · ${visibleGenres().length} genres · ${H.n.toLocaleString()} games`;window.dispatchEvent(new Event('radar:render'));return;}
+ if(home){const hl=state.hideAdult?H.h.filter(([,row])=>!unpack(row,H.cf).adult):H.h;$('highlights').innerHTML=hl.map(([lead,row],i)=>card(unpack(row,H.cf),0,lead)).join('');drawTiles();$('groups').innerHTML='';$('pagination').innerHTML='';$('showing').textContent=`Home · ${visibleGenres().length} genres · ${totalN().toLocaleString()} games`;window.dispatchEvent(new Event('radar:render'));return;}
  clearTileVideos();$('highlights').innerHTML='';$('genre-tiles').innerHTML='';$('groups').innerHTML='<p class="empty">Loading…</p>';
  let visible,total,page=r.page,title,detail;const gen=GBY[r.key];const adultLocked=r.key==='adult'&&state.hideAdult;
  if(adultLocked){title=(GBY.adult&&GBY.adult.label)||'Adult';visible=[];total=0;page=1;detail='This genre stays hidden while Hide adult games is on.';}
  else if(!known){title='Genre not found';visible=[];total=0;detail='Pick a genre from the list.';}
- else if(r.key==='up'&&!searching){const L=await loadChunk('up',1);if(token!==drawToken)return;total=L.length;page=Math.min(page,Math.max(1,Math.ceil(total/PAGE)));visible=L.slice((page-1)*PAGE,page*PAGE).map((u,i)=>['up',u]);title='Upcoming · most wishlisted';detail=`${total} unreleased games in Steam's "Popular upcoming" order (by wishlists). Filters and sorts apply to released games only.`;}
- else if(gen&&!searching&&!filtersOn()&&!state.hideAdult&&state.sort==='rank'){total=gen.count;const pages=Math.max(1,Math.ceil(total/PAGE));page=Math.min(page,pages);const s=(page-1)*PAGE,end=Math.min(total,s+PAGE),first=Math.floor(s/CH)+1,last=Math.ceil(end/CH);let rows=[];for(let n=first;n<=last;n+=8){const batch=await Promise.all(Array.from({length:Math.min(8,last-n+1)},(_,i)=>loadChunk(gen.key,n+i)));if(token!==drawToken)return;rows.push(...batch.flat());}visible=rows.slice(s-(first-1)*CH,s-(first-1)*CH+PAGE).map((g,i)=>[s+i+1,g]);title=gen.label;detail=`${total.toLocaleString()} games · ${gen.cat} · ranked by 95% confidence score of SteamSpy review counts`;}
+ else if(r.key==='up'&&!searching){const L=(await loadChunk('up',1)).filter(u=>!(state.hideAdult&&u.adult));if(token!==drawToken)return;total=L.length;page=Math.min(page,Math.max(1,Math.ceil(total/PAGE)));visible=L.slice((page-1)*PAGE,page*PAGE).map((u,i)=>['up',u]);title='Upcoming · most wishlisted';detail=`${total} unreleased games in Steam's "Popular upcoming" order (by wishlists). Filters and sorts apply to released games only.`;}
+ else if(gen&&!searching&&!filtersOn()&&(state.hideAdult||(r.key==='adult'&&adultMeta))&&state.sort==='rank'){total=gen.count;const pages=Math.max(1,Math.ceil(total/PAGE));page=Math.min(page,pages);const s=(page-1)*PAGE,end=Math.min(total,s+PAGE),first=Math.floor(s/CH)+1,last=Math.ceil(end/CH);let rows=[];for(let n=first;n<=last;n+=8){const batch=await Promise.all(Array.from({length:Math.min(8,last-n+1)},(_,i)=>loadChunk(gen.key,n+i)));if(token!==drawToken)return;rows.push(...batch.flat());}visible=rows.slice(s-(first-1)*CH,s-(first-1)*CH+PAGE).map((g,i)=>[s+i+1,g]);title=gen.label;detail=`${total.toLocaleString()} games · ${gen.cat} · ranked by 95% confidence score of SteamSpy review counts`;}
  else{const all=await loadIndex();if(token!==drawToken)return;let L=all;const gkeys=(!searching&&(multi||gen))?visibleKeys(r.keys).filter(k=>k!=='up'):[];const idxs=gkeys.map(k=>GEN.findIndex(x=>x.key===k)).filter(i=>i>=0);if(idxs.length&&!searching)L=L.filter(g=>idxs.every(i=>g.genres.includes(i)));L=L.filter(matches).sort(state.sort==='rank'?rankSort:sorter(state.sort));total=L.length;const pages=Math.max(1,Math.ceil(total/PAGE));page=Math.min(page,pages);visible=L.slice((page-1)*PAGE,page*PAGE).map((g,i)=>[(page-1)*PAGE+i+1,g]);
   const labels=gkeys.map(genreLabel);title=searching?'Search all games':labels.length?genreSummary(gkeys):'Filtered radar';const sm=MET[state.sort];detail=(searching?`${total.toLocaleString()} matches for “${state.q}”`:labels.length>1?`${total.toLocaleString()} games in every selected genre (${labels.join(' + ')})`:`${total.toLocaleString()} games`)+` · sorted by ${sm.label} (${SRC[sm.src]}) · n/a values last`;}
  const pages=Math.max(1,Math.ceil(total/PAGE));
@@ -389,7 +399,7 @@ async function draw(){
 }
 function jumpTo(v){const r=route(),n=parseInt(v,10);if(n>0)go(r.keys.length?r.keys:(r.key==='home'?'all':r.key),n);}
 $('pagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b&&!b.disabled)jumpTo(b.dataset.page);});
-$('groups').addEventListener('click',e=>{if(e.target&&e.target.id==='adult-enable'){state.hideAdult=false;$('f-adult').checked=false;try{localStorage.setItem('radar-hide-adult','0');}catch{}fillGenreNav();refresh();}});
+$('groups').addEventListener('click',e=>{if(e.target&&e.target.id==='adult-enable'){state.hideAdult=false;$('f-adult').checked=false;saveAdult();applyAdult();}});
 $('pagination').addEventListener('change',e=>{if(e.target.id==='jump')jumpTo(e.target.value);});
 window.addEventListener('hashchange',()=>{draw().catch(showError);});
 function showError(e){$('home-view').hidden=true;$('results-view').hidden=false;$('groups').innerHTML='<p class="empty">Unable to load radar data. Please refresh.</p>';console.error(e);}
