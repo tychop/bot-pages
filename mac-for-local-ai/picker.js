@@ -674,24 +674,18 @@ const openBoxStudio = (id, base, memGb, ssdGb, price, newRef, pid, slug, stock) 
 });
 const studioVar = (id) => variants.find((v) => v.id === id);
 const refurbVariants = [
-  openBoxStudio("ob-studio-max40-1tb", studioVar("studio-max40"), 128, 1024, 5989, 6219, "5423", "mac-studio-m5-max-18x-cpu-40x-gpu-128gb-1tb", "listed Nov 3, in stock again Nov 16, delivery expected 18 Nov; up from €5.889 on Nov 10"),
-  openBoxStudio("ob-studio-max40-2tb", studioVar("studio-max40"), 128, 2048, 6439, 6769, "5424", "mac-studio-m5-max-18x-cpu-40x-gpu-128gb-2tb", "listed Nov 3, expected 28 Dec (was 24 Dec on Nov 13)"),
-  openBoxStudio("ob-studio-ultra30-2tb", studioVar("studio-ultra30"), 256, 2048, 11219, 11599, "5426", "mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb", "listed Nov 3, expected 24 Feb 2027 (was 23 Nov on Nov 12)"),
-  openBox("ob-mbp14-m5max40-2tb", "mbp14", "14", 2048, 7109, 7709, "5127", "macbook-pro-14-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "Op bestelling, expected 8 Dec (in stock on the morning of Nov 11)"),
-  openBox("ob-mbp16-m5max40-2tb", "mbp16", "16", 2048, 7399, 7949, "5077", "macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "in stock again Nov 16, delivery expected 18 Nov"),
-  openBox("ob-mbp16-m5max40-4tb", "mbp16", "16", 4096, 8499, 9049, "5091", "macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-4tb-spacezwart", "new listing Nov 11, Op bestelling, expected 27 Nov"),
-  {
-    ...openBox("acr-mbp16-m4max40-8tb", "mbp16", "16", 8192, 9579, 0, "", "", "Apple Certified Refurbished, listed Nov 13 (still listed Nov 16), G1FWNN/A, nano-texture, ships within 24 h, limited stock"),
-    chip: "M4 Max",
-    cpu: 16,
-    bw: flat(546),
-    power: "140W USB-C adapter included",
-    battery: "100 Wh",
-    url: "https://www.apple.com/nl/shop/product/g1fwnn/a/Refurbished-16%E2%80%91inch-MacBook-Pro-Apple-M4-Max-chip-met-16%E2%80%91core-CPU-en-40%E2%80%91core-GPU-display-met-nanotextuur-Spacezwart",
-    refShop: void 0,
-    newRef: void 0,
-    dispNote: "Nano-texture Liquid Retina XDR (mini-LED)"
-  }
+  openBoxStudio("ob-studio-max40-1tb", studioVar("studio-max40"), 128, 1024, 5989, 6219, "5423", "mac-studio-m5-max-18x-cpu-40x-gpu-128gb-1tb", "listed Nov 3, Op bestelling, expected 22 Dec (was in stock, delivery 18 Nov, on Nov 16); up from €5.889 on Nov 10"),
+  openBoxStudio("ob-studio-max40-2tb", studioVar("studio-max40"), 128, 2048, 6439, 6769, "5424", "mac-studio-m5-max-18x-cpu-40x-gpu-128gb-2tb", "listed Nov 3, expected 8 Dec (was 28 Dec on Nov 16)"),
+  openBoxStudio("ob-studio-ultra30-2tb", studioVar("studio-ultra30"), 256, 2048, 11219, 11599, "5426", "mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb", "listed Nov 3, expected 10 Mar 2027, date marked uncertain (was 24 Feb on Nov 16)"),
+  openBox("ob-mbp14-m5max40-2tb", "mbp14", "14", 2048, 7109, 7709, "5127", "macbook-pro-14-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "Op bestelling, expected 22 Dec (was 8 Dec on Nov 16)"),
+  openBox("ob-mbp16-m5max40-2tb", "mbp16", "16", 2048, 7499, 7949, "5077", "macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "price up €100 to €7.499 on 1 Dec (was €7.399); in stock, delivery expected 3 Dec"),
+  openBox("ob-mbp16-m5max40-4tb", "mbp16", "16", 4096, 8499, 9049, "5091", "macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-4tb-spacezwart", "new listing Nov 11, Op bestelling, expected 11 Dec (was 27 Nov on Nov 16)"),
+  { ...openBox("acr-mbp16-m4max40-8tb", "mbp16", "16", 8192, 9579, 0, "", "", "Apple Certified Refurbished, listed Nov 13 (still listed 1 Dec), G1FWNN/A Space Black, nano-texture, ships within 24 h, limited stock"),
+    chip: "M4 Max", cpu: 16, bw: flat(546), power: "140W USB-C adapter included", battery: "100 Wh",
+    url: "https://www.apple.com/nl/shop/product/g1fwnn/a/Refurbished-16%E2%80%91inch-MacBook-Pro-Apple-M4-Max-chip-met-16%E2%80%91core-CPU-en-40%E2%80%91core-GPU-display-met-nanotextuur-Spacezwart", refShop: undefined, newRef: undefined, dispNote: "Nano-texture Liquid Retina XDR (mini-LED)" },
+  { ...openBox("acr-mbp16-m4max40-8tb-sv", "mbp16", "16", 8192, 9579, 0, "", "", "Apple Certified Refurbished, added since the Nov 16 check, G1FSNN/A Silver, nano-texture, ships within 24 h, limited stock"),
+    chip: "M4 Max", cpu: 16, colours: ["Silver"], bw: flat(546), power: "140W USB-C adapter included", battery: "100 Wh",
+    url: "https://www.apple.com/nl/shop/product/g1fsnn/a/Refurbished-16%E2%80%91inch-MacBook-Pro-Apple-M4-Max-chip-met-16%E2%80%91core-CPU-en-40%E2%80%91core-GPU-display-met-nanotextuur-Zilver", refShop: undefined, newRef: undefined, dispNote: "Nano-texture Liquid Retina XDR (mini-LED)" },
 ];
 const UPG = "https://upgreatest.nl/mac/mac-studio";
 const UPG14 = "https://upgreatest.nl/mac/macbook-pro-14";
@@ -700,49 +694,50 @@ const MM = "https://www.mediamarkt.nl/nl/product/_apple-z1u4000fcctomstdm5m18c40
 const up = (price, url, stock) => [{ shop: "UpGreatest", price, url, note: stock }];
 const retail = {
   "studio-max40|128|1024|0": [
-    { shop: "UpGreatest", price: 6089, url: "https://upgreatest.nl/product/5193/mac-studio-m5-max-18x-cpu-40x-gpu-128gb-1tb", note: "build to order, ETA 8 Dec" },
-    { shop: "Amac", price: 6219, url: "https://www.amac.nl/mac-studio-m5-max-18c-cpu-40c-gpu-128gb-1tb-10-gbit", note: "about 14 days delivery (Nov 16)" },
-    { shop: "MediaMarkt", price: 5899, url: "https://www.mediamarkt.nl/nl/product/_apple-mac-studio-m5-max-cpu-18-core-gpu-40-core-128-gb-1-tb-edition-2026-1914729.html", note: "Black Friday €5.899 (was €6.219); still out of stock online (Nov 16)" }
+    { shop: "UpGreatest", price: 6089, url: "https://upgreatest.nl/product/5193/mac-studio-m5-max-18x-cpu-40x-gpu-128gb-1tb", note: "in stock, delivery expected 2 Dec" },
+    { shop: "Amac", price: 6219, url: "https://www.amac.nl/mac-studio-m5-max-18c-cpu-40c-gpu-128gb-1tb-10-gbit", note: "about 14 days delivery (1 Dec)" },
+    { shop: "MediaMarkt", price: 6219, url: "https://www.mediamarkt.nl/nl/product/_apple-mac-studio-m5-max-cpu-18-core-gpu-40-core-128-gb-1-tb-edition-2026-1914729.html", note: "Black Friday €5.899 gone; page lists Apple's €6.219; online stock unverified (schema shows both InStock and OutOfStock)" },
   ],
   "studio-max40|128|2048|0": [
-    { shop: "UpGreatest", price: 6639, url: "https://upgreatest.nl/product/5191/mac-studio-m5-max-18x-cpu-40x-gpu-128gb-2tb", note: "in stock, delivery expected 18 Nov" },
-    { shop: "MediaMarkt", price: 6599, url: MM, note: "out of stock online since Nov 3 (still Nov 16)" }
+    { shop: "UpGreatest", price: 6639, url: "https://upgreatest.nl/product/5191/mac-studio-m5-max-18x-cpu-40x-gpu-128gb-2tb", note: "Op bestelling, expected 22 Dec (was in stock 18 Nov on Nov 16)" },
+    { shop: "MediaMarkt", price: 6769, url: MM, note: "Black Friday €6.599 gone; page lists Apple's €6.769; online stock unverified (schema shows both InStock and OutOfStock)" },
   ],
-  "studio-max40|64|1024|0": up(4329, UPG, "Op bestelling"),
-  "studio-max40|64|2048|0": up(4879, UPG, "in stock"),
-  "studio-max40|48|512|0": up(3559, UPG, "in stock"),
-  "studio-max32|36|512|0": up(2790, UPG, "in stock; €2.745 earlier"),
+  "studio-max40|128|4096|0": up(7739, "https://upgreatest.nl/product/5526/mac-studio-m5-max-18x-cpu-40x-gpu-128gb-4tb", "new listing, Op bestelling, expected 22 Dec; €130 below Apple"),
+  "studio-max40|64|1024|0": up(4329, UPG, "Op bestelling, expected 22 Dec"),
+  "studio-max40|64|2048|0": up(4879, UPG, "Op bestelling"),
+  "studio-max40|48|512|0": up(3559, UPG, "Op bestelling, expected 22 Dec (was in stock on Nov 16)"),
+  "studio-max32|36|512|0": up(2740, UPG, "in stock, delivery expected 2 Dec; down from €2.790 on Nov 16"),
   "studio-max32|36|1024|0": up(3359, UPG, "in stock"),
   "studio-ultra30|96|1024|0": up(6370, UPG, "build to order; €6.552 on Nov 13"),
-  "studio-ultra30|256|1024|0": [{ shop: "Amac", price: 11049, url: "https://www.amac.nl/mac-studio-m5-ultra-30c-cpu-64c-gpu-256gb-1tb-10-gbit", note: "not in stock online, about 14 days delivery (Nov 16)" }],
-  "studio-ultra30|256|2048|0": up(11419, "https://upgreatest.nl/product/5192/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb", "build to order, ETA 24 Feb 2027"),
-  "studio-ultra36|512|1024|0": up(24449, "https://upgreatest.nl/product/5405/mac-studio-m5-ultra-36x-cpu-80x-gpu-512gb-1tb", "build to order, ETA 24 Feb 2027"),
+  "studio-ultra30|256|1024|0": [{ shop: "Amac", price: 11049, url: "https://www.amac.nl/mac-studio-m5-ultra-30c-cpu-64c-gpu-256gb-1tb-10-gbit", note: "not in stock online, about 14 days delivery (1 Dec)" }],
+  "studio-ultra30|256|2048|0": up(11419, "https://upgreatest.nl/product/5192/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb", "build to order, ETA 10 Mar 2027, date marked uncertain"),
+  "studio-ultra36|512|1024|0": up(24449, "https://upgreatest.nl/product/5405/mac-studio-m5-ultra-36x-cpu-80x-gpu-512gb-1tb", "build to order, ETA 10 Mar 2027, date marked uncertain"),
   "mbp14-m6|16|1024|0": up(2106, UPG14, "in stock, Space Black or Silver; was €2.279 on Nov 3"),
-  "mbp14-m6|24|1024|0": up(2305, UPG14, "in stock, Space Black or Silver; was €2.499 on Nov 3"),
-  "mbp14-m6|32|1024|0": up(2663, UPG14, "in stock, Space Black or Silver; Silver was €2.504 on Nov 13"),
-  "mbp14o-m5pro15|24|1024|0": up(3030, "https://upgreatest.nl/product/5406/macbook-pro-14-inch-proled-xdr-m5-pro-15x-cpu-16x-gpu-24gb-1tb-spacezwart", "in stock, Space Black or Silver"),
-  "mbp14o-m5pro18|48|1024|0": up(3844, "https://upgreatest.nl/product/5409/macbook-pro-14-inch-proled-xdr-m5-pro-18x-cpu-20x-gpu-48gb-1tb-spacezwart", "in stock, Space Black or Silver"),
-  "mbp14o-m5max32|36|2048|0": up(4748, "https://upgreatest.nl/product/5411/macbook-pro-14-inch-proled-xdr-m5-max-18x-cpu-32x-gpu-36gb-2tb-spacezwart", "in stock, Space Black or Silver"),
-  "mbp14o-m5max40|48|2048|0": up(5909, "https://upgreatest.nl/product/5435/macbook-pro-14-inch-proled-xdr-m5-max-18x-cpu-40x-gpu-48gb-2tb-spacezwart", "listed Nov 4, Space Black or Silver, expected 8 Dec; €5.659 until Nov 10, discount gone Nov 11"),
+  "mbp14-m6|24|1024|0": up(2449, UPG14, "in stock, Space Black or Silver, delivery expected 3 Dec; up from €2.305 on Nov 16"),
+  "mbp14-m6|32|1024|0": up(2668, UPG14, "Op bestelling, Space Black, expected 31 Dec; Silver €2.769 in stock (delivery 3 Dec)"),
+  "mbp14o-m5pro15|24|1024|0": up(3220, "https://upgreatest.nl/product/5408/macbook-pro-14-inch-proled-xdr-m5-pro-15x-cpu-16x-gpu-24gb-1tb-zilver", "Op bestelling, Silver, expected 22 Dec; Space Black €3.249 in stock (delivery 2 Dec); up from €3.030 on Nov 16"),
+  "mbp14o-m5pro18|48|1024|0": up(3842, "https://upgreatest.nl/product/5409/macbook-pro-14-inch-proled-xdr-m5-pro-18x-cpu-20x-gpu-48gb-1tb-spacezwart", "in stock, Space Black €3.842 or Silver €3.844, delivery expected 2 Dec"),
+  "mbp14o-m5max32|36|2048|0": up(5172, "https://upgreatest.nl/product/5412/macbook-pro-14-inch-proled-xdr-m5-max-18x-cpu-32x-gpu-36gb-2tb-zilver", "in stock, Silver €5.172 or Space Black €5.174, delivery expected 2 Dec; up from €4.748 on Nov 16"),
+  "mbp14o-m5max40|48|2048|0": up(5909, "https://upgreatest.nl/product/5435/macbook-pro-14-inch-proled-xdr-m5-max-18x-cpu-40x-gpu-48gb-2tb-spacezwart", "listed Nov 4, Space Black or Silver, expected 22 Dec (was 8 Dec on Nov 16); €5.659 until Nov 10, discount gone Nov 11"),
   "mbp16o-m5pro18|24|1024|0": up(3571, "https://upgreatest.nl/product/5414/macbook-pro-16-inch-proled-xdr-m5-pro-18x-cpu-20x-gpu-24gb-1tb-spacezwart", "in stock, Space Black or Silver"),
-  "mbp16o-m5pro18|48|1024|0": up(4168, "https://upgreatest.nl/product/5416/macbook-pro-16-inch-proled-xdr-m5-pro-18x-cpu-20x-gpu-48gb-1tb-zilver", "in stock, Silver; Space Black €4.428"),
+  "mbp16o-m5pro18|48|1024|0": up(4168, "https://upgreatest.nl/product/5416/macbook-pro-16-inch-proled-xdr-m5-pro-18x-cpu-20x-gpu-48gb-1tb-zilver", "in stock, Silver or Space Black (Space Black was €4.428 on Nov 16), delivery expected 2 Dec"),
   "mbp16o-m5max32|36|2048|0": up(5109, "https://upgreatest.nl/product/5418/macbook-pro-16-inch-proled-xdr-m5-max-18x-cpu-32x-gpu-36gb-2tb-spacezwart", "in stock, Space Black or Silver"),
   "mbp16o-m5max40|48|2048|0": up(5651, "https://upgreatest.nl/product/5419/macbook-pro-16-inch-proled-xdr-m5-max-18x-cpu-40x-gpu-48gb-2tb-spacezwart", "in stock, Space Black or Silver; €6.149 on Nov 13"),
-  "mbp14-m5pro15|24|1024|0": up(2670, UPG14, "in stock, Space Black; Silver €2.699 (Op bestelling)"),
-  "mbp14-m5pro15|24|2048|0": up(3110, UPG14, "in stock, Silver; Space Black €3.141"),
-  "mbp14-m5pro18|24|2048|0": up(3365, UPG14, "in stock, Space Black; Silver Op bestelling"),
-  "mbp14-m5pro18|48|1024|0": up(3659, UPG14, "in stock, Space Black"),
+  "mbp14-m5pro15|24|1024|0": up(2669, UPG14, "in stock, Space Black; Silver €2.692 (Op bestelling)"),
+  "mbp14-m5pro15|24|2048|0": up(3141, UPG14, "in stock, Space Black, delivery expected 2 Dec; Silver €3.174 in stock (delivery 3 Dec); cheapest was Silver €3.110 on Nov 16"),
+  "mbp14-m5pro18|24|2048|0": up(3365, UPG14, "in stock, Space Black; Silver €3.400 in stock"),
+  "mbp14-m5pro18|48|1024|0": up(3559, UPG14, "Op bestelling, Space Black, expected 22 Dec; down from €3.659 on Nov 16"),
   "mbp14-m5max32|36|2048|0": up(4352, UPG14, "Op bestelling, Space Black; Silver €4.354 in stock"),
   "mbp14-m5max40|48|2048|0": up(5059, UPG14, "in stock, Space Black"),
   // "mbp14-m5max40|128|2048|0": UpGreatest's €7.309 listing (product 5147, in stock Nov 12) was gone on Nov 13; the page redirects to the category
-  "mbp16-m5pro18|24|1024|0": up(3096, UPG16, "in stock, Silver; Space Black €3.099"),
-  "mbp16-m5pro18|48|1024|0": up(3689, UPG16, "in stock, Space Black; Silver Op bestelling"),
+  "mbp16-m5pro18|24|1024|0": up(3096, UPG16, "Op bestelling, Silver; Space Black €3.099 in stock"),
+  "mbp16-m5pro18|48|1024|0": up(3974, UPG16, "Op bestelling, Silver €3.974 or Space Black €4.049, expected 22 Dec; up from €3.689 on Nov 16"),
   "mbp16-m5pro18|64|1024|0": up(4399, UPG16, "Op bestelling, Space Black"),
   // "mbp16-m5pro18|64|2048|0": no longer listed at UpGreatest (absent on Nov 13 and Nov 16)
   "mbp16-m5max32|36|2048|0": up(4621, UPG16, "in stock, Silver; Space Black €4.624"),
   "mbp16-m5max40|48|2048|0": up(5160, UPG16, "in stock, Space Black; Silver Op bestelling"),
-  "mbp16-m5max40|64|2048|0": up(5789, UPG16, "in stock, Space Black; €5.989 on Nov 13"),
-  "mbp16-m5max40|128|2048|0": up(7749, "https://upgreatest.nl/product/5143/macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "Op bestelling, Space Black, expected 8 Dec (was in stock Nov 9)")
+  "mbp16-m5max40|64|2048|0": up(5889, UPG16, "Op bestelling, Space Black, expected 22 Dec; up from €5.789 on Nov 16"),
+  "mbp16-m5max40|128|2048|0": up(7749, "https://upgreatest.nl/product/5143/macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart", "Op bestelling, Space Black, expected 22 Dec (was 8 Dec on Nov 16)"),
 };
 const keys = (r) => Object.keys(r).map(Number).sort((a, b) => a - b);
 const buildConfigs = () => {
@@ -977,7 +972,7 @@ function App() {
     Page,
     {
       title: "Mac picker for local AI",
-      summary: "Every orderable Mac config in the Netherlands (" + ALL.length + " priced configs across " + (FAMILY_OPTS.length - 1) + " models), ranked by your needs. Apple NL configurator prices re-checked Nov 16, 2026, incl. VAT; shops re-checked the same day.",
+      summary: "Every orderable Mac config in the Netherlands (" + ALL.length + " priced configs across " + (FAMILY_OPTS.length - 1) + " models), ranked by your needs. Apple NL configurator prices re-checked 1 Dec 2026, incl. VAT; shops re-checked the same day.",
       width: "wide"
     },
     /* @__PURE__ */ h(Section, { heading: "Your needs" }, /* @__PURE__ */ h(Text, null, "[Back to start](index.html)"), /* @__PURE__ */ h(Grid, { columns: 4 }, /* @__PURE__ */ h(Input, { label: "Max budget (€)", type: "number", value: budget, onChange: (v) => setBudget(v) }), /* @__PURE__ */ h(Select, { label: "Model", options: FAMILY_OPTS, value: family, onChange: (v) => setFamily(v) }), /* @__PURE__ */ h(Select, { label: "Chip", options: CHIP_OPTS, value: chip, onChange: (v) => setChip(v) }), /* @__PURE__ */ h(Select, { label: "Memory (at least)", options: MEM_OPTS, value: mem, onChange: (v) => setMem(v) }), /* @__PURE__ */ h(Select, { label: "CPU cores", options: CPU_OPTS, value: cpu, onChange: (v) => setCpu(v) }), /* @__PURE__ */ h(Select, { label: "GPU cores", options: GPU_OPTS, value: gpu, onChange: (v) => setGpu(v) }), /* @__PURE__ */ h(Select, { label: "Minimum bandwidth", options: BW_OPTS, value: bw, onChange: (v) => setBw(v) }), /* @__PURE__ */ h(Select, { label: "Minimum storage", options: SSD_OPTS, value: ssd, onChange: (v) => setSsd(v) }), /* @__PURE__ */ h(Select, { label: "Colour", options: COLOUR_OPTS, value: colour, onChange: (v) => setColour(v) }), /* @__PURE__ */ h(Toggle, { label: "Exactly this memory", value: exact, onChange: (v) => setExact(v) }), /* @__PURE__ */ h(Toggle, { label: "Needs 10Gb Ethernet", value: eth, onChange: (v) => setEth(v) })), /* @__PURE__ */ h(Grid, { columns: 3 }, /* @__PURE__ */ h(
@@ -1039,7 +1034,7 @@ function App() {
       Section,
       {
         heading: "Ranked matches (" + (ranked.length > 25 ? "top 25 of " : "") + ranked.length + ")",
-        caption: "Prices incl. VAT, Nov 16, 2026. Best price is the lowest of Apple NL and the retailers checked. Most high-memory configs are build to order."
+        caption: "Prices incl. VAT, 1 Dec 2026. Best price is the lowest of Apple NL and the retailers checked. Most high-memory configs are build to order."
       },
       /* @__PURE__ */ h(
         Table,
@@ -1058,13 +1053,13 @@ function App() {
         }
       )
     ) : null,
-    /* @__PURE__ */ h(Section, { heading: "More power: Mac Studio M5 Ultra, 256GB", caption: "A second pick if the M5 Max 40c is not enough. Apple NL prices re-checked Nov 16, 2026, incl. VAT." }, /* @__PURE__ */ h(Callout, { lead: "About 2x the Max on paper, with 128GB more memory", tone: "info" }, "The M5 Ultra has 1.2 TB/s of bandwidth against 614 GB/s and up to 80 GPU cores against 40, so roughly twice the Max for LLM tokens/s and image/video generation, and 256GB of memory against 128GB. Apple NL: " + eur(applePrice("studio-ultra36|256|1024|0")) + " for 36c CPU / 80c GPU with 1TB, or " + eur(applePrice("studio-ultra30|256|1024|0")) + " for 30c/64c (Amac has the same price, not in stock online, about 14 days delivery). Community figures (llmcheck.net): M5 Max 128GB vs M5 Ultra 43 vs 88 tok/s on Qwen3.5-122B-A10B and 76 vs 120 tok/s on gpt-oss-120B, so the real gain is about 1.6x to 2x. To see every storage tier, set Model to Mac Studio, Chip to M5 Ultra and Memory to 256GB."), /* @__PURE__ */ h(
+    /* @__PURE__ */ h(Section, { heading: "More power: Mac Studio M5 Ultra, 256GB", caption: "A second pick if the M5 Max 40c is not enough. Apple NL prices re-checked 1 Dec 2026, incl. VAT." }, /* @__PURE__ */ h(Callout, { lead: "About 2x the Max on paper, with 128GB more memory", tone: "info" }, "The M5 Ultra has 1.2 TB/s of bandwidth against 614 GB/s and up to 80 GPU cores against 40, so roughly twice the Max for LLM tokens/s and image/video generation, and 256GB of memory against 128GB. Apple NL: " + eur(applePrice("studio-ultra36|256|1024|0")) + " for 36c CPU / 80c GPU with 1TB, or " + eur(applePrice("studio-ultra30|256|1024|0")) + " for 30c/64c (Amac has the same price, not in stock online, about 14 days delivery). Community figures (llmcheck.net): M5 Max 128GB vs M5 Ultra 43 vs 88 tok/s on Qwen3.5-122B-A10B and 76 vs 120 tok/s on gpt-oss-120B, so the real gain is about 1.6x to 2x. To see every storage tier, set Model to Mac Studio, Chip to M5 Ultra and Memory to 256GB."), /* @__PURE__ */ h(
       LinkCards,
       {
         links: [
           { title: "Mac Studio M5 Ultra (configure 256GB)", site: "apple.com/nl", href: STUDIO_ULTRA },
-          { title: "Mac Studio M5 Ultra 30c/64c 256GB/2TB, " + eur(11419) + ", ETA 24 Feb 2027", site: "upgreatest.nl", href: "https://upgreatest.nl/product/5192/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb" },
-          { title: "Mac Studio M5 Ultra 30c/64c 256GB/2TB open box, " + eur(11219) + ", expected 24 Feb 2027", site: "upgreatest.nl", href: "https://upgreatest.nl/product/5426/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb" },
+          { title: "Mac Studio M5 Ultra 30c/64c 256GB/2TB, " + eur(11419) + ", ETA 10 Mar 2027 (uncertain)", site: "upgreatest.nl", href: "https://upgreatest.nl/product/5192/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb" },
+          { title: "Mac Studio M5 Ultra 30c/64c 256GB/2TB open box, " + eur(11219) + ", expected 10 Mar 2027 (uncertain)", site: "upgreatest.nl", href: "https://upgreatest.nl/product/5426/mac-studio-m5-ultra-30x-cpu-64x-gpu-256gb-2tb" },
           { title: "Mac Studio M5 Ultra 30c/64c 256GB/1TB, " + eur(11049) + ", about 14 days delivery", site: "amac.nl", href: "https://www.amac.nl/mac-studio-m5-ultra-30c-cpu-64c-gpu-256gb-1tb-10-gbit" }
         ]
       }
@@ -1081,11 +1076,12 @@ function App() {
         align: ["start", "start", "start", "start"]
       }
     )),
-    /* @__PURE__ */ h(Section, { heading: "Notes" }, /* @__PURE__ */ h(Text, null, "Covers " + newCount + ` new configs from base price plus Apple's option deltas: MacBook Air 13"/15", MacBook Pro 14"/16" (LCD and the new OLED), iMac 24", Mac mini and Mac Studio, every chip, memory, storage and display combination Apple allows. Plus ` + refurbVariants.length + ' refurbished 128GB+ configs: open-box MacBook Pros and Mac Studios from UpGreatest, plus one Apple Certified Refurbished 16" M4 Max 128GB/8TB (listed since Nov 13). Colour and keyboard layout never change the price. Bandwidth drives LLM token speed; GPU cores drive image and video speed. Token speeds marked estimated scale the measured M5 Max figure by bandwidth; M6 bandwidth is assumed (153 GB/s at 16GB, 170 GB/s above) until Apple or a review confirms it.'), /* @__PURE__ */ h(Text, null, `Not included: the MacBook Neo (A18 Pro, 8GB), Apple Certified Refurbished below 128GB (the only 128GB unit on Nov 16 is included above), iMac M6 12-core with 32GB and 256GB (the configurator will not price it), and shops without usable prices: Coolblue (reachable, but lists no 128GB+ Macs), Bol (search results load, but no 128GB+ Macs listed on Nov 16), Tweakers (DPG consent wall blocks automated access) and TechFabrique (listings not readable). OLED MacBook Pro 128GB totals were re-checked live on Nov 16 (14" €8.109; 16" €8.449) and are unchanged since Nov 4. UpGreatest open-box listings do not state the display type, so the display filter excludes them (the Apple refurbished M4 Max is excluded too). Retailer prices come from the [128GB tracker](tracker.html) and UpGreatest's site; all offers re-read on the afternoon of Nov 16, 2026 (UpGreatest's OLED MacBook Pro listings were added that day). MediaMarkt's Studio 128GB/1TB is Black Friday €5.899 (was €6.219) and 128GB/2TB is €6.599; both remain unavailable online as of Nov 16.`)),
+    /* @__PURE__ */ h(Section, { heading: "Notes" }, /* @__PURE__ */ h(Text, null, "Covers " + newCount + " new configs from base price plus Apple's option deltas: MacBook Air 13\"/15\", MacBook Pro 14\"/16\" (LCD and the new OLED), iMac 24\", Mac mini and Mac Studio, every chip, memory, storage and display combination Apple allows. Plus " + refurbVariants.length + " refurbished 128GB+ configs: open-box MacBook Pros and Mac Studios from UpGreatest, plus Apple Certified Refurbished 16\" M4 Max 128GB/8TB in Space Black and Silver (listed since Nov 13; Silver added since Nov 16). Colour and keyboard layout never change the price. Bandwidth drives LLM token speed; GPU cores drive image and video speed. Token speeds marked estimated scale the measured M5 Max figure by bandwidth; M6 bandwidth is assumed (153 GB/s at 16GB, 170 GB/s above) until Apple or a review confirms it."), /* @__PURE__ */ h(Text, null, "Not included: the MacBook Neo (A18 Pro, 8GB), Apple Certified Refurbished below 128GB (the 128GB units on 1 Dec are the 16\" M4 Max 128GB/8TB in Space Black and Silver, included above), iMac M6 12-core with 32GB and 256GB (the configurator will not price it), and shops without usable prices: Coolblue (reachable, but lists no 128GB+ Macs), Bol (HTTP 403 on 1 Dec), Tweakers (DPG consent wall blocks automated access) and TechFabrique (listings not readable). OLED MacBook Pro 128GB totals were re-checked live on 1 Dec (14\" €8.109; 16\" €8.449) and are unchanged since Nov 4. UpGreatest open-box listings do not state the display type, so the display filter excludes them (the Apple refurbished M4 Max units are excluded too, because they are nano-texture only). Retailer prices come from the [128GB tracker](tracker.html) and UpGreatest's site; all offers re-read on the late morning of 1 Dec 2026. MediaMarkt's Studio 128GB/1TB and 128GB/2TB no longer show the Black Friday €5.899 / €6.599 prices (pages now list Apple's €6.219 / €6.769); online stock is unverified because schema.org marks the same SKUs as both InStock and OutOfStock.")),
     /* @__PURE__ */ h(Section, { heading: "New since Oct 26" }, /* @__PURE__ */ h(
       NumberedList,
       {
         items: [
+          "1 Dec (about 12:00 Europe/Amsterdam): first full refresh since the daily routine paused on 17 Nov. No new or discontinued M5-or-newer lines at Apple NL, and nothing announced but not yet orderable; a full live configurator crawl matches the 16 Nov totals (same display finish). New 128GB+ offer: UpGreatest Mac Studio M5 Max 128GB/4TB at " + eur(7739) + " (€130 below Apple, expected 22 Dec). Apple Certified Refurbished added a Silver 16\" M4 Max 128GB/8TB (G1FSNN/A) at " + eur(9579) + " alongside the Space Black unit. 128GB+ price change: open-box 16\" 128GB/2TB up €100 to " + eur(7499) + ", in stock, delivery 3 Dec. MediaMarkt Black Friday " + eur(5899) + " / " + eur(6599) + " prices are gone (pages now list Apple's " + eur(6219) + " / " + eur(6769) + "; stock unverified). UpGreatest stock: new Studio Max 128GB/1TB (" + eur(6089) + ") in stock, delivery 2 Dec; open-box Studio Max 128GB/1TB, new 128GB/2TB, new 16\" 128GB/2TB, open-box 14\" 128GB/2TB and OLED 14\" 48GB expected 22 Dec; open-box Studio Max 128GB/2TB 8 Dec; open-box 16\" 128GB/4TB 11 Dec; Ultra dates 10 Mar 2027, marked uncertain. Below 128GB, verified UpGreatest price moves include the 14\" M6 24GB/1TB up to " + eur(2449) + " (was " + eur(2305) + "), the 14\" OLED M5 Pro 24GB/1TB up to " + eur(3220) + " (was " + eur(3030) + "), the 14\" OLED M5 Max 36GB/2TB up to " + eur(5172) + " (was " + eur(4748) + "), the 16\" M5 Pro 48GB/1TB up to " + eur(3974) + " (was " + eur(3689) + "), the 16\" M5 Max 64GB/2TB up to " + eur(5889) + " (was " + eur(5789) + "), the 14\" M5 Pro 48GB/1TB down to " + eur(3559) + " (was " + eur(3659) + "), and the Studio M5 Max 32c 36GB/512GB down to " + eur(2740) + " (was " + eur(2790) + "). llamaperf medians for M5 Max 128GB and M5 Ultra 256GB are unchanged; the M5 Ultra 512GB most-run median is now DeepSeek V4.1 Flash 4-bit at 49.5 tok/s. Phosphene (updated 1 Dec; 112,736 renders from 3,471 Macs) still puts a 5-second LTX-2.5 576p clip at about 45 s / 1 min 20 s / 2 min 30 s on M5 Ultra / Max / Pro. Bol returned HTTP 403; Tweakers still blocked; Coolblue lists no 128GB+ Macs.",
           `Nov 16 (about 15:30): no meaningful change on 128GB+ configs. Apple NL is unchanged: a full live crawl of every configurator (all chip, memory and storage combinations and add-ons, incl. OLED and Ultra 512GB) matches Nov 14 exactly, and the buy-mac page lists no new line. Apple Newsroom NL and global have no new Mac or chip. Apple Certified Refurbished NL still lists the 16" M4 Max 128GB/8TB nano-texture at €9.579. No price changes on any 128GB+ config at UpGreatest, MediaMarkt (€5.899 / €6.599, both out of stock online) or Amac (back online: €6.219 / €11.049, about 14 days delivery). UpGreatest stock: open-box Studio Max 128GB/1TB (€5.989) and open-box 16" 128GB/2TB (€7.399) are in stock again, delivery 18 Nov; new Studio Max 128GB/2TB in stock, 18 Nov; open-box 16" 128GB/4TB 27 Nov; new Studio Max 128GB/1TB, new 16" 128GB/2TB, open-box 14" 128GB/2TB and OLED 14" 48GB 8 Dec; open-box Studio Max 128GB/2TB 28 Dec; Ultra 24 Feb 2027. Below 128GB, all UpGreatest offers were re-read: new to this picker are its 7 other OLED MacBook Pro listings, €319–€598 below Apple (for example 16" OLED M5 Max 48GB/2TB €5.651, down from €6.149 on Nov 13, against Apple's €6.249); the 16" M5 Max 64GB/2TB fell to €5.789 (was €5.989), the Ultra 96GB/1TB to €6.370 (was €6.552), and 12 other sub-128GB UpGreatest prices shown here moved by €7–€147 (M6, M5 Pro and M5 Max MacBook Pros, Studio M5 Max 32c); the 16" M5 Pro 64GB/2TB (€4.949) is no longer listed and was removed. New benchmarks: three llamaperf M5 Ultra reports (Nov 14–16: Qwen3.8 Flash-Next about 100 tok/s at 130K–200K context on 256GB; DeepSeek V4.1 Flash 64.1 tok/s and GLM-5.3 753B 25.7 tok/s on 512GB) and Phosphene's crowd-sourced video timings (5-second LTX-2.5 576p clip: M5 Ultra about 45 s, M5 Max 1 min 20 s, M5 Pro 2 min 30 s).`,
           `Nov 13 (about 15:35): two real changes. Apple Certified Refurbished NL lists a 128GB Mac again, the first since Oct 26: MacBook Pro 16" M4 Max 16c CPU / 40c GPU, 128GB/8TB, nano-texture, Space Black (G1FWNN/A), €9.579, ships within 24 h, limited stock (546 GB/s; a new M5 Max 16" 128GB/8TB nano-texture is €11.414 at Apple NL). And UpGreatest's new MacBook Pro 14" M5 Max 128GB/2TB (€7.309, in stock on Nov 12) is gone: its page now redirects to the category. The cheapest new 14" 128GB is now Apple NL at €7.709, and the open box is still €7.109. Apple NL is unchanged: every 128GB+ configurator total and base price is the same. Apple Newsroom NL and global have no new Mac or chip (the only new post is Apple HomeView, Nov 13). MediaMarkt is unchanged at €5.899 / €6.599, both out of stock online. UpGreatest stock moves: open-box Studio Max 128GB/1TB (€5.989) went from in stock to Op bestelling, expected 18 Nov. Open-box Studio Max 128GB/2TB is now 24 Dec (was 18 Nov). Open-box Ultra 256GB/2TB is back to 22 Feb 2027 (was 23 Nov). New Studio Max 128GB/2TB is still in stock, delivery 17 Nov. Open-box 16" 128GB/2TB and 128GB/4TB: 24 Nov. New Studio Max 128GB/1TB, new 16" 128GB/2TB, open-box 14" 128GB/2TB and OLED 14" 48GB: 5 Dec. Ultra build-to-order: 22 Feb 2027. Amac's site was down for maintenance (HTTP 503), so its prices are still the Nov 12 ones. Tweakers is still behind the DPG consent wall. New llamaperf report (Nov 13): Qwen3.8 Flash-Next on an M5 Max 128GB averages about 68 tok/s over an agent session (mlx-serve, 4.7-bit MLX, 100K–190K context). Medians are unchanged.`,
           'Nov 12 afternoon (about 15:30): re-checked everything live. No changes at Apple NL (every 128GB+ configurator total and every base price unchanged), in Apple Newsroom NL or global (no new Mac or chip), at MediaMarkt (€5.899 / €6.599, both still out of stock online), Amac, Coolblue or Bol. No UpGreatest price changes on 128GB+ configs and no new or removed listings; delivery dates moved a day: open-box Studio Max 128GB/1TB, new Studio Max 128GB/2TB and new 14" 128GB/2TB in stock, delivery 14 Nov; new Studio Max 128GB/1TB, new 16" 128GB/2TB, open-box 14" 128GB/2TB and OLED 14" 48GB 4 Dec; Ultra build-to-order 20 Feb 2027. Apple Certified Refurbished NL still tops out at 64GB (only cheaper models rotated). llamaperf medians unchanged; Tweakers still behind the DPG consent wall.',
