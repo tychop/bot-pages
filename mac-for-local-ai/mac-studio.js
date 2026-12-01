@@ -1,5 +1,5 @@
 import { Page, Section, Text, Table, Select, Toggle, Grid, Properties, Callout, LinkCards, Metrics, Floating, useState, h } from "./runtime.js";
-const AS_OF = "16 Nov 2026";
+const AS_OF = "1 Dec 2026";
 const eur = (n) => {
   const ints = Math.abs(n - Math.round(n)) < 1e-3;
   return (n < 0 ? "−" : "") + "€" + Math.abs(n).toLocaleString("nl-NL", { minimumFractionDigits: ints ? 0 : 2, maximumFractionDigits: 2 });
