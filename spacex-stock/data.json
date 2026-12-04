@@ -1,21 +1,21 @@
 {
-  "updated": "Thu 3 Dec 2026, 15:45 CET (Europe/Amsterdam) · market data: Dec 2 close",
+  "updated": "Fri 4 Dec 2026, 15:40 CET (Europe/Amsterdam) · market data: Dec 3 close",
   "market": {
-    "price": 139.87,
-    "capT": 1.89,
-    "change": "+1.72%",
-    "changeUsd": 2.37,
-    "changeNote": "Dec 2 close",
+    "price": 138.74,
+    "capT": 1.88,
+    "change": "-0.81%",
+    "changeUsd": -1.13,
+    "changeNote": "Dec 3 close",
     "nextCatalyst": {
-      "name": "Tesla annual meeting",
-      "at": "2026-12-03T21:00:00.000Z",
-      "when": "Thu 3 Dec, 22:00 CET (Austin)"
+      "name": "Main lock-up expiry",
+      "at": "2026-12-08T21:00:00.000Z",
+      "when": "Tue 8 Dec, after the close"
     }
   },
   "vol": {
-    "iv": 0.516,
-    "rv20": 0.702,
-    "asOf": "Dec 2 2026 close"
+    "iv": 0.557,
+    "rv20": 0.688,
+    "asOf": "Dec 3 2026 close"
   },
   "shortWeights": {
     "starlink": [
@@ -519,6 +519,56 @@
           "top1": 0.35
         }
       }
+    },
+    {
+      "date": "2026-12-04",
+      "priceDate": "2026-12-03",
+      "price": 138.74,
+      "priceNote": "Dec 3 close",
+      "readings": {
+        "1d": {
+          "rise": 0.4672,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1w": {
+          "rise": 0.4907,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1m": {
+          "rise": 0.4833,
+          "x2": 0.00002,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1y": {
+          "rise": 0.55,
+          "x2": 0.1,
+          "x10": 0.002,
+          "x100": 0.00001,
+          "top1": 0.1
+        },
+        "5y": {
+          "rise": 0.6,
+          "x2": 0.35,
+          "x10": 0.02,
+          "x100": 0.0005,
+          "top1": 0.3
+        },
+        "10y": {
+          "rise": 0.62,
+          "x2": 0.45,
+          "x10": 0.06,
+          "x100": 0.003,
+          "top1": 0.35
+        }
+      }
     }
   ],
   "closes": [
@@ -733,6 +783,10 @@
     {
       "date": "2026-12-02",
       "close": 139.87
+    },
+    {
+      "date": "2026-12-03",
+      "close": 138.74
     }
   ],
   "factors": [
@@ -780,6 +834,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 3",
+          "title": "Alaska Air Group: Starlink Wi-Fi now on 171 aircraft (45% of fleet), full fleet by end-2027. Score stays +4",
+          "meta": "X post (@SawyerMerritt, citing Alaska Airlines), unverified"
+        },
         {
           "lead": "Dec 1",
           "title": "No Falcon 9 Starlink launch in November, the first such month since 2022, as SpaceX shifts Starlink deployment to Starship and V3 satellites",
@@ -872,6 +931,7 @@
         }
       ],
       "links": [
+        "xAlaska",
         "spaceNoF9",
         "xBrazil1M",
         "xPromo1227",
@@ -949,6 +1009,16 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 4",
+          "title": "NASASpaceflight: SpaceX runs dual pre-launch flows; Flight 16 (B23 + S43) targets mid-December (NET Dec 16) from Starbase, while Flight 17's vehicles ship to Florida for Starship's first launch from there. A static fire of B23 is expected in coming days. Still unconfirmed by SpaceX. Score stays +4",
+          "meta": "X post (@NASASpaceflight)"
+        },
+        {
+          "lead": "Dec 4",
+          "title": "Falcon 9 launched MDA CHORUS (two MDA radar satellites, two ICEYE, one SEOPS) from Cape Canaveral at 13:55 CET; booster B1090 landed on its 15th flight; 126th Falcon 9 flight of 2026. NROL-132 status not confirmed here",
+          "meta": "Space.com, Space Coast Wire"
+        },
         {
           "lead": "Dec 3",
           "title": "NASASpaceflight: Flight 16 could slip into early 2027; B23 and S43 are still testing and Pad 2 needs chopstick repairs before the B23 static fire. A Dec 16 Coast Guard reentry notice is read as Flight 16 (unconfirmed). Score stays +4",
@@ -1041,6 +1111,8 @@
         }
       ],
       "links": [
+        "xNsfF16",
+        "spaceChorus",
         "f16desk1203",
         "teslaratiStack",
         "sxChorus",
@@ -1127,6 +1199,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 1–4",
+          "title": "Nvidia's Kyber Galaxy detail: 72 Rubin GPUs + 36 Vera CPUs per satellite (3.6 exaflops NVFP4), a third the mass and volume of the ground rack; FCC order (Nov 25) requires first Starmind deployment by 2033; Musk expects first launch Q3 2027, volume 2028–29. Score stays +1",
+          "meta": "NVIDIA Newsroom, Space.com"
+        },
+        {
           "lead": "Dec 2",
           "title": "Clip reposted by Musk: he predicts SpaceX will launch more AI compute to space each year than Earth's cumulative total within five years. Score stays +1",
           "meta": "X post, unverified"
@@ -1193,6 +1270,8 @@
         }
       ],
       "links": [
+        "nvKyber1201",
+        "tipRklb1204",
         "xSpaceCompute5y",
         "cnbcKyber",
         "xMuskKyber",
@@ -1445,6 +1524,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 3",
+          "title": "@Tesla (Dec 3, 22:43 CET): Giga Texas chip fab commissions machinery in H1 2027, first test chip around June, volume production still targeted for late 2028, 1M wafers a month after 2032. This restates the schedule but does not address the EUV-tool slip reported Dec 2. Score stays −1",
+          "meta": "X post (@Tesla, primary), unverified by independent source"
+        },
+        {
           "lead": "Dec 2",
           "title": "The Information (via Electrek): ASML's first EUV scanner for Terafab slips from end-2026 to early 2027 because the Austin test line isn't ready; ASML leaves most Terafab orders out of its forecasts; ~300 SpaceX and Tesla staff work as one team. Score 0 → −1",
           "meta": "Electrek citing The Information"
@@ -1481,6 +1565,7 @@
         }
       ],
       "links": [
+        "xTerafabTesla",
         "electrekTerafab",
         "tfTerafab",
         "terafabWindow",
@@ -1610,7 +1695,7 @@
         1,
         0.5
       ],
-      "line": "10-year at 5.08%, above 5% for a second session; a Dec 9 hike is ~90% priced",
+      "line": "10-year at 5.075% (flat Dec 3); payrolls −6,000 in November but a Dec 9 hike is still ~92% priced",
       "why": [
         "Long-duration growth stocks suffer most when rates rise; SPCX is priced on profits years away.",
         "The Fed is at 3.75–4.00%; hot October CPI and PPI (+6.5% y/y, most since Nov 2022) make a December hike certain, and the 10-year jumped 13 bp to above 5% on Nov 12 (score −3 → −4).",
@@ -1647,6 +1732,16 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 4",
+          "title": "November payrolls −6,000 vs +86,000–90,000 expected; unemployment 4.0% from 4.1%. Futures read it as keeping the Fed on course for a 25 bp hike on Dec 9 (~92% priced; >70% for another in January). Score stays −3",
+          "meta": "Yahoo Finance, FinanceFeeds, CNBC"
+        },
+        {
+          "lead": "Dec 3",
+          "title": "10-year yield unchanged at 5.075% after two days of rises, 0.235 pt below its Oct 5 high of 5.31%. Score stays −3",
+          "meta": "Morningstar (Dow Jones)"
+        },
         {
           "lead": "Dec 2",
           "title": "10-year +2 bp to 5.08%, above 5% for a second session; ADP payrolls rose moderately; a 25 bp hike on Dec 9 is ~90% priced, with some bets on 50 bp. Score stays −3",
@@ -1704,6 +1799,9 @@
         }
       ],
       "links": [
+        "mstarYld1203",
+        "yahooFut1204",
+        "cnbcMkt1203",
         "reutersMkt1202",
         "globicus1202",
         "invTrading1201",
@@ -1732,13 +1830,13 @@
       "name": "Nasdaq and AI-sector sentiment",
       "group": "External influence",
       "link": "Indirect",
-      "score": 0,
+      "score": -1,
       "w": [
         3,
         1,
         0.5
       ],
-      "line": "AI rebound paused: Nasdaq −0.45% on Dec 2 as Nvidia fell 3%; still in correction",
+      "line": "AI-demand scare: WSJ says OpenAI revenue is flat and ~20% below plan; Nasdaq-100 futures −1.9% and Nvidia −4% pre-market Dec 4",
       "why": [
         "SPCX trades as an AI-infrastructure stock now; it fell to $123.62 on Nov 5 on fears that the midterm result slows data center buildout.",
         "The Nasdaq rose 1.6% on Nov 11 and erased its post-election losses after CoreWeave's results, but SPCX fell 2.33% the same day.",
@@ -1775,6 +1873,16 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 4",
+          "title": "Pre-market: WSJ reports OpenAI's annualized revenue was ~$50B in November, flat for two months and ~20% below its Q4 target. Nasdaq-100 futures −1.9%, S&P futures −0.6%, Nvidia, AMD and Micron −3% to −4%; Anthropic also lower. Score 0 → −1 (reverses if the cash session recovers)",
+          "meta": "Yahoo Finance, TipRanks, Reuters (Investing.com)"
+        },
+        {
+          "lead": "Dec 3",
+          "title": "Nasdaq +0.34% to 24,773 and S&P 500 +0.06% as chips jumped (SOX +3.9%, AMD and Micron +5–7%) and cybersecurity rallied; Nvidia −0.8% at Huang's Senate hearing, Meta −2.9%, Microsoft −2% after an AI-and-encryption scare; the Dow snapped a 7-day rally; bitcoin −13%",
+          "meta": "CNBC, Reuters (Investing.com)"
+        },
         {
           "lead": "Dec 2",
           "title": "Nasdaq −0.45% to 24,689, ending a three-day rally; Nvidia −3.2% before Huang's Senate testimony; VIX 18.4. Score stays 0",
@@ -1852,6 +1960,9 @@
         }
       ],
       "links": [
+        "yahooFut1204",
+        "cnbcMkt1203",
+        "reutersMkt1203",
         "reutersMkt1202",
         "globicus1202",
         "reutersMkt1201",
@@ -1921,6 +2032,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 4",
+          "title": "Peers outran SpaceX this week: Rocket Lab +18% and AST SpaceMobile +13% vs SPCX +4% through Friday morning; Deutsche Bank warns of a launch shortage in 2029–31 as SpaceX shifts to Starship. Wall Street target ~$267 (TipRanks) vs $255 (StockAnalysis). Score stays −3",
+          "meta": "TipRanks, stockanalysis.com"
+        },
+        {
           "lead": "Nov 23–24",
           "title": "Jefferies starts at Buy, $210; Mizuho at Buy, $205; Morgan Stanley keeps $300 (bear $75, bull $600); consensus about $255",
           "meta": "CNBC, MarketBeat"
@@ -1932,6 +2048,7 @@
         }
       ],
       "links": [
+        "tipRklb1204",
         "cnbcJef",
         "mb1124",
         "cnbcMsGrid",
@@ -1980,6 +2097,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 4",
+          "title": "Lock-up expiry confirmed for after the close on Tuesday Dec 8 (up to ~797.6M shares); Friday and Monday are the last sessions before it. One X post claims Dec 8 is a single 328.4M-share tranche; that conflicts with TipRanks and is unverified. Score stays −2",
+          "meta": "FinanceFeeds, TipRanks; X post (unverified)"
+        },
+        {
           "lead": "Dec 3",
           "title": "The final 180-day lock-up expires after the close on Dec 8: up to 797.6M shares become eligible to sell (not a sale). Score stays −2",
           "meta": "TipRanks"
@@ -2011,6 +2133,7 @@
         }
       ],
       "links": [
+        "ffPre1204",
         "tipAtt1203",
         "tipUnlock",
         "lockup1208",
@@ -2061,12 +2184,19 @@
       ],
       "news": [
         {
+          "lead": "Dec 3–4",
+          "title": "Nasdaq: Anthropic (ANT) joins the Nasdaq-100 on Dec 21 under fast entry; reconstitution results are announced after the close on Dec 11. Orbit Alpha (third-party arithmetic) estimates SpaceX's weight could rise from 2.82% to at least ~4.3%, though the 4.5% cap rule may trim it and Anthropic's entry dilutes everyone. Score stays +1",
+          "meta": "Nasdaq, Orbit Alpha"
+        },
+        {
           "lead": "Nov 25",
           "title": "JPMorgan: a Tesla deal could speed S&P 500 entry, with index funds buying about 10% of the free float",
           "meta": "Yahoo Finance"
         }
       ],
       "links": [
+        "ndxAnt",
+        "orbitAlphaNdx",
         "yStarmindWk",
         "ndx",
         "foolSP",
@@ -2107,6 +2237,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 3–4",
+          "title": "Texas Parks and Wildlife will brief commissioners in closed session on Dec 11 on SpaceX's offer for ~1,200–1,300 acres around Starbase (Boca Chica State Park land); no vote, and the governor-elect asked it to wait. At a Cochise County town hall AG Mayes pressed SpaceX for legally binding commitments on water, power and jobs before the Dec 9 permit vote for the $50B Colossus 3 campus. Score stays −1",
+          "meta": "Texas Tribune, KOLD, Fox 10"
+        },
         {
           "lead": "Dec 2–3",
           "title": "AT&T asks the FCC to scrutinize the $8B 800 MHz purchase: was Grain SpaceX's 'stalking horse', and how will buildout rules be met? Next filing deadline Dec 8; SpaceX expects to close in H1 2027. Score stays −1",
@@ -2159,6 +2294,8 @@
         }
       ],
       "links": [
+        "ttBoca",
+        "koldMayes",
         "tipAtt1203",
         "tipFcc1202",
         "tcBloom",
@@ -2341,6 +2478,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 4",
+          "title": "Deutsche Bank: possible launch-capacity shortage in 2029–31 as SpaceX moves volume to Starship; Rocket Lab's Neutron has 16 missions booked but its debut slipped to 2027 on a propellant-tank problem. Supports the launch-cost lead. Score stays +2",
+          "meta": "TipRanks"
+        },
+        {
           "lead": "Dec 2–3",
           "title": "Russia launched a third batch of Rassvet, its Starlink rival (~30 satellites before this launch vs Starlink's 10,000+); the UK sanctioned five Rassvet developers. Score stays +2",
           "meta": "NBC News (Reuters), GOV.UK"
@@ -2382,6 +2524,7 @@
         }
       ],
       "links": [
+        "tipRklb1204",
         "nbcRassvet",
         "ukRassvet",
         "arsLeo",
@@ -2443,6 +2586,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 3–4",
+          "title": "Musk's X feed was mostly reposts and replies: the AI cryptography scare ('no immediate risk to your bank account or cryptocurrency', 1.9M views), Trump Accounts getting free SpaceX shares (2M+ claimed in 5 days), FSD 15.0.2 and Starlink India rebuttals; no SpaceX-specific operating news from him. Score stays −2",
+          "meta": "X posts (unverified)"
+        },
+        {
           "lead": "Dec 1",
           "title": "New Mexico's Grok lawsuit names Musk personally; FCC petition argues his Ukraine conduct should weigh against SpaceX licenses. Score stays −2",
           "meta": "nmdoj.gov, TipRanks"
@@ -2479,6 +2627,8 @@
         }
       ],
       "links": [
+        "xMuskCrypto",
+        "xTrumpAcct",
         "nmdoj",
         "tipFcc1202",
         "forbesAiBehind",
@@ -2538,6 +2688,16 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 3–4",
+          "title": "CNBC (Faber): special committees in 'heated negotiations', aiming to announce a deal before Christmas. At Tesla's meeting Chair Denholm said 'we have not yet reached an agreement, and we cannot guarantee that we will'. Musk says he is not involved as a 'conflicted party'. SPCX −6% and TSLA +15% since Oct 20. Score stays 0",
+          "meta": "CNBC, TechCrunch, X post (@SawyerMerritt, unverified)"
+        },
+        {
+          "lead": "Dec 4",
+          "title": "On X, merger-arbitrage threads argue any Tesla premium could vanish over a ~12-month close (3.45 SPCX per TSLA at a 15% premium) and fund manager Gary Black is quoted (via Benzinga) expecting SPCX −15–20% from announcement to close; bulls argue a holding-company structure and a post-unlock announcement. Dilution is the main market worry",
+          "meta": "X posts (unverified); FinanceFeeds"
+        },
         {
           "lead": "Dec 3",
           "title": "Bloomberg: SpaceX holders could overpay in a merger, as Tesla trades at ~195x forward earnings; eight sell-side analysts expect a ~15% premium on ~$425. Kalshi: 78% for a deal by Jan 16 (Dec 1). Tesla meeting tonight, 22:00 CET, no merger vote. Score stays 0",
@@ -2615,6 +2775,10 @@
         }
       ],
       "links": [
+        "cnbcMerger1203",
+        "tcDenholm",
+        "xDenholm",
+        "xRatioArb",
         "bbgOverpay",
         "foolKalshi",
         "xTeslaVote",
@@ -2660,7 +2824,7 @@
         0,
         0
       ],
-      "line": "Tesla meeting Dec 3, unlock and FCC filings Dec 8, Fed Dec 9, Flight 16 mid-Dec at best",
+      "line": "Lock-up Dec 8, Fed and Cochise vote Dec 9, Nasdaq-100 results Dec 11, merger target before Christmas, Flight 16 mid-Dec at best",
       "why": [
         "Flight 15 attempts the first catch of both stages; a clean result supports the cost-lead story, a lost vehicle would hit sentiment.",
         "Binary events widen the range of outcomes more than they shift the odds, so the score is only slightly positive.",
@@ -2769,7 +2933,7 @@
         0,
         0
       ],
-      "line": "Choppy: $139.87 on Dec 2 (+1.7%) on light volume while QQQ fell; closes range-bound $126–$144 since Nov 9",
+      "line": "Pulled back: $138.74 on Dec 3 (−0.8%) on heavier volume; pre-market Dec 4 ~$136, near the $135 IPO price; closes range-bound $126–$144 since Nov 9",
       "why": [
         "Short-term moves are dominated by volatility: implied volatility is 74.5% a year and the last 20 sessions realized 73.9%.",
         "Nov 12 opened $137.85, spiked to $147.60 early on Huang-hire and campus headlines, then faded to $139.94 (+0.14%): a long upper wick with no follow-through, so momentum stays neutral.",
@@ -2778,15 +2942,15 @@
       "metrics": [
         {
           "label": "At-the-money implied volatility",
-          "value": "51.6% (Dec 2 close); IV rank 12"
+          "value": "55.7% (Dec 3 close); IV rank 16"
         },
         {
           "label": "Realized volatility, 20 sessions",
-          "value": "70.2% (Dec 2)"
+          "value": "68.8% (Dec 3)"
         },
         {
           "label": "Options-implied move",
-          "value": "About ±$4.55 a day, ±$10.17 a week, ±$20.83 a month (from 51.6% IV)"
+          "value": "About ±$4.87 a day, ±$10.89 a week, ±$22.31 a month (from 55.7% IV)"
         },
         {
           "label": "25-delta put skew",
@@ -2798,6 +2962,16 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 3",
+          "title": "−0.81% to $138.74 (range $137.71–$140.76, 68.8M shares vs 58.2M on Dec 2) while the Nasdaq rose 0.34%; pre-market Dec 4 $136.04–$136.21 (−1.8% to −2.8% in different feeds, as low as $134.89) as OpenAI revenue worries hit AI stocks. Momentum stays 0",
+          "meta": "stockanalysis.com, FinanceFeeds, TipRanks"
+        },
+        {
+          "lead": "Dec 3",
+          "title": "Options IV 55.7% (IV rank 16, up from 51.6%), realized 20d 68.8%",
+          "meta": "FlowMonkey"
+        },
         {
           "lead": "Dec 2",
           "title": "+1.72% to $139.87 (range $135.25–$140.28, 58M shares, 47% below average) while QQQ fell 0.56%; pre-market Dec 3 $138.20 (−1.2%) at 09:20 ET",
@@ -2870,6 +3044,9 @@
         }
       ],
       "links": [
+        "saHist1203",
+        "ffPre1204",
+        "fmIv1203",
         "saHist1202",
         "gotrade1202",
         "fmIv1202",
@@ -2931,6 +3108,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 3–4",
+          "title": "SPCX cashtag posts (incl. reposts) were ~7.4K on Dec 3 vs ~6.4K on Dec 2 and ~9.5K on Dec 1; ~2.6K so far on Dec 4 by 15:17 CET. Themes: dilution and 'below the IPO price' gloom, merger-ratio math (3.05 SPCX per TSLA at market, 3.6–3.7 with a 20% premium), and bullish 'announcement pops after the unlock' takes. Mixed, so the score stays 0",
+          "meta": "X post counts and posts (unverified)"
+        },
         {
           "lead": "Dec 2–3",
           "title": "SPCX posts fell to ~6.4K on Dec 2 from ~9.5K on Dec 1; chatter is dominated by merger-dilution complaints ('0 chance… at more than 50/50') and WhatsApp-group spam. Score stays 0",
@@ -3033,6 +3215,7 @@
         }
       ],
       "links": [
+        "xRatioArb",
         "xDilution",
         "xDumpSpcx",
         "xRatio309",
@@ -3075,81 +3258,89 @@
   "today": [
     {
       "lead": "Price",
-      "title": "SPCX $139.87 at the Dec 2 close: +$2.37 (+1.72%) vs $137.50; range $135.25–$140.28 on light volume (58M shares, 47% below average). It rose while QQQ fell 0.56% and Nvidia 3.2%. Pre-market Thu $138.20 (−1.2%) at 09:20 ET after AT&T's FCC filing. Market cap ~$1.89T",
-      "meta": "stockanalysis.com, Gotrade, TipRanks"
+      "title": "SPCX $138.74 at the Dec 3 close: −$1.13 (−0.81%) vs $139.87; range $137.71–$140.76 on 68.8M shares (58.2M on Dec 2) while the Nasdaq rose 0.34%. Market cap ~$1.88T. Pre-market Fri (not the close): $136.04–$136.21 (−1.8% to −2.8%, low $134.89), around the $135 IPO price, after the OpenAI revenue report and a payrolls miss",
+      "meta": "stockanalysis.com, FinanceFeeds, TipRanks"
     },
     {
       "lead": "Score change",
-      "title": "Own chips: Terafab 0 → −1; chip pillar 30% → 25%. The Information (via Electrek, Dec 2): ASML's first EUV scanner slips from end-2026 to early 2027 because the test line isn't ready; ASML leaves most Terafab orders out of its forecasts; Tesla held backup talks to have Intel make its AI chips. The mid-2027 test chip and Q3 2028 volume targets are unchanged on paper",
-      "meta": "Electrek citing The Information; TrendForce"
-    },
-    {
-      "lead": "AI",
-      "title": "OpenAI dropped its plan to cut Grok Build (formerly Cursor) off its models after a new deal with SpaceX (Dec 2). Southaven's mayor: SpaceXAI cuts temporary turbines from 45 to 12 by Dec 31 and builds a 64-ft noise wall. SpaceXAI stays +2",
-      "meta": "TechCrunch, Reuters, Memphis Report"
-    },
-    {
-      "lead": "Regulation",
-      "title": "AT&T asked the FCC to scrutinize the $8B 800 MHz deal, asking whether Grain was a 'stalking horse' and how SpaceX meets buildout rules; next filing deadline Dec 8, close expected H1 2027. Regulation stays −1",
-      "meta": "TipRanks"
+      "title": "Nasdaq and AI-sector sentiment 0 → −1. The WSJ reports OpenAI's annualized revenue was ~$50B in November, flat for two months and ~20% below its Q4 target; Nasdaq-100 futures −1.9% and Nvidia −4% before the open. OpenAI is a new SpaceXAI partner and AI compute demand underpins the orbital-compute thesis. It reverses if the cash session recovers. No pillar confidence changed",
+      "meta": "Yahoo Finance, TipRanks, Reuters (Investing.com)"
     },
     {
       "lead": "Merger",
-      "title": "Still no terms before tonight's Tesla meeting (22:00 CET; no merger vote). Bloomberg: SpaceX holders risk overpaying for a Tesla at ~195x forward earnings; analysts expect a ~15% premium. Kalshi 78% for a deal by Jan 16. TSLA $424.59 (+0.03%): 3.04 SPCX per TSLA. Tesla stays 0",
-      "meta": "Hindustan Times (Bloomberg), The Motley Fool, Gotrade"
-    },
-    {
-      "lead": "Markets",
-      "title": "Nasdaq −0.45% to 24,689, ending a three-day rally as Nvidia fell 3.2% ahead of Huang's Senate testimony; VIX 18.4. 10-year 5.08% (+2 bp), above 5% for a second session; Dec 9 hike ~90% priced, payrolls Friday. Sentiment stays 0, macro stays −3",
-      "meta": "Reuters (Investing.com), Globicus, Yahoo Finance"
+      "title": "CNBC (Faber): Tesla and SpaceX committees are in 'heated negotiations' and aim to announce a merger before Christmas. At Tesla's meeting Denholm said 'we have not yet reached an agreement, and we cannot guarantee that we will'; no terms, no vote. Dilution is the main worry on X and in analysis (3.05 SPCX per TSLA at market; ~3.45–3.7 with a 15–20% premium). Tesla stays 0",
+      "meta": "CNBC, TechCrunch, X posts (unverified)"
     },
     {
       "lead": "Starship",
-      "title": "No official Flight 16 date: a Dec 16 Coast Guard reentry notice is read as Flight 16 (unconfirmed), while NASASpaceflight (Dec 3) says it could slip into early 2027. Musk: stacking to be automated to under 5 min. Falcon 9 flies MDA CHORUS and NROL-132 on Dec 4. Starship stays +4",
-      "meta": "starshipdesk.com, Teslarati, spacex.com"
+      "title": "NASASpaceflight (X, Dec 4): dual pre-launch flows; Flight 16 (B23 + S43) targets mid-December from Starbase (NET Dec 16), and Flight 17's vehicles ship to Florida for the first Starship launch from there. SpaceX has not confirmed a date. Falcon 9 launched MDA CHORUS today (booster B1090 landed, 15th flight, 126th Falcon 9 of 2026). Starship stays +4",
+      "meta": "X post (@NASASpaceflight, unverified); Space.com"
     },
     {
-      "lead": "Starlink",
-      "title": "November had no Falcon 9 Starlink launch, a first since 2022, as deployment shifts to Starship and V3. Starlink passed 1M fixed connections in Brazil (Anatel, Oct); the 50%-off promo runs to Dec 27; Jin Air is live. Starlink stays +4",
-      "meta": "Space.com; @XFreeze, @SawyerMerritt, @Starlink on X"
+      "lead": "AI",
+      "title": "Nvidia's Kyber Galaxy (announced Dec 1): 72 Rubin GPUs and 36 Vera CPUs per satellite in a third of the ground rack's size, for SpaceX's Starmind satellites; Musk expects the first launch in Q3 2027. RKLB (+18%) and ASTS (+13%) outran SPCX (+4%) this week. Orbital stays +1, SpaceXAI +2",
+      "meta": "NVIDIA Newsroom, Space.com, TipRanks"
+    },
+    {
+      "lead": "Terafab",
+      "title": "@Tesla (X, Dec 3): the Giga Texas chip fab commissions machinery in H1 2027, first test chip around June, volume still late 2028, 1M wafers a month after 2032. This restates the schedule and does not address the ASML EUV slip reported Dec 2. Terafab stays −1, chip pillar stays 25%",
+      "meta": "X post (@Tesla), unverified by an independent source"
+    },
+    {
+      "lead": "Markets",
+      "title": "Dec 3: Nasdaq +0.34% (chips +3.9%, Nvidia −0.8%), 10-year flat at 5.075%. Dec 4: payrolls −6,000 vs ~+86–90K expected, unemployment 4.0%; the Dec 9 hike is still ~92% priced. Nasdaq-100 futures −1.9% on OpenAI. Macro stays −3, sentiment −1",
+      "meta": "CNBC, Morningstar, Yahoo Finance, FinanceFeeds"
+    },
+    {
+      "lead": "Regulation",
+      "title": "Texas Parks and Wildlife will brief in closed session on Dec 11 on SpaceX's offer for ~1,200–1,300 acres around Starbase (no vote). AG Mayes pressed for written commitments at a Cochise County town hall ahead of the Dec 9 vote on the $50B Colossus 3 campus; the FCC filing deadline on the 800 MHz deal is Dec 8. Regulation stays −1",
+      "meta": "Texas Tribune, KOLD, TipRanks"
+    },
+    {
+      "lead": "Index",
+      "title": "Anthropic joins the Nasdaq-100 on Dec 21; the reconstitution results come after the close on Dec 11. A third-party estimate puts SpaceX's weight at ≥4.3% (from 2.82%), subject to the 4.5% cap rule. Index stays +1",
+      "meta": "Nasdaq, Orbit Alpha"
     },
     {
       "lead": "On X",
-      "title": "@elonmusk mostly reposted Starlink rescue and coverage stories ('Starlink saves lives', 0.9M views; Kazakhstan rescue, 1.25M) and a clip of him predicting more AI compute launched to space each year than Earth's cumulative total within five years. SPCX posts fell to ~6.4K on Dec 2 from ~9.5K; merger-dilution complaints dominate. X sentiment stays 0",
+      "title": "@elonmusk posted mostly reposts and replies (AI cryptography scare, 1.9M views; Trump Accounts with free SpaceX shares, 2M+ claimed; FSD 15.0.2); nothing new from him on SpaceX operations. @Tesla posted the Terafab schedule, @NASASpaceflight the Flight 16 and 17 plan, @SawyerMerritt Alaska Air's Starlink rollout (171 aircraft). SPCX posts ~7.4K on Dec 3 (6.4K Dec 2); merger-dilution and 'below IPO' gloom vs. bullish post-unlock takes. X sentiment stays 0",
       "meta": "X posts (unverified); X post counts"
     },
     {
       "lead": "Volatility",
-      "title": "Options IV 51.6% (55.1% on Dec 1), IV rank 12; 20-day realized 70.2%. Lower IV trims short-horizon target odds further",
+      "title": "Options IV 55.7% (51.6% on Dec 2), IV rank 16; 20-day realized 68.8%. Higher IV widens short-horizon odds slightly",
       "meta": "FlowMonkey"
     },
     {
       "lead": "Supply",
-      "title": "Lock-up ends after the close on Dec 8: up to 797.6M shares (~$112B at $139.87). Unlocks stays −2",
-      "meta": "TipRanks"
+      "title": "Lock-up ends after the close on Tue Dec 8: up to ~797.6M shares (~$111B at $138.74); Friday and Monday are the last sessions before it. Unlocks stays −2",
+      "meta": "FinanceFeeds, TipRanks"
     }
   ],
   "todayLinks": [
-    "saHist1202",
-    "gotrade1202",
-    "tipAtt1203",
-    "electrekTerafab",
-    "tfTerafab",
-    "tcOpenAI",
-    "memphisSouthaven",
-    "bbgOverpay",
-    "foolKalshi",
-    "reutersMkt1202",
-    "globicus1202",
-    "f16desk1203",
-    "teslaratiStack",
-    "spaceNoF9",
-    "xBrazil1M",
-    "xMuskSaves",
-    "xMuskKz",
-    "xSpaceCompute5y",
-    "xDilution",
-    "fmIv1202"
+    "saHist1203",
+    "ffPre1204",
+    "yahooFut1204",
+    "cnbcMerger1203",
+    "tcDenholm",
+    "xDenholm",
+    "xRatioArb",
+    "xNsfF16",
+    "spaceChorus",
+    "nvKyber1201",
+    "tipRklb1204",
+    "xTerafabTesla",
+    "cnbcMkt1203",
+    "reutersMkt1203",
+    "mstarYld1203",
+    "ttBoca",
+    "koldMayes",
+    "ndxAnt",
+    "orbitAlphaNdx",
+    "xMuskCrypto",
+    "xTrumpAcct",
+    "xAlaska",
+    "fmIv1203"
   ],
   "catalysts": [
     {
@@ -3191,8 +3382,8 @@
     {
       "at": "2026-12-16T22:00:00.000Z",
       "label": "16 Dec (unconfirmed)–early 2027",
-      "title": "Starship Flight 16 (B23 + S43): Coast Guard reentry notice points to Dec 16 (unconfirmed); NASASpaceflight says it could slip into early 2027",
-      "meta": "starshipdesk.com, NASASpaceflight"
+      "title": "Starship Flight 16 (B23 + S43): NASASpaceflight (X, Dec 4) says mid-December from Starbase (NET Dec 16), unconfirmed by SpaceX; earlier reports said it could slip into early 2027",
+      "meta": "NASASpaceflight, starshipdesk.com"
     },
     {
       "at": "2026-12-15T12:00:00.000Z",
@@ -3214,9 +3405,9 @@
     },
     {
       "at": "2026-12-31T13:00:00.000Z",
-      "label": "Year-end or early 2027",
-      "title": "Possible SpaceX–Tesla merger agreement (WSJ); Kalshi 74% by Jan 16",
-      "meta": "Investing.com, CNBC"
+      "label": "Before Christmas, or early 2027",
+      "title": "Possible SpaceX–Tesla merger agreement: CNBC says both sides aim to announce before Christmas; Tesla's chair says no agreement and no guarantee",
+      "meta": "CNBC, TechCrunch"
     },
     {
       "at": "2027-01-03T17:00:00.000Z",
@@ -3301,6 +3492,18 @@
       "label": "4 Dec",
       "title": "Falcon 9: MDA CHORUS (Florida, 13:55 CET) and NROL-132 (Vandenberg)",
       "meta": "spacex.com"
+    },
+    {
+      "at": "2026-12-11T15:00:00.000Z",
+      "label": "11 Dec",
+      "title": "Texas Parks and Wildlife closed-session briefing on SpaceX's Boca Chica land offer (no vote)",
+      "meta": "Texas Tribune"
+    },
+    {
+      "at": "2026-12-11T21:00:00.000Z",
+      "label": "11 Dec",
+      "title": "Nasdaq-100 annual reconstitution results (after the close): SpaceX weight reset, Anthropic added; effective Dec 21",
+      "meta": "Nasdaq, Orbit Alpha"
     }
   ],
   "pillars": [
@@ -3402,7 +3605,7 @@
       "status": "Possible, not likely",
       "tone": "warning",
       "for": [
-        "Already #6–7 in the world at $1.89T; needs about 2.7x to pass Apple's $5.10T.",
+        "Already #6–7 in the world at $1.88T; needs about 2.7x to pass Apple's $5.10T.",
         "A Tesla merger (WSJ: near, possible by year-end) would create ~$3.4T, by combining rather than growing.",
         "Revenue tripled from Q1 to Q3 2026."
       ],
@@ -5581,6 +5784,167 @@
       "site": "x.com",
       "date": "Dec 3, 2026",
       "href": "https://x.com/cb_doge/status/2128304742032118025"
+    },
+    {
+      "id": "saHist1203",
+      "title": "SPCX daily price history (Dec 3 close $138.74, pre-market Dec 4 $136.21)",
+      "site": "stockanalysis.com",
+      "date": "Dec 4, 2026",
+      "href": "https://stockanalysis.com/stocks/spcx/history/"
+    },
+    {
+      "id": "fmIv1203",
+      "title": "SPCX implied volatility 55.7% (IV rank 16), realized 20d 68.8%",
+      "site": "FlowMonkey",
+      "date": "Dec 3, 2026",
+      "href": "https://flowmonkey.net/levels/spcx/implied-volatility"
+    },
+    {
+      "id": "cnbcMerger1203",
+      "title": "Tesla and SpaceX aiming to announce merger by Christmas, sources tell CNBC",
+      "site": "CNBC",
+      "date": "Dec 3, 2026",
+      "href": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html"
+    },
+    {
+      "id": "tcDenholm",
+      "title": "Tesla and SpaceX aren't merging yet: 'We cannot guarantee that we will'",
+      "site": "TechCrunch",
+      "date": "Dec 3, 2026",
+      "href": "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/"
+    },
+    {
+      "id": "tipRklb1204",
+      "title": "Why RKLB and ASTS stocks are climbing faster than SpaceX despite Nvidia orbital AI news",
+      "site": "TipRanks",
+      "date": "Dec 4, 2026",
+      "href": "https://www.tipranks.com/news/why-rklb-and-asts-stocks-are-climbing-faster-than-spacex-despite-nvidia-orbital-ai-news"
+    },
+    {
+      "id": "ndxAnt",
+      "title": "Anthropic, PBC to join the Nasdaq-100; inclusion coincides with the December reconstitution (results Dec 11, effective Dec 21)",
+      "site": "Nasdaq",
+      "date": "Dec 3, 2026",
+      "href": "https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december"
+    },
+    {
+      "id": "orbitAlphaNdx",
+      "title": "Will SpaceX's Nasdaq-100 weight rise in December? (third-party estimate: at least ~4.3% vs 2.82%)",
+      "site": "Orbit Alpha",
+      "date": "Dec 4, 2026",
+      "href": "https://www.orbitalpha.cloud/articles/will-spacex-nasdaq-100-weight-rise-in-december"
+    },
+    {
+      "id": "cnbcMkt1203",
+      "title": "Dow snaps 7-day rally; Nasdaq gains despite slump in Nvidia shares",
+      "site": "CNBC",
+      "date": "Dec 3, 2026",
+      "href": "https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html"
+    },
+    {
+      "id": "reutersMkt1203",
+      "title": "Wall Street ends mixed after US senators grill Nvidia CEO",
+      "site": "Investing.com (Reuters)",
+      "date": "Dec 3, 2026",
+      "href": "https://www.investing.com/news/economy-news/wall-st-futures-fall-as-investors-await-huangs-senate-hearing-5063926"
+    },
+    {
+      "id": "mstarYld1203",
+      "title": "10-year Treasury yield unchanged at 5.075%",
+      "site": "Morningstar (Dow Jones)",
+      "date": "Dec 3, 2026",
+      "href": "https://www.morningstar.com/news/dow-jones/202612038208/10-year-treasury-yield-unchanged-at-5075-data-talk"
+    },
+    {
+      "id": "yahooFut1204",
+      "title": "Stock market today: futures slide as OpenAI report revives AI fears; payrolls fall 6,000",
+      "site": "Yahoo Finance",
+      "date": "Dec 4, 2026",
+      "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html"
+    },
+    {
+      "id": "ffPre1204",
+      "title": "SPCX $136.04 pre-market: no Tesla deal yet, lock-up ends Tuesday",
+      "site": "FinanceFeeds",
+      "date": "Dec 4, 2026",
+      "href": "https://financefeeds.com/spacex-spcx-stock-136-friday-no-tesla-deal-yet-lock-up-ends-tuesday-bull-142-bear-126/"
+    },
+    {
+      "id": "spaceChorus",
+      "title": "SpaceX launches 4 Earth-observing radar satellites and 1 mystery spacecraft from Florida (126th Falcon 9 flight of 2026)",
+      "site": "Space.com",
+      "date": "Dec 4, 2026",
+      "href": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-4-earth-observing-radar-satellites-and-1-mystery-spacecraft-to-orbit-from-florida-video"
+    },
+    {
+      "id": "ttBoca",
+      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to SpaceX (special meeting Dec 11, no vote)",
+      "site": "Texas Tribune",
+      "date": "Dec 3, 2026",
+      "href": "https://www.texastribune.org/2026/12/03/texas-boca-chica-park-sale-spacex-elon-musk/"
+    },
+    {
+      "id": "koldMayes",
+      "title": "AG Kris Mayes hosts town hall on proposed SpaceX data center in Cochise County",
+      "site": "KOLD",
+      "date": "Dec 4, 2026",
+      "href": "https://www.kold.com/2026/12/04/ag-kris-mayes-hosts-town-hall-proposed-spacex-data-center-cochise-county/"
+    },
+    {
+      "id": "nvKyber1201",
+      "title": "NVIDIA launches Vera Rubin NVL72 space computing platform (Kyber Galaxy) in partnership with SpaceX",
+      "site": "NVIDIA Newsroom",
+      "date": "Dec 1, 2026",
+      "href": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+    },
+    {
+      "id": "xTerafabTesla",
+      "title": "@Tesla: Giga Texas chip fab to commission machinery in H1 2027, first test chip around June, volume still late 2028; 1M wafers a month after 2032 (X post)",
+      "site": "x.com",
+      "date": "Dec 3, 2026",
+      "href": "https://x.com/Tesla/status/2128606123565748272"
+    },
+    {
+      "id": "xDenholm",
+      "title": "@SawyerMerritt: Tesla chair Denholm leads the merger committee: 'we have not yet reached an agreement' (X post)",
+      "site": "x.com",
+      "date": "Dec 3, 2026",
+      "href": "https://x.com/SawyerMerritt/status/2128597052271780078"
+    },
+    {
+      "id": "xNsfF16",
+      "title": "@NASASpaceflight: SpaceX runs dual pre-launch flows for Flights 16 (mid-December, Starbase) and 17 (first Starship launch from Florida) (X post)",
+      "site": "x.com",
+      "date": "Dec 4, 2026",
+      "href": "https://x.com/NASASpaceflight/status/2128681817087824295"
+    },
+    {
+      "id": "xAlaska",
+      "title": "@SawyerMerritt: Alaska Air Group has Starlink Wi-Fi on 171 aircraft (45% of fleet), full fleet by end-2027 (X post)",
+      "site": "x.com",
+      "date": "Dec 3, 2026",
+      "href": "https://x.com/SawyerMerritt/status/2128510039367548994"
+    },
+    {
+      "id": "xMuskCrypto",
+      "title": "@elonmusk: 'no immediate risk to your bank account or cryptocurrency' after the AI cryptography scare (X post, 1.9M views)",
+      "site": "x.com",
+      "date": "Dec 4, 2026",
+      "href": "https://x.com/elonmusk/status/2128796425622552680"
+    },
+    {
+      "id": "xTrumpAcct",
+      "title": "@altcap (Gerstner): over 2M Trump Accounts claimed in 5 days after SpaceX's free-share offer, reposted by Musk (X post)",
+      "site": "x.com",
+      "date": "Dec 3, 2026",
+      "href": "https://x.com/altcap/status/2128485011921723453"
+    },
+    {
+      "id": "xRatioArb",
+      "title": "X thread: merger arbitrage could erase a Tesla premium; 3.45 SPCX per TSLA at a 15% premium (X post, unverified)",
+      "site": "x.com",
+      "date": "Dec 4, 2026",
+      "href": "https://x.com/i/status/2128790963577372869"
     }
   ],
   "ecosystemLinks": [
@@ -5911,6 +6275,10 @@
         {
           "label": "Dec 2",
           "value": 1.89
+        },
+        {
+          "label": "Dec 3",
+          "value": 1.88
         }
       ],
       "annotations": [
