@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-21",
-  "lastUpdatedLabel": "Mon 21 Dec 2026",
+  "lastUpdatedLabel": "Mon 21 Dec 2026, 21:58 CET",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
   "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
@@ -12,15 +12,15 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "Live · propellant load underway · liftoff ~22:10 CET · B23/S43 · Pad 2"
+    "nextDetail": "Live · passed T-20, no leaks · liftoff ~22:10 CET · B23/S43 · Pad 2"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "Live · Propellant load underway · liftoff targeted 22:10 CET",
+    "status": "Live · Passed T-20, no leaks · liftoff targeted 22:10 CET",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
     "plan": "Orbital Starlink V3 flight with first dual catch attempt (booster ~T+6.5 min, ship after ~22.5 h)",
     "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "Tonight · Webcast live since 21:27 CET; propellant load underway since 21:36 CET. Liftoff targeted 22:10 CET (3:10 p.m. CT). Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
+    "callout": "Tonight · Passed T-20 with no leaks (~21:55 CET; Dan Huot). Propellant load underway since 21:36 CET; webcast live since 21:27 CET. Liftoff targeted 22:10 CET (3:10 p.m. CT). Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
   "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
@@ -1611,7 +1611,7 @@
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "Live pre-launch. SpaceX webcast went live at 21:27 CET; propellant load began at 21:36 CET (after Go for propellant load at 21:12 CET). Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC) inside the 22:00–23:15 CET window from Starbase Pad 2. First attempt to catch both Booster 23 (~6.5 min after liftoff) and Ship 43 (return after ~22.5 hours). Deploys 24 Starlink V3. Sunday 20 Dec attempt scrubbed ~21 minutes before liftoff on a significant ground-side propellant loading leak (SpaceX).",
+      "summary": "Live pre-launch. Passed the T-20 minute mark with no leaks (~21:55 CET; Dan Huot on the webcast: \"No leaks, we're still on track for today.\"). Propellant load underway since 21:36 CET after Go at 21:12 CET; webcast live since 21:27 CET. Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC) from Starbase Pad 2. Overnight, SpaceX replaced a valve to fix Sunday's ground-side propellant loading leak (Dan Huot / Spaceflight Now). First dual catch attempt (B23 ~T+6.5 min; S43 after ~22.5 h); deploys 24 Starlink V3.",
       "goals": [
         "Orbital flight deploying 24 Starlink V3 satellites",
         "Catch Booster 23 at the Pad 2 tower (~6.5 minutes after liftoff)",
@@ -1631,9 +1631,10 @@
       "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
       "cost": "No public estimate.",
       "uncertain": [
+        "Passed T-20 with no leaks at ~21:55 CET (Dan Huot on the webcast: \"No leaks, we're still on track for today.\"; Space.com live updates).",
         "Window opens 22:00 CET; exact liftoff inside the 75-minute window can slip.",
         "Ship returns to launch site for catch only if critical reentry and landing systems stay healthy (SpaceX).",
-        "Sun 20 Dec attempt scrubbed ~21:39 CET (~21 min before liftoff) after a significant leak in the ground-side propellant loading system; backups are 22 Dec, then 4 Jan 2027."
+        "Sun 20 Dec attempt scrubbed ~21 min before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast; Spaceflight Now)."
       ],
       "sources": [
         {
@@ -1665,6 +1666,11 @@
           "title": "NextSpaceflight: Starship Flight 16",
           "site": "NextSpaceflight",
           "href": "https://www.nextspaceflight.com/launches/details/8404/"
+        },
+        {
+          "title": "Spaceflight Now: overnight valve fix for Sunday leak",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135112563478470961"
         }
       ]
     }
