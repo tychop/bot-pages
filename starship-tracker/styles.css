@@ -1481,6 +1481,8 @@ button.tl-summary:hover .tl-title { color: #fff; }
 }
 .tl-status.is-ok { color: #bdbdbd; }
 .tl-status.is-anomaly { color: #ffb3a8; }
+.tl-status.is-hold { color: #c4a35a; }
+.tl-status.is-partial { color: #d6c59a; }
 .tl-chev {
   justify-self: end;
   margin-top: 0.45rem;

@@ -11385,16 +11385,16 @@
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
         "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
-        "note": "Passed T-20 with no leaks (~21:55 CET; Dan Huot: \"No leaks, we're still on track for today.\"). Propellant load underway since 21:36 CET; webcast live since 21:27 CET. Liftoff targeted 22:10 CET (3:10 p.m. CT / 21:10 UTC). Overnight valve replacement fixed Sunday's ground-side propellant leak.",
-        "updated": "2026-12-21T20:58:00Z",
-        "updatedLocal": "Mon 21 Dec 2026, 21:58 CET"
+        "note": "T-60 seconds and holding as of 22:10 CET for final checks (SpaceX: all systems continue to look good). Awaiting a new T-0; window open until 23:15 CET. Mission: Starlink 31-3 (24 Starlink V3).",
+        "updated": "2026-12-21T21:11:00Z",
+        "updatedLocal": "Mon 21 Dec 2026, 22:11 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Live webcast since 21:27 CET. Passed T-20 with no leaks (~21:55 CET). Propellant load underway; liftoff targeted 22:10 CET.",
+        "note": "Live webcast. Holding at T-60 seconds for final checks (22:10 CET); awaiting a new T-0 inside the 22:00–23:15 CET window.",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -11633,6 +11633,53 @@
               "href": "https://x.com/NASASpaceflight/status/2135107832009609516"
             }
           ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starlink V3 payload visual shared by SpaceX ahead of Flight 16's planned deployment of 24 Starlink V3 satellites.",
+          "role": "payload",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135119342614245502",
+          "directUrl": "https://pbs.twimg.com/media/HaF3reAXsAA9MLV.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Starlink V3 payload visual",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135119342614245502"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Official Starship Flight 16 mission profile animation showing booster catch, 24 Starlink V3 deployment, and Ship catch.",
+          "role": "mission profile",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135119189954449479",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135117231960809473/img/Co2NKDMEkAFADgmg.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135117231960809473/img/Co2NKDMEkAFADgmg.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135117231960809473/vid/avc1/3840x2160/T49BNYghtdJ3qsIa.mp4",
+          "durationSec": 78,
+          "width": 3840,
+          "height": 2160,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Flight 16 mission profile animation",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135119189954449479"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -11692,12 +11739,34 @@
               "href": "https://x.com/SpaceflightNow/status/2135112563478470961"
             }
           ]
+        },
+        {
+          "event": "T-60s hold for final checks",
+          "planned": "T-0:01",
+          "plannedSec": -60,
+          "actual": "T-0:01",
+          "actualSec": -60,
+          "status": "hold",
+          "note": "SpaceX: \"T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today's flight test.\" (22:10 CET / 21:10 UTC). Awaiting a new T-0; window open until 23:15 CET.",
+          "sortSec": -60,
+          "sources": [
+            {
+              "title": "SpaceX: T-60 seconds and holding",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135120670585754087"
+            },
+            {
+              "title": "Spaceflight Now: standing by for new T-0",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135120937699901630"
+            }
+          ]
         }
       ],
       "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
       "launchWindow": {
-        "netLocal": "Mon 21 Dec 2026, 22:10 CET",
-        "netCT": "3:10 p.m. CT",
+        "netLocal": "Mon 21 Dec 2026, T-60s hold (new T-0 TBD)",
+        "netCT": "Holding near 3:10 p.m. CT; new T-0 TBD",
         "windowMinutes": 75,
         "windowOpenLocal": "Mon 21 Dec 2026, 22:00 CET",
         "windowCloseLocal": "Mon 21 Dec 2026, 23:15 CET",
@@ -11713,7 +11782,8 @@
             "site": "Space.com",
             "href": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
           }
-        ]
+        ],
+        "holdNote": "Entered T-60s hold at 22:10 CET for final checks; new T-0 TBD within the open window."
       },
       "firsts": {
         "items": [
@@ -11737,7 +11807,8 @@
             "href": "https://www.spacex.com/launches/starship-flight-16"
           }
         ]
-      }
+      },
+      "mission": "Starlink 31-3"
     }
   },
   "later": [
