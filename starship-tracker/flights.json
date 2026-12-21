@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-21",
-  "lastUpdatedLabel": "Mon 21 Dec 2026, 21:58 CET",
+  "lastUpdatedLabel": "Mon 21 Dec 2026, 22:11 CET",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
   "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
@@ -12,15 +12,15 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "Live · passed T-20, no leaks · liftoff ~22:10 CET · B23/S43 · Pad 2"
+    "nextDetail": "Live · T-60s hold · awaiting new T-0 (window to 23:15 CET) · Starlink 31-3 · B23/S43 · Pad 2"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "Live · Passed T-20, no leaks · liftoff targeted 22:10 CET",
+    "status": "Live · T-60s hold for final checks · awaiting new T-0 (window to 23:15 CET)",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
-    "plan": "Orbital Starlink V3 flight with first dual catch attempt (booster ~T+6.5 min, ship after ~22.5 h)",
+    "plan": "Starlink 31-3: orbital flight deploying 24 Starlink V3; first dual catch attempt (booster ~T+6.5 min, ship after ~22.5 h). Currently holding at T-60s.",
     "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "Tonight · Passed T-20 with no leaks (~21:55 CET; Dan Huot). Propellant load underway since 21:36 CET; webcast live since 21:27 CET. Liftoff targeted 22:10 CET (3:10 p.m. CT). Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
+    "callout": "Tonight · Holding at T-60 seconds for final checks (SpaceX, 22:10 CET). All systems continue to look good; awaiting a new T-0 inside the 22:00–23:15 CET window. Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
   "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
@@ -1604,14 +1604,14 @@
       "era": "V3",
       "result": "Upcoming",
       "dateLocal": "Mon 21 Dec 2026, 22:10 CET",
-      "utc": "21:10 UTC (3:10 p.m. CT) · window 21:00–22:15 UTC / 3:00–4:15 p.m. CT",
+      "utc": "Holding at T-60s as of 21:10 UTC (3:10 p.m. CT). New T-0 TBD; window open until 22:15 UTC / 4:15 p.m. CT. Mission: Starlink 31-3",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "Live pre-launch. Passed the T-20 minute mark with no leaks (~21:55 CET; Dan Huot on the webcast: \"No leaks, we're still on track for today.\"). Propellant load underway since 21:36 CET after Go at 21:12 CET; webcast live since 21:27 CET. Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC) from Starbase Pad 2. Overnight, SpaceX replaced a valve to fix Sunday's ground-side propellant loading leak (Dan Huot / Spaceflight Now). First dual catch attempt (B23 ~T+6.5 min; S43 after ~22.5 h); deploys 24 Starlink V3.",
+      "summary": "Live. Holding at T-60 seconds for final checks as of 22:10 CET (SpaceX: all systems continue to look good). Awaiting a new T-0 inside the 22:00–23:15 CET window. Mission also designated Starlink 31-3 (24 Starlink V3 satellites). First dual catch attempt from Starbase Pad 2 (B23 ~T+6.5 min; S43 after ~22.5 h). Passed T-20 with no leaks earlier; overnight valve fix addressed Sunday's ground-side propellant leak.",
       "goals": [
         "Orbital flight deploying 24 Starlink V3 satellites",
         "Catch Booster 23 at the Pad 2 tower (~6.5 minutes after liftoff)",
@@ -1671,6 +1671,26 @@
           "title": "Spaceflight Now: overnight valve fix for Sunday leak",
           "site": "X (@SpaceflightNow)",
           "href": "https://x.com/SpaceflightNow/status/2135112563478470961"
+        },
+        {
+          "title": "SpaceX: T-60 seconds and holding",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135120670585754087"
+        },
+        {
+          "title": "Spaceflight Now: standing by for new T-0",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135120937699901630"
+        },
+        {
+          "title": "SpaceX: Flight 16 mission profile animation",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135119189954449479"
+        },
+        {
+          "title": "SpaceX: Starlink V3 payload visual",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135119342614245502"
         }
       ]
     }

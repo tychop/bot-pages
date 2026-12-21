@@ -637,8 +637,8 @@
       var status = row.status || "";
       var isAnomaly = status === "anomaly";
       var cls = "tl-row" + (isAnomaly ? " is-anomaly" : "") + (hasDetail ? " has-detail" : " is-static");
-      var statusCls = "tl-status" + (isAnomaly ? " is-anomaly" : status === "ok" ? " is-ok" : "");
-      var statusText = isAnomaly ? "anomaly" : status === "ok" ? "ok" : status || "—";
+      var statusCls = "tl-status" + (isAnomaly ? " is-anomaly" : status === "ok" ? " is-ok" : status === "hold" ? " is-hold" : status === "partial" ? " is-partial" : "");
+      var statusText = isAnomaly ? "anomaly" : status === "ok" ? "ok" : status === "hold" ? "hold" : status || "—";
       var timeTitle = clock.title ? ' title="' + esc(clock.title) + '"' : "";
       var summaryInner =
         '<span class="tl-time"' + timeTitle + ">" + esc(clock.label) + "</span>" +

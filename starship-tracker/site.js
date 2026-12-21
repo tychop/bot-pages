@@ -7,7 +7,7 @@
   }
 
   var PAGE = document.body.getAttribute("data-page") || "home";
-  var ASSET_V = "20261221d";
+  var ASSET_V = "20261221e";
   var openNotesBtn = null;
   var notesHoverTimer = null;
 
