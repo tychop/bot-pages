@@ -11378,23 +11378,47 @@
     },
     "16": {
       "n": 16,
-      "hero": null,
+      "hero": {
+        "type": "video",
+        "url": "media/hero/flight-16-catch.mp4",
+        "sources": [
+          {
+            "src": "media/hero/flight-16-catch-720.mp4",
+            "type": "video/mp4",
+            "media": "(max-width: 720px)"
+          },
+          {
+            "src": "media/hero/flight-16-catch.webm",
+            "type": "video/webm"
+          },
+          {
+            "src": "media/hero/flight-16-catch.mp4",
+            "type": "video/mp4"
+          }
+        ],
+        "poster": "media/hero/flight-16-catch-poster.jpg",
+        "caption": "Pad 2 chopsticks catch Booster 23 — first V3 booster catch",
+        "credit": "© SpaceX",
+        "creditUrl": "https://x.com/SpaceX/status/2135123539711697034",
+        "sourceKind": "cut",
+        "sourceRange": "X amplify ~0:16–0:25; crop bottom telemetry (3840×1840); chopsticks settle"
+      },
       "live": {
         "active": true,
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
-        "note": "T-60 seconds and holding as of 22:10 CET for final checks (SpaceX: all systems continue to look good). Awaiting a new T-0; window open until 23:15 CET. Mission: Starlink 31-3 (24 Starlink V3).",
-        "updated": "2026-12-21T21:11:00Z",
-        "updatedLocal": "Mon 21 Dec 2026, 22:11 CET"
+        "catchTargetLocal": "Booster 23 CAUGHT (22:21 CET); Ship 43 catch Tue 22 Dec after ~22.5 h (~20:44 CET, TBD)",
+        "note": "In flight as of 22:24 CET. Liftoff 22:14 CET from Pad 2. Hot staging ~22:17 CET. Booster 23 caught by Pad 2 chopsticks ~22:21 CET (first V3 booster catch and first Pad 2 catch; NSF noted one engine out). Ship 43 nominal SECO ~22:23 CET. Starlink V3 deploy and Ship catch Tue 22 Dec ~20:44 CET (time TBD by SpaceX). Mission: Starlink 31-3.",
+        "updated": "2026-12-21T21:24:00Z",
+        "updatedLocal": "Mon 21 Dec 2026, 22:24 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Live webcast. Holding at T-60 seconds for final checks (22:10 CET); awaiting a new T-0 inside the 22:00–23:15 CET window.",
+        "note": "Live webcast. Liftoff 22:14 CET; hot staging ~22:17 CET; Booster 23 caught at Pad 2 ~22:21 CET; Ship 43 nominal SECO ~22:23 CET. Starlink deploy and Ship catch still ahead (~22.5 h).",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -11680,6 +11704,168 @@
               "href": "https://x.com/SpaceX/status/2135119189954449479"
             }
           ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Liftoff of Starship Flight 16 (Booster 23 / Ship 43) from Starbase Pad 2 at 22:14 CET.",
+          "role": "liftoff video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135121847352004900",
+          "directUrl": "media/flight-16-liftoff-poster.jpg",
+          "poster": "media/flight-16-liftoff-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135121771154071553/vid/avc1/3840x2160/elgHvPn5MgQgUoBW.mp4",
+          "width": 3840,
+          "height": 2160,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Liftoff from Pad 2",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135121847352004900"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Hot-staging separation on Starship Flight 16 (~T+02:45 / ~22:17 CET).",
+          "role": "hot staging video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135122586644189635",
+          "directUrl": "media/flight-16-hotstage-poster.jpg",
+          "poster": "media/flight-16-hotstage-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135122500216352768/vid/avc1/3840x2160/Wnjc1dValCHBArYc.mp4",
+          "width": 3840,
+          "height": 2160,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Hot-staging separation",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135122586644189635"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Alternate angle: Booster 23 caught by Pad 2 chopsticks (~22:21 CET).",
+          "role": "catch video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135123436489891973",
+          "directUrl": "media/flight-16-nsf-catch-poster.jpg",
+          "poster": "media/flight-16-nsf-catch-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135123404650938368/vid/avc1/1168x652/kLCjM87LG95i2mDZ.mp4",
+          "width": 1168,
+          "height": 652,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: alternate catch angle",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135123436489891973"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 nominal ascent through SECO on Flight 16 (~22:23 CET).",
+          "role": "ascent video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135124004532801765",
+          "directUrl": "media/flight-16-nsf-ascent-poster.jpg",
+          "poster": "media/flight-16-nsf-ascent-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135123927424815104/vid/avc1/1168x652/KQBERIZ_n79FIFO-.mp4",
+          "width": 1168,
+          "height": 652,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 SECO, nominal ascent",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135124004532801765"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starship Flight 16 liftoff from Starbase Pad 2 at 22:14 CET.",
+          "role": "liftoff photo",
+          "credit": "© Spaceflight Now",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceflightNow/status/2135121811797111241",
+          "directUrl": "https://pbs.twimg.com/media/HaF59UPbQAAk_KL.jpg",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Spaceflight Now: Flight 16 liftoff photo",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135121811797111241"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Booster catch / Ship SECO era view from Flight 16 (~22:21–22:23 CET).",
+          "role": "catch photo",
+          "credit": "© Spaceflight Now",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceflightNow/status/2135123857707344307",
+          "directUrl": "https://pbs.twimg.com/media/HaF7zF3aEAAPnGL.png",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Spaceflight Now: catch / SECO photo",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135123857707344307"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Booster 23 caught by the Pad 2 tower chopsticks on Flight 16.",
+          "role": "catch photo",
+          "credit": "© Eric Berger (@SciGuySpace)",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SciGuySpace/status/2135123676442022257",
+          "directUrl": "https://pbs.twimg.com/media/HaF7mjJXsAAFGGv.png",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Eric Berger: booster caught",
+              "site": "X (@SciGuySpace)",
+              "href": "https://x.com/SciGuySpace/status/2135123676442022257"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -11747,7 +11933,7 @@
           "actual": "T-0:01",
           "actualSec": -60,
           "status": "hold",
-          "note": "SpaceX: \"T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today's flight test.\" (22:10 CET / 21:10 UTC). Awaiting a new T-0; window open until 23:15 CET.",
+          "note": "SpaceX held at T-60 seconds for final checks at 22:10 CET before countdown resumed; all systems continued to look good. Window had been open until 23:15 CET.",
           "sortSec": -60,
           "sources": [
             {
@@ -11759,6 +11945,91 @@
               "title": "Spaceflight Now: standing by for new T-0",
               "site": "X (@SpaceflightNow)",
               "href": "https://x.com/SpaceflightNow/status/2135120937699901630"
+            }
+          ]
+        },
+        {
+          "event": "Countdown resumed",
+          "planned": "T-0:01",
+          "plannedSec": -60,
+          "actual": "T-0:01",
+          "actualSec": -60,
+          "status": "ok",
+          "note": "Countdown resumed after the T-60s hold; proceeding to liftoff from Pad 2.",
+          "sortSec": -59,
+          "sources": [
+            {
+              "title": "SpaceX: Countdown resumed",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135121444560388385"
+            }
+          ]
+        },
+        {
+          "event": "Liftoff from Pad 2",
+          "planned": "T+0:00",
+          "plannedSec": 0,
+          "actual": "T+0:00",
+          "actualSec": 0,
+          "status": "ok",
+          "note": "Liftoff 22:14 CET / 21:14 UTC (3:14 p.m. CST) from Starbase Pad 2 (Booster 23 / Ship 43).",
+          "sortSec": 0,
+          "sources": [
+            {
+              "title": "SpaceX: Liftoff from Pad 2",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135121847352004900"
+            }
+          ]
+        },
+        {
+          "event": "Hot-staging separation",
+          "planned": "T+02:45",
+          "plannedSec": 165,
+          "actual": "~T+02:45",
+          "actualSec": 165,
+          "status": "ok",
+          "note": "Hot-staging / stage separation ~22:17 CET.",
+          "sortSec": 165,
+          "sources": [
+            {
+              "title": "SpaceX: Hot-staging separation",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135122586644189635"
+            }
+          ]
+        },
+        {
+          "event": "Booster 23 caught by Pad 2 chopsticks",
+          "planned": "T+06:30",
+          "plannedSec": 390,
+          "actual": "~T+06:30",
+          "actualSec": 390,
+          "status": "ok",
+          "note": "First V3 booster catch and first Pad 2 catch (~22:21 CET). NSF noted one engine out.",
+          "sortSec": 390,
+          "sources": [
+            {
+              "title": "SpaceX: Booster 23 caught by Pad 2 chopsticks",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135123539711697034"
+            }
+          ]
+        },
+        {
+          "event": "Ship 43 SECO, nominal ascent",
+          "planned": "T+08:45",
+          "plannedSec": 525,
+          "actual": "~T+08:45",
+          "actualSec": 525,
+          "status": "ok",
+          "note": "Ship 43 nominal SECO ~22:23 CET after ascent.",
+          "sortSec": 525,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 SECO, nominal ascent",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135124004532801765"
             }
           ]
         }
@@ -11808,7 +12079,54 @@
           }
         ]
       },
-      "mission": "Starlink 31-3"
+      "mission": "Starlink 31-3",
+      "sources": [
+        {
+          "title": "SpaceX: Countdown resumed",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135121444560388385"
+        },
+        {
+          "title": "SpaceX: Liftoff from Pad 2",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135121847352004900"
+        },
+        {
+          "title": "SpaceX: Hot-staging separation",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135122586644189635"
+        },
+        {
+          "title": "SpaceX: Booster 23 caught by Pad 2 chopsticks",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135123539711697034"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 SECO, nominal ascent",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135124004532801765"
+        },
+        {
+          "title": "NASASpaceflight: alternate catch angle",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135123436489891973"
+        },
+        {
+          "title": "Spaceflight Now: Flight 16 liftoff photo",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135121811797111241"
+        },
+        {
+          "title": "Spaceflight Now: catch / SECO photo",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135123857707344307"
+        },
+        {
+          "title": "Eric Berger: booster caught",
+          "site": "X (@SciGuySpace)",
+          "href": "https://x.com/SciGuySpace/status/2135123676442022257"
+        }
+      ]
     }
   },
   "later": [
