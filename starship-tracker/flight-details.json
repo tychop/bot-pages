@@ -11380,7 +11380,31 @@
       "n": 16,
       "hero": null,
       "live": {
-        "active": false
+        "active": false,
+        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
+        "xBroadcast": "https://x.com/SpaceX",
+        "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
+        "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
+        "note": "Not live yet. Webcast expected ~30 minutes before liftoff on spacex.com and X @SpaceX. Sun 20 Dec scrub: ground-side propellant leak ~21 min before liftoff."
+      },
+      "video": {
+        "platform": "SpaceX webcast / X",
+        "url": "https://www.spacex.com/launches/starship-flight-16",
+        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
+        "timestamps": [],
+        "note": "Live webcast begins about 30 minutes before liftoff (~21:30 CET). Also on X @SpaceX.",
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16 mission page / webcast",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          },
+          {
+            "title": "SpaceX on X",
+            "site": "X (@SpaceX)",
+            "href": "https://x.com/SpaceX"
+          }
+        ]
       },
       "images": [
         {
@@ -11450,16 +11474,48 @@
           ]
         }
       ],
+      "imagesNote": "Pre-flight prep photos of Booster 23 and Ship 43 only. No unverified pad or stack stills added for this update.",
       "timeline": [],
+      "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
+      "launchWindow": {
+        "netLocal": "Mon 21 Dec 2026, 22:00 CET",
+        "netCT": "3:00 p.m. CT",
+        "windowMinutes": 75,
+        "windowCloseLocal": "Mon 21 Dec 2026, 23:15 CET",
+        "windowCloseCT": "4:15 p.m. CT",
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          },
+          {
+            "title": "Space.com: Flight 16 live updates",
+            "site": "Space.com",
+            "href": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
+          }
+        ]
+      },
       "firsts": {
         "items": [
-          "Expected first Starship launch from LC-39A (reported)"
+          "First attempt to catch both Super Heavy and Ship on the same flight",
+          "First full recovery attempt of an orbital launch system"
         ],
         "sources": [
           {
-            "title": "NASASpaceflight: Flight 15 and 16 milestones",
-            "site": "NASASpaceflight",
-            "href": "https://www.nasaspaceflight.com/2026/10/spacex-flight-15-16-milestones/"
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          }
+        ]
+      },
+      "regulatory": {
+        "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
           }
         ]
       }
@@ -11467,57 +11523,16 @@
   },
   "later": [
     {
-      "mission": "Flight 16 (Starlink 30-1)",
-      "when": "NET Thu 10 Dec 2026",
-      "vehicles": "B23 / S43 (likely)",
-      "site": "KSC LC-39A, Florida",
-      "images": [
-        {
-          "file": "flight-images/F16-1.webp",
-          "caption": "Pre-flight launch pad: the Artemis III crew at the Starship launch tower at LC-39A, Kennedy Space Center, on 3 September 2026; Flight 16 is planned from this pad (FAA planning slide, not confirmed by SpaceX)",
-          "role": "pre-flight launch pad",
-          "credit": "NASA Kennedy Space Center / NASA/John Kraus",
-          "license": "Public domain",
-          "licenseUrl": null,
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Artemis_III_Crew_Visits_Launch_Complex_39A_(NHQ20260903_admin_0002).jpg",
-          "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Artemis_III_Crew_Visits_Launch_Complex_39A_%28NHQ20260903_admin_0002%29.jpg/1920px-Artemis_III_Crew_Visits_Launch_Complex_39A_%28NHQ20260903_admin_0002%29.jpg",
-          "width": 1600,
-          "height": 1067,
-          "bytes": 181486,
-          "sources": [
-            {
-              "title": "Image page",
-              "site": "Wikimedia Commons",
-              "href": "https://commons.wikimedia.org/wiki/File:Artemis_III_Crew_Visits_Launch_Complex_39A_(NHQ20260903_admin_0002).jpg"
-            }
-          ]
-        },
-        {
-          "file": "flight-images/F16-2.webp",
-          "caption": "Pre-flight launch pad: LC-39A seen from KSC's Gantry on 18 January 2026, with the Starship launch tower on the right",
-          "role": "pre-flight launch pad",
-          "credit": "Olga Ernst",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kennedy_Space_Center,_Launch_Complex_39A.jpg",
-          "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Kennedy_Space_Center%2C_Launch_Complex_39A.jpg/1920px-Kennedy_Space_Center%2C_Launch_Complex_39A.jpg",
-          "width": 1600,
-          "height": 1060,
-          "bytes": 169408,
-          "sources": [
-            {
-              "title": "Image page",
-              "site": "Wikimedia Commons",
-              "href": "https://commons.wikimedia.org/wiki/File:Kennedy_Space_Center,_Launch_Complex_39A.jpg"
-            }
-          ]
-        }
-      ],
+      "mission": "Flight 16 (Starlink)",
+      "when": "Mon 21 Dec 2026 · window 22:00–23:15 CET",
+      "vehicles": "B23 / S43",
+      "site": "Starbase Pad 2 (OLP-2), Texas",
+      "images": [],
       "timeline": [],
       "telemetry": null,
-      "note": "No flight data yet; will fill in when SpaceX publishes a mission page.",
+      "note": "Now the next flight (not Florida). Dual catch attempt from Starbase Pad 2; see Flight 16 page for prep photos and webcast.",
       "n": 16,
-      "imagesNote": "Not flown. Vehicles B23/S43 are expected; the Flight 16 page uses verified prep photos of those vehicles. Images here show the planned pad, KSC LC-39A."
+      "imagesNote": "Pad photos removed — LC-39A rumor superseded; verified B23/S43 prep images live on the Flight 16 page."
     },
     {
       "mission": "Propellant transfer demo: target",

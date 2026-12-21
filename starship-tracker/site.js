@@ -7,7 +7,7 @@
   }
 
   var PAGE = document.body.getAttribute("data-page") || "home";
-  var ASSET_V = "20261115f";
+  var ASSET_V = "20261221a";
   var openNotesBtn = null;
   var notesHoverTimer = null;
 
@@ -418,6 +418,14 @@
     }).join("") + "</ul>";
   }
 
+  function nextUpWebcastHref(detail) {
+    var live = detail && detail.live;
+    if (live && live.missionPage) return live.missionPage;
+    var video = detail && detail.video;
+    if (video && (video.missionPage || video.url)) return video.missionPage || video.url;
+    return "";
+  }
+
   function nextUpCardHtml(data, upcoming) {
     if (!upcoming) {
       return '<article class="next-up is-empty">' +
@@ -433,6 +441,9 @@
     var vehicles = (upcoming.boosterShort || upcoming.booster || "") +
       (upcoming.shipShort || upcoming.ship ? " / " + (upcoming.shipShort || upcoming.ship) : "");
     var dateLine = upcoming.dateLocal || "Date not announced yet";
+    var webcast = nextUpWebcastHref(detail);
+    var tonight = /\btonight\b/i.test((brief && brief.callout) || "") ||
+      /\btonight\b/i.test((brief && brief.status) || "");
     var thumb = "";
     var images = (detail && detail.images) || [];
     for (var i = 0; i < images.length; i += 1) {
@@ -449,10 +460,16 @@
         "</div>";
       break;
     }
-    return '<article class="next-up">' +
+    var actions = '<a class="text-link" href="flight.html?n=' + upcoming.n + '">Flight details</a>';
+    if (webcast) {
+      actions =
+        '<a class="btn" href="' + S.esc(webcast) + '" target="_blank" rel="noopener noreferrer">Watch webcast</a> ' +
+        actions;
+    }
+    return '<article class="next-up' + (tonight ? " is-tonight" : "") + '">' +
       thumb +
       '<div class="next-up-copy">' +
-      '<p class="eyebrow">Next up</p>' +
+      '<p class="eyebrow">' + (tonight ? "Tonight" : "Next up") + "</p>" +
       "<h2>Flight " + S.esc(upcoming.n) + "</h2>" +
       '<p class="next-up-date">' + S.esc(dateLine) + "</p>" +
       (vehicles
@@ -463,7 +480,7 @@
       (upcoming.pad ? '<p class="next-up-pad">' + S.esc(upcoming.pad) + "</p>" : "") +
       (brief && brief.callout ? '<p class="next-up-note">' + S.esc(brief.callout) + "</p>" : "") +
       '<div id="countdown" class="home-countdown" hidden></div>' +
-      '<p class="hero-actions"><a class="text-link" href="flight.html?n=' + upcoming.n + '">Flight details</a></p>' +
+      '<p class="hero-actions">' + actions + "</p>" +
       "</div></article>";
   }
 
@@ -599,13 +616,26 @@
     var next = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
     var detail = S.detailOf(flight);
+    var windowLine = "";
+    if (detail && detail.launchWindow) {
+      var lw = detail.launchWindow;
+      windowLine = S.prop(
+        "Launch window",
+        (lw.windowMinutes != null ? lw.windowMinutes + "-minute window · " : "") +
+          "opens " + (lw.netLocal || "") +
+          (lw.netCT ? " / " + lw.netCT : "") +
+          (lw.windowCloseLocal ? " · closes " + lw.windowCloseLocal : "")
+      );
+    }
     var body =
       '<p class="launch-outcome">' + outcomePairHtml(flight) + "</p>" +
       '<p class="summary">' + S.esc(flight.summary) + "</p>" +
       S.liveWatchHtml(flight, detail) +
+      (flight.result === "Upcoming" ? '<div id="countdown" class="home-countdown flight-countdown" hidden></div>' : "") +
       S.estimateBlock(flight.costEstimate, flight.cost) +
       '<dl class="facts">' +
       S.prop("Liftoff", (flight.dateLocal || "") + (flight.utc ? " (" + flight.utc + ")" : "")) +
+      windowLine +
       S.prop("Booster / ship", (flight.booster || "") + " / " + (flight.ship || "")) +
       S.prop("Version", flight.version) +
       S.prop("Launch pad", flight.pad) +
@@ -649,6 +679,7 @@
       "</nav>" +
       "</div></section>";
     S.mountFlightHeroVideos(main);
+    if (flight.result === "Upcoming") S.startCountdown(flight);
   }
 
   function renderCompare(data) {
