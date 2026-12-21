@@ -11380,29 +11380,29 @@
       "n": 16,
       "hero": null,
       "live": {
-        "active": false,
+        "active": true,
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
-        "xBroadcast": "https://x.com/SpaceX",
+        "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
         "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
-        "note": "Not live yet. Webcast expected ~30 minutes before liftoff on spacex.com and X @SpaceX. Sun 20 Dec scrub: ground-side propellant leak ~21 min before liftoff."
+        "note": "Go for propellant load declared at 21:12 CET. Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC), inside the 22:00–23:15 CET window. Webcast ~21:30 CET."
       },
       "video": {
         "platform": "SpaceX webcast / X",
-        "url": "https://www.spacex.com/launches/starship-flight-16",
+        "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Live webcast begins about 30 minutes before liftoff (~21:30 CET). Also on X @SpaceX.",
+        "note": "Live webcast on spacex.com and X (@SpaceX broadcast). Liftoff targeted 22:10 CET.",
         "sources": [
+          {
+            "title": "SpaceX Flight 16 X broadcast",
+            "site": "X / SpaceX",
+            "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+          },
           {
             "title": "SpaceX: Starship Flight 16 mission page / webcast",
             "site": "SpaceX",
             "href": "https://www.spacex.com/launches/starship-flight-16"
-          },
-          {
-            "title": "SpaceX on X",
-            "site": "X (@SpaceX)",
-            "href": "https://x.com/SpaceX"
           }
         ]
       },
@@ -11472,15 +11472,168 @@
               "href": "https://x.com/RGVaerialphotos/status/2113715340517470305"
             }
           ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starship Flight 16 (Booster 23 / Ship 43) on Starbase Pad 2 as SpaceX declares Go for propellant load ahead of the 22:10 CET liftoff target.",
+          "role": "launch day",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135106194687570190",
+          "directUrl": "https://pbs.twimg.com/media/HaFrlQ2XYAABofx.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX post",
+              "site": "X",
+              "href": "https://x.com/SpaceX/status/2135106194687570190"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starship Flight 16 stacked on Starbase Pad 2 ahead of Monday's launch window (21 Dec 2026).",
+          "role": "launch day",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135091171445903834",
+          "directUrl": "https://pbs.twimg.com/media/HaFeA7rWMAAKPcl.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX post",
+              "site": "X",
+              "href": "https://x.com/SpaceX/status/2135091171445903834"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starship Flight 16 on Pad 2 on launch day (21 Dec 2026).",
+          "role": "launch day",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135091171445903834",
+          "directUrl": "https://pbs.twimg.com/media/HaFeA73XEAAi9Q8.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX post",
+              "site": "X",
+              "href": "https://x.com/SpaceX/status/2135091171445903834"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Booster 23 and Ship 43 at Starbase Pad 2 ahead of Flight 16.",
+          "role": "launch day",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135091171445903834",
+          "directUrl": "https://pbs.twimg.com/media/HaFeA70W0AAxSpK.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX post",
+              "site": "X",
+              "href": "https://x.com/SpaceX/status/2135091171445903834"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starship Flight 16 on Starbase Pad 2 at T-60 minutes ahead of Monday's launch attempt.",
+          "role": "launch day",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135106145513783464",
+          "directUrl": "https://pbs.twimg.com/media/HaFruEHWYAAHRab.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight post",
+              "site": "X",
+              "href": "https://x.com/NASASpaceflight/status/2135106145513783464"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Launch-day weather at Starbase Pad 2 ahead of Starship Flight 16.",
+          "role": "launch day",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135060178697674755",
+          "directUrl": "media/flight-16-weather-poster.jpg",
+          "poster": "media/flight-16-weather-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135060146946453504/vid/avc1/1168x656/IDvSgonU_9-zqbFC.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: launch-day weather at Pad 2",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135060178697674755"
+            }
+          ]
         }
       ],
-      "imagesNote": "Pre-flight prep photos of Booster 23 and Ship 43 only. No unverified pad or stack stills added for this update.",
-      "timeline": [],
+      "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
+      "timeline": [
+        {
+          "event": "Go for propellant load",
+          "planned": "T-0:58",
+          "plannedSec": -3480,
+          "actual": "T-0:58",
+          "actualSec": -3480,
+          "status": "ok",
+          "note": "SpaceX declared Go for propellant load at 21:12 CET; liftoff targeted for 22:10 CET (3:10 p.m. CT).",
+          "sortSec": -3480,
+          "sources": [
+            {
+              "title": "SpaceX Flight 16 X broadcast",
+              "site": "X / SpaceX",
+              "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+            }
+          ]
+        }
+      ],
       "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
       "launchWindow": {
-        "netLocal": "Mon 21 Dec 2026, 22:00 CET",
-        "netCT": "3:00 p.m. CT",
+        "netLocal": "Mon 21 Dec 2026, 22:10 CET",
+        "netCT": "3:10 p.m. CT",
         "windowMinutes": 75,
+        "windowOpenLocal": "Mon 21 Dec 2026, 22:00 CET",
         "windowCloseLocal": "Mon 21 Dec 2026, 23:15 CET",
         "windowCloseCT": "4:15 p.m. CT",
         "sources": [
