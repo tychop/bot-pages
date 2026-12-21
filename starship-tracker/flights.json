@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-11-15",
-  "lastUpdatedLabel": "Sun 15 Nov 2026",
+  "lastUpdated": "2026-12-21",
+  "lastUpdatedLabel": "Mon 21 Dec 2026",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
-  "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. B22's catch was called off and it splashed down in the Gulf. S42 deployed 26 Starlink V3 and was caught by Mechazilla at about 22:19 CET on 14 Nov, roughly 22 hours after liftoff.",
+  "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
   "timezoneNote": "Times: local Netherlands time (CET = UTC+1 in winter, CEST = UTC+2 in summer). Starbase is on CDT (UTC-5) in summer and CST (UTC-6) in winter: CET = CST + 7 h.",
   "summary": {
     "flownLabel": "Flights flown",
@@ -12,18 +12,18 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "Date not announced · B23/S43 expected"
+    "nextDetail": "Tonight · window 22:00–23:15 CET · B23/S43 · Pad 2"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "Date not announced yet",
-    "timezone": "Times will use Netherlands CET/CEST when announced",
-    "plan": "First Starship launch from LC-39A reported; schedule not confirmed",
-    "hardware": "B23 / S43 expected (NASASpaceflight); not confirmed by SpaceX",
-    "callout": "Vehicles and pad are from credible reporting, not a SpaceX schedule."
+    "status": "Scheduled tonight — window opens 22:00 CET (not live yet)",
+    "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
+    "plan": "Orbital Starlink V3 flight with first dual catch attempt (booster ~T+6.5 min, ship after ~22.5 h)",
+    "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
+    "callout": "Tonight · 22:00–23:15 CET window. Webcast ~21:30 CET on spacex.com / X @SpaceX. Backup: 22 Dec, then 4 Jan 2027."
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
-  "laterNote": "Musk has also said the flight after Flight 15 could refly the caught vehicles; NASASpaceflight expects Flight 16 to use B23 and S43 instead.",
+  "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
   "costNote": "SpaceX has never published a per-flight cost. All figures here are estimates or programme totals, not a price for any single flight.",
   "notes": [
     "Success and failure follow Wikipedia's launch-outcome column; SpaceX counts most flights as successful tests.",
@@ -77,12 +77,12 @@
   ],
   "later": [
     {
-      "when": "NET Thu 10 Dec 2026",
+      "when": "Mon 21 Dec 2026 · window 22:00–23:15 CET",
       "mission": "Flight 16 (Starlink 30-1)",
-      "vehicles": "B23 / S43 (likely)",
-      "site": "KSC LC-39A, Florida",
-      "note": "Would be the first Starship launch from Florida.",
-      "confidence": "FAA planning slide; not a SpaceX date",
+      "vehicles": "B23 / S43",
+      "site": "Starbase Pad 2 (OLP-2), Texas",
+      "note": "First dual catch attempt: booster catch ~6.5 min after liftoff, ship catch after ~22.5 h / >14 orbits. Deploys 24 Starlink V3. Sun 20 Dec attempt scrubbed (~21 min before liftoff) on a ground-side propellant leak.",
+      "confidence": "SpaceX Flight 16 mission page (21 Dec 2026)",
       "costEstimate": {
         "low": 70000000,
         "high": 140000000,
@@ -1603,48 +1603,63 @@
       "n": 16,
       "era": "V3",
       "result": "Upcoming",
-      "dateLocal": "Date not announced yet",
-      "utc": null,
+      "dateLocal": "Mon 21 Dec 2026, 22:00 CET",
+      "utc": "21:00 UTC (3:00 p.m. CT) · window to 22:15 UTC / 4:15 p.m. CT",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
-      "vehiclesExpected": true,
       "version": "V3 (Block 3)",
-      "pad": "Expected LC-39A, Kennedy Space Center (reported)",
-      "summary": "Next Starship flight. Date not announced. Vehicles expected to be B23/S43 (NASASpaceflight); reported as the first Starship launch from LC-39A.",
+      "pad": "Starbase Pad 2 (OLP-2)",
+      "summary": "Scheduled tonight from Starbase Pad 2. 75-minute window opens Mon 21 Dec 2026, 22:00 CET (21:00 UTC / 3:00 p.m. CT). First attempt to catch both Booster 23 (~6.5 min after liftoff) and Ship 43 (return after ~22.5 hours). Deploys 24 Starlink V3. Sunday 20 Dec attempt scrubbed ~21 minutes before liftoff on a significant ground-side propellant loading leak (SpaceX).",
       "goals": [
-        "First Starship launch from LC-39A (reported)"
+        "Orbital flight deploying 24 Starlink V3 satellites",
+        "Catch Booster 23 at the Pad 2 tower (~6.5 minutes after liftoff)",
+        "Return Ship 43 to Starbase and catch after ~22.5 hours / more than 14 orbits (Tue 22 Dec)",
+        "First full recovery of an orbital launch system (both stages caught)",
+        "Post-Flight 15 operational fixes and increased propellant reserve for boostback and landing burns"
       ],
       "achieved": [],
       "failed": [],
       "lessons": [],
-      "boosterOutcome": "Not announced yet",
-      "shipOutcome": "Not announced yet",
+      "boosterOutcome": "Catch attempt planned (~T+6.5 min at Pad 2)",
+      "shipOutcome": "Catch attempt planned after ~22.5 h coast (Tue 22 Dec)",
       "firsts": [
-        "Expected first Starship launch from LC-39A (NASASpaceflight)"
+        "First attempt to catch both Super Heavy and Ship on the same flight",
+        "First full recovery attempt of an orbital launch system"
       ],
-      "faa": "Not announced yet",
+      "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
       "cost": "No public estimate.",
       "uncertain": [
-        "Booster 23 / Ship 43 are expected for Flight 16 per NASASpaceflight; SpaceX has not confirmed the pairing.",
-        "Launch date not announced; Florida / LC-39A reporting is provisional."
+        "Window opens 22:00 CET; exact liftoff inside the 75-minute window can slip.",
+        "Ship returns to launch site for catch only if critical reentry and landing systems stay healthy (SpaceX).",
+        "Sun 20 Dec attempt scrubbed ~21:39 CET (~21 min before liftoff) after a significant leak in the ground-side propellant loading system; backups are 22 Dec, then 4 Jan 2027."
       ],
       "sources": [
         {
-          "title": "NASASpaceflight: Flight 15 and 16 milestones (B23/S43)",
-          "site": "NASASpaceflight",
-          "href": "https://www.nasaspaceflight.com/2026/10/spacex-flight-15-16-milestones/"
+          "title": "SpaceX: Starship Flight 16 mission page / webcast",
+          "site": "SpaceX",
+          "href": "https://www.spacex.com/launches/starship-flight-16"
         },
         {
-          "title": "NASASpaceflight: Roberts Road / Flight 16 push",
-          "site": "NASASpaceflight",
-          "href": "https://www.nasaspaceflight.com/2026/10/roberts-road-expansion-flight-16/"
+          "title": "SpaceX on X",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX"
         },
         {
-          "title": "Next Spaceflight: Starship vehicles (B23 / S43)",
-          "site": "Next Spaceflight",
-          "href": "https://www.nextspaceflight.com/starship/"
+          "title": "Space.com: Flight 16 live updates (21 Dec 2026)",
+          "site": "Space.com",
+          "href": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
+        },
+        {
+          "title": "Spaceflight Now: Flight 16 coverage",
+          "site": "Spaceflight Now",
+          "href": "https://spaceflightnow.com/"
+        },
+        {
+          "title": "NextSpaceflight: Starship Flight 16",
+          "site": "NextSpaceflight",
+          "href": "https://www.nextspaceflight.com/launches/details/8404/"
         }
       ]
     }

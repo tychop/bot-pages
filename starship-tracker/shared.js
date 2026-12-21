@@ -718,39 +718,54 @@
     return (detail && detail.live) || (flight && flight.live) || null;
   }
 
-  /** Shown only while live.active is true (turn off after the flight ends). */
+  /**
+   * Watch / webcast block. Full "Watch live" while live.active is true.
+   * For Upcoming flights with a mission page, show a pre-launch webcast
+   * banner (countdown belongs on the home Next-up card).
+   */
   function liveWatchHtml(flight, detail, opts) {
     opts = opts || {};
     var live = liveOf(flight, detail);
-    if (!live || !live.active) return "";
+    if (!live) return "";
+    var upcomingPreview = !live.active && flight && flight.result === "Upcoming";
+    if (!live.active && !upcomingPreview) return "";
     var compact = !!opts.compact;
     var mission = live.missionPage || "";
     var xBroadcast = live.xBroadcast || "";
     if (!mission && !xBroadcast) return "";
 
     var when = live.coverageStartLocal
-      ? "Coverage expected from " + live.coverageStartLocal + "."
+      ? (upcomingPreview
+        ? "Webcast expected from " + live.coverageStartLocal + "."
+        : "Coverage expected from " + live.coverageStartLocal + ".")
       : (live.catchTargetLocal
         ? "Ship catch targeted " + live.catchTargetLocal + "."
         : "");
     var note = live.note || "";
     var actions = [];
     if (mission) {
-      actions.push('<a class="btn" href="' + esc(mission) + '" target="_blank" rel="noopener noreferrer">Watch live · SpaceX</a>');
+      actions.push(
+        '<a class="btn" href="' + esc(mission) + '" target="_blank" rel="noopener noreferrer">' +
+        (upcomingPreview ? "Watch webcast · SpaceX" : "Watch live · SpaceX") +
+        "</a>"
+      );
     }
     if (xBroadcast) {
       actions.push('<a class="btn btn-quiet" href="' + esc(xBroadcast) + '" target="_blank" rel="noopener noreferrer">Watch on X</a>');
     }
 
+    var eyebrow = upcomingPreview ? "Tonight" : "Watch live";
+    var label = upcomingPreview ? "Pre-launch webcast" : "Watch live";
+
     if (compact) {
-      return '<div class="live-watch live-watch-compact">' +
+      return '<div class="live-watch live-watch-compact' + (upcomingPreview ? " is-upcoming" : "") + '">' +
         '<p class="live-actions">' + actions.join("") + "</p>" +
         (when ? '<p class="live-when">' + esc(when) + "</p>" : "") +
         "</div>";
     }
 
-    return '<section class="live-watch" aria-label="Watch live">' +
-      '<p class="eyebrow">Watch live</p>' +
+    return '<section class="live-watch' + (upcomingPreview ? " is-upcoming" : "") + '" aria-label="' + esc(label) + '">' +
+      '<p class="eyebrow">' + esc(eyebrow) + "</p>" +
       (when ? '<p class="live-when">' + esc(when) + "</p>" : "") +
       (note ? '<p class="live-note">' + esc(note) + "</p>" : "") +
       '<p class="live-actions">' + actions.join("") + "</p>" +
