@@ -11385,14 +11385,16 @@
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
         "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
-        "note": "Webcast live since 21:27 CET. Propellant load underway since 21:36 CET (Go for propellant load at 21:12 CET). Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC), inside the 22:00–23:15 CET window."
+        "note": "Passed T-20 with no leaks (~21:55 CET; Dan Huot: \"No leaks, we're still on track for today.\"). Propellant load underway since 21:36 CET; webcast live since 21:27 CET. Liftoff targeted 22:10 CET (3:10 p.m. CT / 21:10 UTC). Overnight valve replacement fixed Sunday's ground-side propellant leak.",
+        "updated": "2026-12-21T20:58:00Z",
+        "updatedLocal": "Mon 21 Dec 2026, 21:58 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Live webcast on spacex.com and X (@SpaceX broadcast) since 21:27 CET. Propellant load underway since 21:36 CET; liftoff targeted 22:10 CET.",
+        "note": "Live webcast since 21:27 CET. Passed T-20 with no leaks (~21:55 CET). Propellant load underway; liftoff targeted 22:10 CET.",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -11606,6 +11608,31 @@
               "href": "https://x.com/NASASpaceflight/status/2135060178697674755"
             }
           ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Starbase Pad 2 and ground support equipment ahead of Flight 16 propellant loading (21 Dec 2026).",
+          "role": "launch day",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135107832009609516",
+          "directUrl": "media/flight-16-pad2-gse-poster.jpg",
+          "poster": "media/flight-16-pad2-gse-poster.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135107809607811072/vid/avc1/1160x648/SrLPJKIKLkYXHiHU.mp4",
+          "durationSec": 9,
+          "width": 1160,
+          "height": 648,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Pad 2 and GSE ahead of propellant load",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135107832009609516"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -11643,9 +11670,31 @@
               "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
             }
           ]
+        },
+        {
+          "event": "Passed T-20, no leaks",
+          "planned": "T-0:20",
+          "plannedSec": -1200,
+          "actual": "T-0:20",
+          "actualSec": -1200,
+          "status": "ok",
+          "note": "Fueling passed the T-20 minute mark (where Sunday's attempt scrubbed) with no leaks at ~21:55 CET. Dan Huot on the webcast: \"No leaks, we're still on track for today.\" (Space.com).",
+          "sortSec": -1200,
+          "sources": [
+            {
+              "title": "Space.com: Flight 16 live updates",
+              "site": "Space.com",
+              "href": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
+            },
+            {
+              "title": "Spaceflight Now: overnight valve fix",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135112563478470961"
+            }
+          ]
         }
       ],
-      "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
+      "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
       "launchWindow": {
         "netLocal": "Mon 21 Dec 2026, 22:10 CET",
         "netCT": "3:10 p.m. CT",
