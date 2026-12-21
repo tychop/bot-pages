@@ -12,15 +12,15 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "Tonight · window 22:00–23:15 CET · B23/S43 · Pad 2"
+    "nextDetail": "Live countdown · Go for propellant load · liftoff ~22:10 CET · B23/S43 · Pad 2"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "Scheduled tonight — window opens 22:00 CET (not live yet)",
+    "status": "Live · Go for propellant load · liftoff targeted 22:10 CET",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
     "plan": "Orbital Starlink V3 flight with first dual catch attempt (booster ~T+6.5 min, ship after ~22.5 h)",
     "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "Tonight · 22:00–23:15 CET window. Webcast ~21:30 CET on spacex.com / X @SpaceX. Backup: 22 Dec, then 4 Jan 2027."
+    "callout": "Tonight · Go for propellant load (21:12 CET). Liftoff targeted 22:10 CET (3:10 p.m. CT). Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm · backups 22 Dec / 4 Jan 2027."
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
   "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
@@ -1603,15 +1603,15 @@
       "n": 16,
       "era": "V3",
       "result": "Upcoming",
-      "dateLocal": "Mon 21 Dec 2026, 22:00 CET",
-      "utc": "21:00 UTC (3:00 p.m. CT) · window to 22:15 UTC / 4:15 p.m. CT",
+      "dateLocal": "Mon 21 Dec 2026, 22:10 CET",
+      "utc": "21:10 UTC (3:10 p.m. CT) · window 21:00–22:15 UTC / 3:00–4:15 p.m. CT",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "Scheduled tonight from Starbase Pad 2. 75-minute window opens Mon 21 Dec 2026, 22:00 CET (21:00 UTC / 3:00 p.m. CT). First attempt to catch both Booster 23 (~6.5 min after liftoff) and Ship 43 (return after ~22.5 hours). Deploys 24 Starlink V3. Sunday 20 Dec attempt scrubbed ~21 minutes before liftoff on a significant ground-side propellant loading leak (SpaceX).",
+      "summary": "Live pre-launch. SpaceX declared Go for propellant load at 21:12 CET; liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC) inside the 22:00–23:15 CET window from Starbase Pad 2. First attempt to catch both Booster 23 (~6.5 min after liftoff) and Ship 43 (return after ~22.5 hours). Deploys 24 Starlink V3. Sunday 20 Dec attempt scrubbed ~21 minutes before liftoff on a significant ground-side propellant loading leak (SpaceX).",
       "goals": [
         "Orbital flight deploying 24 Starlink V3 satellites",
         "Catch Booster 23 at the Pad 2 tower (~6.5 minutes after liftoff)",
@@ -1640,6 +1640,11 @@
           "title": "SpaceX: Starship Flight 16 mission page / webcast",
           "site": "SpaceX",
           "href": "https://www.spacex.com/launches/starship-flight-16"
+        },
+        {
+          "title": "SpaceX Flight 16 X broadcast",
+          "site": "X / SpaceX",
+          "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
         },
         {
           "title": "SpaceX on X",

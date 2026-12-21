@@ -454,7 +454,7 @@
   }
 
   /**
-   * Parse SpaceX-style T+ clocks to seconds.
+   * Parse SpaceX-style T+/T- clocks to seconds (T- is negative).
    * Three-part = h:mm:ss. Two-part defaults to mm:ss; when hintSec (planned /
    * sortSec) is much closer to an h:mm reading (e.g. T+~21:38 vs T+21:35:57),
    * use hours:minutes instead.
@@ -462,19 +462,24 @@
   function parseTPlusSec(value, hintSec) {
     if (value == null || value === "") return null;
     var t = String(value).trim();
-    var m3 = /^T\+\s*~?\s*(\d+):(\d+):(\d+)\s*$/i.exec(t);
-    if (m3) return Number(m3[1]) * 3600 + Number(m3[2]) * 60 + Number(m3[3]);
-    var m2 = /^T\+\s*~?\s*(\d+):(\d+)\s*$/i.exec(t);
+    var m3 = /^T([+-])\s*~?\s*(\d+):(\d+):(\d+)\s*$/i.exec(t);
+    if (m3) {
+      var sec3 = Number(m3[2]) * 3600 + Number(m3[3]) * 60 + Number(m3[4]);
+      return m3[1] === "-" ? -sec3 : sec3;
+    }
+    var m2 = /^T([+-])\s*~?\s*(\d+):(\d+)\s*$/i.exec(t);
     if (m2) {
-      var a = Number(m2[1]);
-      var b = Number(m2[2]);
+      var sign = m2[1] === "-" ? -1 : 1;
+      var a = Number(m2[2]);
+      var b = Number(m2[3]);
       var asMmSs = a * 60 + b;
       var asHhMm = a * 3600 + b * 60;
-      if (hintSec != null && isFinite(hintSec) && a < 48 &&
-          Math.abs(asHhMm - hintSec) + 60 < Math.abs(asMmSs - hintSec)) {
-        return asHhMm;
+      var hintAbs = hintSec != null && isFinite(hintSec) ? Math.abs(hintSec) : null;
+      if (hintAbs != null && a < 48 &&
+          Math.abs(asHhMm - hintAbs) + 60 < Math.abs(asMmSs - hintAbs)) {
+        return sign * asHhMm;
       }
-      return asMmSs;
+      return sign * asMmSs;
     }
     return null;
   }
@@ -483,12 +488,13 @@
     return (n < 10 ? "0" : "") + n;
   }
 
-  /** Format seconds since liftoff as T+… */
+  /** Format seconds since liftoff as T+… / T-… */
   function formatTPlus(sec, opts) {
     opts = opts || {};
-    if (sec == null || !isFinite(sec) || sec < 0) return "—";
-    var prefix = opts.approx ? "T+~" : "T+";
-    var whole = Math.round(sec);
+    if (sec == null || !isFinite(sec)) return "—";
+    var neg = sec < 0;
+    var whole = Math.abs(Math.round(sec));
+    var prefix = (neg ? "T-" : "T+") + (opts.approx ? "~" : "");
     if (whole < 3600) {
       return prefix + pad2(Math.floor(whole / 60)) + ":" + pad2(whole % 60);
     }
@@ -547,8 +553,10 @@
     var t = String(value == null ? "" : value).trim();
     if (!t) return "—";
     var approx = isApproxClock(t);
-    var body = t.replace(/^T\+\s*~?\s*/i, "");
-    return (approx ? "T+~" : "T+") + body;
+    var m = /^T([+-])\s*~?\s*(.*)$/i.exec(t);
+    if (!m) return t;
+    var sign = m[1] === "-" ? "-" : "+";
+    return "T" + sign + (approx ? "~" : "") + m[2].replace(/^\s+/, "");
   }
 
   /**
@@ -562,16 +570,21 @@
     var launchMs = launchInstantMs(flight);
     var actual = row.actual;
     var planned = row.planned;
-    var plannedT = parseTPlusSec(planned);
+    // Prefer explicit *Sec fields when set (e.g. T-0:58 meaning −58 min).
+    var plannedT = (row.plannedSec != null && isFinite(row.plannedSec))
+      ? Number(row.plannedSec)
+      : parseTPlusSec(planned);
     var hint = plannedT != null ? plannedT
-      : (row.sortSec != null && row.sortSec >= 0 ? row.sortSec : null);
-    var actualT = parseTPlusSec(actual, hint);
+      : (row.sortSec != null && isFinite(row.sortSec) ? row.sortSec : null);
+    var actualT = (row.actualSec != null && isFinite(row.actualSec))
+      ? Number(row.actualSec)
+      : parseTPlusSec(actual, hint);
 
-    // Planned T+ wins for sort + label when present (avoids T+~21:38 → mm:ss
+    // Planned T+/T- wins for sort + label when present (avoids T+~21:38 → mm:ss
     // traps and keeps start/shutdown labels in the same clock family).
     if (plannedT != null) {
       return {
-        label: normalizeTPlusLabel(planned),
+        label: planned ? normalizeTPlusLabel(planned) : formatTPlus(plannedT, {}),
         sortSec: plannedT,
         approx: isApproxClock(planned),
         title: actual || undefined,
@@ -580,7 +593,7 @@
 
     if (actualT != null) {
       return {
-        label: normalizeTPlusLabel(actual),
+        label: actual ? normalizeTPlusLabel(actual) : formatTPlus(actualT, {}),
         sortSec: actualT,
         approx: isApproxClock(actual),
       };
@@ -598,7 +611,7 @@
       };
     }
 
-    if (row.sortSec != null && isFinite(row.sortSec) && row.sortSec >= 0) {
+    if (row.sortSec != null && isFinite(row.sortSec)) {
       return { label: formatTPlus(row.sortSec, {}), sortSec: row.sortSec, approx: false };
     }
     return { label: "—", sortSec: 1e12, approx: false };

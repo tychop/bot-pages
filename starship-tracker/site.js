@@ -7,7 +7,7 @@
   }
 
   var PAGE = document.body.getAttribute("data-page") || "home";
-  var ASSET_V = "20261221a";
+  var ASSET_V = "20261221b";
   var openNotesBtn = null;
   var notesHoverTimer = null;
 
@@ -420,9 +420,12 @@
 
   function nextUpWebcastHref(detail) {
     var live = detail && detail.live;
+    // Prefer the live X broadcast while coverage is active.
+    if (live && live.active && live.xBroadcast) return live.xBroadcast;
     if (live && live.missionPage) return live.missionPage;
+    if (live && live.xBroadcast) return live.xBroadcast;
     var video = detail && detail.video;
-    if (video && (video.missionPage || video.url)) return video.missionPage || video.url;
+    if (video && (video.url || video.missionPage)) return video.url || video.missionPage;
     return "";
   }
 
