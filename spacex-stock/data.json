@@ -1,21 +1,21 @@
 {
-  "updated": "Fri 18 Dec 2026, 15:30 CET (Europe/Amsterdam) · market data: Dec 17 close",
+  "updated": "Mon 21 Dec 2026, 15:35 CET (Europe/Amsterdam) · market data: Dec 18 close",
   "market": {
-    "price": 152.41,
-    "capT": 2.07,
-    "change": "+3.53%",
-    "changeUsd": 5.2,
-    "changeNote": "Dec 17 close",
+    "price": 154,
+    "capT": 2.09,
+    "change": "+1.04%",
+    "changeUsd": 1.59,
+    "changeNote": "Dec 18 close",
     "nextCatalyst": {
-      "name": "Starship Flight 16 double-catch",
-      "at": "2026-12-20T21:00:00.000Z",
-      "when": "Sun 20 Dec, 22:00 CET (Nasdaq-100 rebalance Fri 18 Dec close)"
+      "name": "Starship Flight 16 double-catch (relaunch)",
+      "at": "2026-12-21T21:00:00.000Z",
+      "when": "Mon 21 Dec, 22:00 CET (scrubbed Sun Dec 20; Tue Dec 22 backup)"
     }
   },
   "vol": {
-    "iv": 0.469,
-    "rv20": 0.593,
-    "asOf": "Dec 17 2026 close"
+    "iv": 0.439,
+    "rv20": 0.575,
+    "asOf": "Dec 18 2026 close"
   },
   "shortWeights": {
     "starlink": [
@@ -669,6 +669,56 @@
           "top1": 0.35
         }
       }
+    },
+    {
+      "date": "2026-12-21",
+      "priceDate": "2026-12-18",
+      "price": 154,
+      "priceNote": "Dec 18 close",
+      "readings": {
+        "1d": {
+          "rise": 0.5,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1w": {
+          "rise": 0.5163,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1m": {
+          "rise": 0.5078,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1y": {
+          "rise": 0.55,
+          "x2": 0.1,
+          "x10": 0.002,
+          "x100": 0.00001,
+          "top1": 0.1
+        },
+        "5y": {
+          "rise": 0.6,
+          "x2": 0.35,
+          "x10": 0.02,
+          "x100": 0.0005,
+          "top1": 0.3
+        },
+        "10y": {
+          "rise": 0.62,
+          "x2": 0.45,
+          "x10": 0.06,
+          "x100": 0.003,
+          "top1": 0.35
+        }
+      }
     }
   ],
   "closes": [
@@ -927,6 +977,10 @@
     {
       "date": "2026-12-17",
       "close": 152.41
+    },
+    {
+      "date": "2026-12-18",
+      "close": 154
     }
   ],
   "factors": [
@@ -1166,6 +1220,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 20–21",
+          "title": "Starship Flight 16 scrubbed Sun Dec 20 at T-21 min due to a ground-side propellant loading leak (no vehicle damage); SpaceX expects quick repairs and targets Mon Dec 21 at 22:00 CET (75-min window; Tue Dec 22 backup before Jan 4 stand-down). Dragon completed an ISS port relocation Mon Dec 21. Score stays +4",
+          "meta": "Spaceflight Now, X (@SpaceX, @elonmusk)"
+        },
+        {
           "lead": "Dec 18",
           "title": "Flight 16 set for Sun Dec 20 (22:00 CET) targeting first double-tower catch + 24 Starlink V3s after B23 static fire Dec 12; Booster 24 rolled onto Florida LC-39A pad (cryo test Dec 18); Shotwell unveiled $100B 10-pad Starbase Louisiana (2029 target)",
           "meta": "Ars Technica, Benzinga, X (@SpaceX)"
@@ -1320,7 +1379,11 @@
         "arsF16",
         "bzLouisiana",
         "xSpaceXB24",
-        "xSpaceXF16"
+        "xSpaceXF16",
+        "sfnF16Scrub",
+        "xSpaceXF16Scrub",
+        "xMuskF16Push",
+        "xF16RelaunchNews"
       ],
       "chart": "none"
     },
@@ -2098,6 +2161,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 18",
+          "title": "Third straight rally: Nasdaq Composite gained +1.92% to 24,888.18 and S&P 500 rose +1.46% to 7,301.33 (Apple +2.75%, Microsoft and Nvidia up), though Micron (−6.22%) weighed on chips. Score stays −1",
+          "meta": "Portfolio Terminal, Reuters"
+        },
+        {
           "lead": "Dec 17",
           "title": "Score −2 → −1: Nasdaq surged +4.14% to 24,420.18 (Nvidia +11.75%, Oracle >7%, AMD >9%, Anthropic +4.64%), putting all three US indexes back positive for 2026 after the Dec 10 Fed/CPI drop",
           "meta": "MarketWatch"
@@ -2226,7 +2294,8 @@
         "nvdaCeo",
         "reutersHuang",
         "gotrade1112",
-        "mwAiRally1217"
+        "mwAiRally1217",
+        "ptMkt1218"
       ],
       "chart": "mcap"
     },
@@ -2453,6 +2522,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 18–21",
+          "title": "Nasdaq-100 annual reconstitution executed smoothly at Fri Dec 18's triple-witching close on 383.6M shares (~$4B JPMorgan passive inflow est.), with new weights taking effect at Mon Dec 21 open. Score stays +2",
+          "meta": "MajorHolders, stockanalysis.com"
+        },
+        {
           "lead": "Dec 18",
           "title": "Score +1 → +2: Nasdaq-100 annual reconstitution executes at Fri Dec 18 close (effective Mon Dec 21 open); Orbit Alpha estimates SpaceX weight rises from 2.82% to ~4.3% as pre-Nov 30 float lifts the 3x cap",
           "meta": "Orbit Alpha, Nasdaq"
@@ -2475,7 +2549,9 @@
         "ndx",
         "foolSP",
         "reutersSP",
-        "panke"
+        "panke",
+        "mhRebal1218",
+        "saHist1218"
       ],
       "chart": "none"
     },
@@ -2764,6 +2840,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 19–21",
+          "title": "SpaceX launched 24 Amazon Leo satellites (LF-4) on Falcon 9 from Cape Canaveral on Dec 19 (bringing Amazon Leo past 450 satellites in orbit); AST SpaceMobile confirmed shipping BlueBird 19 on Dec 21 (X news). Score stays +2",
+          "meta": "Space.com, X news"
+        },
+        {
           "lead": "Dec 15",
           "title": "Amazon Leo locked in 120 incremental Blue Origin New Glenn launches (from 2029) + 70+ Relativity Terran R launches (from 2028); Rocket Lab completed Neutron first-stage hot-fire Dec 15 (debut targeted Mar 2027)",
           "meta": "Blue Origin, Lechitech"
@@ -2841,7 +2922,9 @@
         "reutersVulcan",
         "spaceVulcan",
         "boAmazon120",
-        "rklbNeutron1215"
+        "rklbNeutron1215",
+        "spaceLeo4",
+        "xAstsBb19News"
       ],
       "chart": "none"
     },
@@ -3300,6 +3383,11 @@
       "news": [
         {
           "lead": "Dec 18",
+          "title": "8 of last 9 sessions green: closed $154.00 (+1.04%, +$1.59) on 383.6M rebalance/triple-witching volume (+20.1% off Dec 7 low); 30D ATM IV compressed further to 43.85% (−2.32 pts) and 20D RV eased to 57.5%. Score stays +2",
+          "meta": "stockanalysis.com, OptionsSkew"
+        },
+        {
+          "lead": "Dec 18",
           "title": "Score −1 → +2: Reversed sharply from $128.20 (Dec 7) to $152.41 (Dec 17, +18.9%), reclaiming $135 IPO, $150 open, and 20/50/100D moving averages as IV30 compressed from 56.4% to 46.9%",
           "meta": "stockanalysis.com, MarketChameleon"
         },
@@ -3421,7 +3509,9 @@
         "gotrade1112",
         "xSpcxDigest",
         "saHist1217",
-        "mcIv1217"
+        "mcIv1217",
+        "saHist1218",
+        "oskew1218"
       ],
       "chart": "price"
     },
@@ -3465,6 +3555,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 20–21 (X)",
+          "title": "Constructive tone held through Sunday's Flight 16 scrub: @SpaceX and @elonmusk (50K+ likes) framed the ground-side propellant leak as a quick fix ahead of Monday's 22:00 CET relaunch; X news highlighted the double-catch attempt and Dragon's ISS port relocation. Score stays +1",
+          "meta": "X (@SpaceX, @elonmusk), X news"
+        },
         {
           "lead": "Dec 18 (X)",
           "title": "Score 0 → +1: X sentiment turned clearly bullish after the clean Dec 8 lock-up, Bill Ackman's Dec 14 endorsement, ARK's Dec 17 orbital-AI model, Musk's '80% growth' post, Flight 16 double-catch excitement, and Q3 13F accumulation posts (unverified)",
@@ -3622,7 +3717,10 @@
         "xMusk50Tb",
         "xAckmanNews",
         "xArk2036News",
-        "x13fFunds"
+        "x13fFunds",
+        "xSpaceXF16Scrub",
+        "xMuskF16Push",
+        "xF16RelaunchNews"
       ],
       "chart": "none"
     }
@@ -3630,84 +3728,53 @@
   "today": [
     {
       "lead": "Major news",
-      "title": "Main Dec 8 lock-up (up to 797.6M shares) cleared with zero Form 4 insider sales, igniting an +18.9% rally off the Dec 7 low ($128.20 → $152.41). Today's close brings the Nasdaq-100 annual rebalance (weight ~2.82% → ~4.3%), followed by Starship Flight 16's first double-tower catch attempt Sunday Dec 20 (22:00 CET)",
-      "meta": "stockanalysis.com, Tesorb, Orbit Alpha, Ars Technica"
+      "title": "Starship Flight 16 scrubbed Sun Dec 20 at T-21 min due to a ground-side propellant loading leak (no vehicle damage); SpaceX expects quick repairs and targets relaunch today Mon Dec 21 at 22:00 CET (75-min window; Tue Dec 22 backup). Nasdaq-100 annual rebalance executed smoothly at Fri Dec 18's close on 383.6M shares (~$4B passive inflow est.)",
+      "meta": "Spaceflight Now, MajorHolders, X (@SpaceX, @elonmusk)"
     },
     {
       "lead": "Price",
-      "title": "SPCX $152.41 at the Dec 17 close: +$5.20 (+3.53%) vs $147.21; range $145.71–$152.71 on 114.1M shares, back above the $135 IPO price and $150 IPO open. Market cap ~$2.07T (#6 US public company). Fri Dec 18 pre-market (not the close): ~$151.87 (−0.35%)",
-      "meta": "stockanalysis.com, CNBC"
+      "title": "SPCX $154.00 at the Dec 18 close: +$1.59 (+1.04%) vs $152.41; range $148.48–$156.97 on 383.6M rebalance/triple-witching shares (+20.1% off Dec 7 low). Market cap ~$2.09T; 30D ATM IV fell to 43.85%, 20D RV to 57.5%. Mon Dec 21 open (not the close): ~$154.82 (+0.53%), shrugging off the Flight 16 scrub",
+      "meta": "stockanalysis.com, OptionsSkew"
     },
     {
       "lead": "Score changes",
-      "title": "Six upgrades, zero downgrades: unlocks −2 → 0 (Dec 8 lock-up absorbed, zero sales); momentum −1 → +2 (7 of 8 green sessions, IV30 down to 46.9%); index +1 → +2 (Nasdaq-100 weight boost today); xai +2 → +3 ($50B 6 GW AZ Colossus 3 approval, 13 GW 2027 plan, Grok 4.8 next week); sentiment −2 → −1 (Dec 17 Nasdaq +4.14% AI rebound); xsent 0 → +1 (bullish X flip). No thesis pillar confidence changed",
-      "meta": "MarketChameleon, Converge Digest, MarketWatch, X"
+      "title": "No factor score or thesis pillar changes today: the Flight 16 scrub was ground-side (relaunch tonight) and the Nasdaq-100 rebalance executed as expected. All meter readings are unchanged (1d 50.0%, 1w 51.6%, 1m 50.8%, 1y 55%, 5y 60%, 10y 62%)",
+      "meta": "Model readings"
     },
     {
-      "lead": "Macro & Reg",
-      "title": "Fed raised rates 25 bps to 4.00%–4.25% on Dec 9 and signaled two more 2027 hikes (macro holds at −3); 13 Senate Democrats sent a Dec 17 letter probing BEAD SpaceX favoritism (response due Jan 4; reg holds at −1)",
-      "meta": "CNBC, Senate Commerce"
+      "lead": "Ecosystem & Comp",
+      "title": "Nasdaq rose +1.92% (24,888.18) and S&P 500 +1.46% on Dec 18 (3rd straight gain); SpaceX launched 24 Amazon Leo satellites (LF-4) on Falcon 9 Dec 19 (past 450 in orbit), and AST SpaceMobile confirmed shipping BlueBird 19 Dec 21",
+      "meta": "Portfolio Terminal, Space.com, X news"
     },
     {
       "lead": "Track record",
-      "title": "Resolved since Dec 7: Dec 7 1-day call (44.5% rise = fall) HIT ($132.01 → $128.20), lifting 1-day to 7 of 10 (70%). Five 1-week calls resolved (3 hits Dec 1–3, 2 misses Dec 4 & 7) → 5 of 10 (50%). First five 1-month calls resolved (2 hits Nov 10–11, 3 misses Nov 12–16) → 2 of 5 (40%)",
+      "title": "Resolved since Dec 18: Dec 18 1-day call (50.0% rise, scored as ≤50% = fall) MISSED as SPCX rose $152.41 → $154.00 (+1.04%), taking 1-day to 7 of 11 (64%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
       "meta": "Computed from CLOSES and HISTORY"
     },
     {
       "lead": "X scan",
-      "title": "Bullish post-lockup tone: @elonmusk unveiled Grok 4.8 next week / 4.9 / 3.6T Dec 24 and posted '80% growth would be a disappointment' (unverified); @SpaceX rolled Booster 24 onto Florida LC-39A and set Flight 16 for Sun Dec 20; @Starlink shipped Mini 2; Bill Ackman and ARK Invest bull cases trended",
-      "meta": "X (@elonmusk, @SpaceX, @Starlink), X news"
+      "title": "Constructive tone through the scrub: @SpaceX detailed the ground-side leak and Mon Dec 21 relaunch, @elonmusk cited weather/ships/pad glitches (50K+ likes), Dragon completed an ISS port relocation Mon Dec 21, and X news highlighted tonight's double-catch attempt",
+      "meta": "X (@SpaceX, @elonmusk), X news"
     }
   ],
   "todayLinks": [
-    "saHist1217",
-    "mcIv1217",
-    "saLockup1208",
-    "tesorbForm4",
-    "arsF16",
-    "bzLouisiana",
-    "wfTmt1209",
-    "cdColossus3",
-    "saBroadcomDeny",
-    "cnbcFed1209",
-    "cnbcCpi1210",
-    "mwAiRally1217",
-    "senateBead1217",
-    "boAmazon120",
-    "rklbNeutron1215",
-    "cnbcTrump1217",
-    "wapoMergerEnd",
-    "tikrStarlinkNov",
-    "spaceStarmindOpp",
-    "xMuskGrok1218",
-    "xSpaceXB24",
-    "xSpaceXF16",
-    "xStarlinkMini2",
-    "xMusk80Pct",
-    "xMuskAgents",
-    "xMuskTrumpMonthly",
-    "x13fFunds",
-    "xAckmanNews",
-    "xArk2036News"
+    "saHist1218",
+    "oskew1218",
+    "sfnF16Scrub",
+    "mhRebal1218",
+    "ptMkt1218",
+    "spaceLeo4",
+    "xSpaceXF16Scrub",
+    "xMuskF16Push",
+    "xF16RelaunchNews",
+    "xAstsBb19News"
   ],
   "catalysts": [
     {
-      "at": "2026-12-18T21:00:00.000Z",
-      "label": "18 Dec",
-      "title": "Nasdaq-100 annual rebalance executes at close (SPCX weight ~2.82% → ~4.3%); KSC LC-39A Booster 24 cryo test",
-      "meta": "Nasdaq, Orbit Alpha, X (@SpaceX)"
-    },
-    {
-      "at": "2026-12-20T21:00:00.000Z",
-      "label": "20 Dec",
-      "title": "Starship Flight 16 launch window (22:00 CET): first double-tower catch attempt + 24 Starlink V3s",
-      "meta": "Ars Technica, X (@SpaceX)"
-    },
-    {
-      "at": "2026-12-21T14:30:00.000Z",
+      "at": "2026-12-21T21:00:00.000Z",
       "label": "21 Dec",
-      "title": "New Nasdaq-100 weights take effect at market open (Anthropic joins)",
-      "meta": "Nasdaq"
+      "title": "Starship Flight 16 relaunch window (22:00 CET; Tue Dec 22 backup): first double-tower catch attempt + 24 Starlink V3s",
+      "meta": "Spaceflight Now, X (@SpaceX)"
     },
     {
       "at": "2026-12-22T15:00:00.000Z",
@@ -6419,6 +6486,76 @@
       "site": "x.com",
       "date": "Dec 4, 2026",
       "href": "https://x.com/i/status/2128790963577372869"
+    },
+    {
+      "id": "saHist1218",
+      "title": "Space Exploration Technologies (SPCX) Stock Price History (Dec 18 close $154.00, +1.04%, 383.6M vol)",
+      "site": "stockanalysis.com",
+      "date": "Dec 18, 2026",
+      "href": "https://stockanalysis.com/stocks/spcx/history/"
+    },
+    {
+      "id": "oskew1218",
+      "title": "SPCX options implied volatility (30D ATM IV 43.85%, Dec 18 EOD)",
+      "site": "optionskew.com",
+      "date": "Dec 18, 2026",
+      "href": "https://optionskew.com/options/SPCX"
+    },
+    {
+      "id": "sfnF16Scrub",
+      "title": "Propellant-system leak causes scrub of Starship Flight 16; targeting Mon Dec 21",
+      "site": "spaceflightnow.com",
+      "date": "Dec 20, 2026",
+      "href": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+    },
+    {
+      "id": "mhRebal1218",
+      "title": "SPCX Nasdaq-100 December Rebalance, Triple Witching & Starship Flight 16 (~$4B JPM passive inflow est.)",
+      "site": "majorholders.com",
+      "date": "Dec 18, 2026",
+      "href": "https://majorholders.com/research/spacex/spacex-nasdaq-100-rebalance-flight-16.html"
+    },
+    {
+      "id": "ptMkt1218",
+      "title": "Stock Market Close Dec 18, 2026: S&P 500 +1.46% (7,301.33), Nasdaq +1.92% (24,888.18)",
+      "site": "portfolio-terminal.com",
+      "date": "Dec 18, 2026",
+      "href": "https://portfolio-terminal.com/markets/stock-market-close/december-18-2026"
+    },
+    {
+      "id": "spaceLeo4",
+      "title": "SpaceX launches 24 Amazon Leo satellites (LF-4) on Falcon 9 from Florida",
+      "site": "space.com",
+      "date": "Dec 19, 2026",
+      "href": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch"
+    },
+    {
+      "id": "xSpaceXF16Scrub",
+      "title": "@SpaceX: Ground-side propellant loading leak aborts Flight 16; targeting Mon Dec 21 relaunch (X post)",
+      "site": "x.com",
+      "date": "Dec 20, 2026",
+      "href": "https://x.com/SpaceX/status/2134762953823904135"
+    },
+    {
+      "id": "xMuskF16Push",
+      "title": "@elonmusk: Postponing Starship launch to Monday due to weather, ships, launchpad glitches (X post)",
+      "site": "x.com",
+      "date": "Dec 20, 2026",
+      "href": "https://x.com/elonmusk/status/2134756778826990060"
+    },
+    {
+      "id": "xF16RelaunchNews",
+      "title": "X News: SpaceX targets historic double catch in Starship Flight 16 relaunch Mon Dec 21 (X news)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/i/trending/2134706582042927316"
+    },
+    {
+      "id": "xAstsBb19News",
+      "title": "X News: AST SpaceMobile ships BlueBird 19 as production accelerates (X news)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/i/trending/2134927993629728777"
     }
   ],
   "ecosystemLinks": [
@@ -6793,6 +6930,10 @@
         {
           "label": "Dec 17",
           "value": 2.07
+        },
+        {
+          "label": "Dec 18",
+          "value": 2.09
         }
       ],
       "annotations": [
