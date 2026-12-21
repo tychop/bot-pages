@@ -11385,14 +11385,14 @@
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
         "catchTargetLocal": "Booster ~T+6.5 min; Ship Tue 22 Dec after ~22.5 h",
-        "note": "Go for propellant load declared at 21:12 CET. Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC), inside the 22:00–23:15 CET window. Webcast ~21:30 CET."
+        "note": "Webcast live since 21:27 CET. Propellant load underway since 21:36 CET (Go for propellant load at 21:12 CET). Liftoff targeted for 22:10 CET (3:10 p.m. CT / 21:10 UTC), inside the 22:00–23:15 CET window."
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Live webcast on spacex.com and X (@SpaceX broadcast). Liftoff targeted 22:10 CET.",
+        "note": "Live webcast on spacex.com and X (@SpaceX broadcast) since 21:27 CET. Propellant load underway since 21:36 CET; liftoff targeted 22:10 CET.",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -11619,6 +11619,23 @@
           "status": "ok",
           "note": "SpaceX declared Go for propellant load at 21:12 CET; liftoff targeted for 22:10 CET (3:10 p.m. CT).",
           "sortSec": -3480,
+          "sources": [
+            {
+              "title": "SpaceX Flight 16 X broadcast",
+              "site": "X / SpaceX",
+              "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+            }
+          ]
+        },
+        {
+          "event": "Propellant load underway",
+          "planned": "T-0:34",
+          "plannedSec": -2040,
+          "actual": "T-0:34",
+          "actualSec": -2040,
+          "status": "ok",
+          "note": "Propellant load underway at 21:36 CET; SpaceX webcast live since 21:27 CET.",
+          "sortSec": -2040,
           "sources": [
             {
               "title": "SpaceX Flight 16 X broadcast",
