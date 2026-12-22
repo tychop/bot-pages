@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-22T18:47:00Z",
-  "lastUpdatedLabel": "Tue 22 Dec 2026, 19:47 CET",
+  "lastUpdated": "2026-12-22T19:01:00Z",
+  "lastUpdatedLabel": "Tue 22 Dec 2026, 20:01 CET",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
   "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
@@ -12,15 +12,15 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "In flight · deorbit prep · Pad 2 cleared for Ship catch · deorbit 19:49 CET · catch ~20:44 CET"
+    "nextDetail": "In flight · Ship 43 deorbit burn complete · reentry ahead · Pad 2 catch ~20:44–20:50 CET"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "In flight · deorbit prep · Pad 2 cleared · deorbit 19:49 CET · catch ~20:44 CET",
+    "status": "In flight · deorbit burn complete · reentry ahead · catch ~20:44–20:50 CET",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
-    "plan": "Ship 43 preparing for deorbit burn and reentry after ~21 h in orbit. Booster 23 moved off Pad 2 overnight — tower cleared for Ship catch. Deorbit T+21:35:37 (19:49:10 CET); catch ~20:44 CET. Webcast live.",
+    "plan": "Ship 43 nominal deorbit burn complete (19:50 CET). On course for atmospheric reentry ahead of a planned Pad 2 catch at Starbase (~20:44–20:50 CET). Booster 23 already caught and off Pad 2.",
     "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "In flight · Deorbit prep confirmed (19:44 CET) · Pad 2 cleared of Booster 23 (19:46 CET) · Deorbit burn T+21:35:37 (19:49:10 CET) · Ship catch ~20:44 CET · Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
+    "callout": "In flight · Deorbit burn complete (19:50 CET) · Starship on course for reentry · Pad 2 catch ~20:44–20:50 CET · Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
   "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
@@ -1604,14 +1604,14 @@
       "era": "V3",
       "result": "In progress",
       "dateLocal": "Mon 21 Dec 2026, 22:14 CET",
-      "utc": "Launched 21:14 UTC Mon 21 Dec. Booster 23 caught (~21:21 UTC); Ship insertion ~275 km; 24 Starlink V3 deployed. Deorbit prep confirmed 18:44 UTC Tue; Pad 2 cleared of B23 (18:46 UTC). Deorbit T+21:35:37 (18:49:10 UTC); catch ~19:44 UTC.",
+      "utc": "Launched 21:14 UTC Mon 21 Dec. Booster 23 caught (~21:21 UTC); Ship insertion ~275 km; 24 Starlink V3 deployed. Nominal deorbit burn complete ~18:50 UTC Tue; on course for reentry and Pad 2 catch ~19:44–19:50 UTC.",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "In progress. Ship 43 on ~275 km orbit after Starlink 31-3 (24 V3 deployed); Booster 23 caught at Pad 2. As of 19:47 CET Tue 22 Dec: deorbit prep confirmed (19:44 CET); teams moved Booster 23 off Pad 2 overnight, clearing the tower for Ship catch (19:46 CET). Deorbit burn T+21:35:37 (19:49:10 CET); catch ~20:44 CET.",
+      "summary": "In progress. Ship 43 nominal deorbit burn complete (confirmed 19:50 CET Tue 22 Dec) and on course for atmospheric reentry ahead of a planned Pad 2 catch (~20:44–20:50 CET). Booster 23 caught at Pad 2 and later moved off overnight. Starlink 31-3 complete (24 Starlink V3 deployed) after ~275 km insertion.",
       "goals": [
         "Return Ship 43 to Starbase and catch after ~22.5 hours / more than 14 orbits (Tue 22 Dec)",
         "First full recovery of an orbital launch system (both stages caught)",
@@ -1625,12 +1625,13 @@
         "Ship 43 single-Raptor orbital insertion into ~275 km Earth orbit (22:41 CET Mon 21 Dec)",
         "Deployment of all 24 Starlink V3 satellites (Starlink 31-3; 22:59–23:30 CET Mon 21 Dec)",
         "Final checkpoint GO for return to Starbase and tower catch (18:47 CET Tue 22 Dec)",
-        "Booster 23 moved off Pad 2 overnight — tower cleared for Ship 43 catch (confirmed 19:46 CET Tue 22 Dec)"
+        "Booster 23 moved off Pad 2 overnight — tower cleared for Ship 43 catch (confirmed 19:46 CET Tue 22 Dec)",
+        "Ship 43 nominal deorbit burn complete (confirmed 19:50 CET Tue 22 Dec); on course for atmospheric reentry"
       ],
       "failed": [],
       "lessons": [],
       "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET / ~T+6.5 min); first V3 and first Pad 2 catch (NSF: one engine out)",
-      "shipOutcome": "In ~275 km orbit; 24 Starlink V3 deployed. Deorbit prep underway — Pad 2 cleared for catch; deorbit T+21:35:37 (19:49:10 CET), catch ~20:44 CET",
+      "shipOutcome": "Nominal deorbit burn complete (19:50 CET); on course for atmospheric reentry and planned Pad 2 catch (~20:44–20:50 CET)",
       "firsts": [
         "First attempt to catch both Super Heavy and Ship on the same flight",
         "First full recovery attempt of an orbital launch system",
@@ -1788,6 +1789,16 @@
           "title": "NASASpaceflight: Ship 43 flap check on orbit",
           "site": "X (@NASASpaceflight)",
           "href": "https://x.com/NASASpaceflight/status/2135431723446132772"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 Nominal Deorbit Burn!",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135447755858321703"
+        },
+        {
+          "title": "SpaceX: Deorbit burn complete; on course for reentry and catch",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135448007923401142"
         }
       ]
     }
