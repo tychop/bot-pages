@@ -11408,17 +11408,17 @@
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 deorbit prep — deorbit 19:49 CET, catch ~20:44 CET",
-        "note": "In flight as of 19:47 CET Tue 22 Dec. SpaceX confirmed Starship is preparing for its deorbit burn and reentry for a return-to-launch-site catch after ~21 hours in orbit (19:44 CET). Teams moved Booster 23 off Pad 2 overnight, clearing the tower for Ship 43 (19:46 CET). Deorbit burn T+21:35:37 (19:49:10 CET); catch ~20:44 CET. Webcast live.",
-        "updated": "2026-12-22T18:47:00Z",
-        "updatedLocal": "Tue 22 Dec 2026, 19:47 CET"
+        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 deorbit COMPLETE — reentry ahead, catch ~20:44–20:50 CET",
+        "note": "In flight as of 20:01 CET Tue 22 Dec. Ship 43 nominal deorbit burn complete (NSF 19:49 CET; SpaceX 19:50 CET: \"Deorbit burn complete. Starship is on course to reenter Earth’s atmosphere ahead of a planned catch at Starbase in ~1 hour\"). Pad 2 cleared of Booster 23. Planned catch ~20:44–20:50 CET. Webcast live.",
+        "updated": "2026-12-22T19:01:00Z",
+        "updatedLocal": "Tue 22 Dec 2026, 20:01 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Webcast live for deorbit (T+21:35:37 / 19:49:10 CET) and Ship 43 catch (~20:44 CET). Pad 2 cleared of Booster 23. https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "note": "Webcast live: Ship 43 deorbit burn complete (19:50 CET); reentry ahead of planned Pad 2 catch (~20:44–20:50 CET). https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -12238,6 +12238,54 @@
               "href": "https://x.com/NASASpaceflight/status/2135431723446132772"
             }
           ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 completes its deorbit burn and heads toward atmospheric reentry for a planned Starbase catch.",
+          "role": "deorbit video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135448007923401142",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135447914809856000/img/RUHAVgwpNbOgUBj7.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135447914809856000/img/RUHAVgwpNbOgUBj7.jpg",
+          "videoUrl": "https://fred-x.global.ssl.fastly.net/amplify_video/2135447914809856000/vid/avc1/1920x1080/wuSqcXz-_QcPQQ33.mp4",
+          "width": 1920,
+          "height": 1080,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Deorbit burn complete; on course for reentry and catch",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135448007923401142"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Nominal deorbit burn of Ship 43 ahead of reentry and Pad 2 catch attempt.",
+          "role": "deorbit video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135447755858321703",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135447727743893504/img/udAEjiCfMUy4wQys.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135447727743893504/img/udAEjiCfMUy4wQys.jpg",
+          "videoUrl": "https://fred-x.global.ssl.fastly.net/amplify_video/2135447727743893504/vid/avc1/1168x652/T4kCrWBdI_HElY8N.mp4",
+          "width": 1168,
+          "height": 652,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 Nominal Deorbit Burn!",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135447755858321703"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -12538,21 +12586,21 @@
           "event": "Deorbit burn (19:49:10 CET)",
           "planned": "T+21:35:37",
           "plannedSec": 77737,
-          "actual": null,
-          "actualSec": null,
-          "status": "planned",
-          "note": "Scheduled deorbit burn T+21:35:37 (19:49:10 CET / 18:49:10 UTC). Deorbit prep confirmed 19:44 CET; Pad 2 cleared of Booster 23 (19:46 CET). Ship catch ~20:44 CET.",
+          "actual": "T+21:35:37",
+          "actualSec": 77737,
+          "status": "ok",
+          "note": "Nominal deorbit burn complete ~19:49–19:50 CET (NSF: \"Ship 43 Nominal Deorbit Burn!\"; SpaceX: on course for atmospheric reentry ahead of planned Starbase catch in ~1 hour).",
           "sortSec": 77737,
           "sources": [
             {
-              "title": "SpaceX Flight 16 X broadcast",
-              "site": "X / SpaceX",
-              "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+              "title": "NASASpaceflight: Ship 43 Nominal Deorbit Burn!",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135447755858321703"
             },
             {
-              "title": "SpaceX: Final checkpoint GO for Starbase catch",
+              "title": "SpaceX: Deorbit burn complete; on course for reentry and catch",
               "site": "X (@SpaceX)",
-              "href": "https://x.com/SpaceX/status/2135431949602717767"
+              "href": "https://x.com/SpaceX/status/2135448007923401142"
             }
           ]
         }
@@ -12718,6 +12766,16 @@
           "title": "NASASpaceflight: Ship 43 flap check on orbit",
           "site": "X (@NASASpaceflight)",
           "href": "https://x.com/NASASpaceflight/status/2135431723446132772"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 Nominal Deorbit Burn!",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135447755858321703"
+        },
+        {
+          "title": "SpaceX: Deorbit burn complete; on course for reentry and catch",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135448007923401142"
         }
       ]
     }
