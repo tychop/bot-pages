@@ -11380,45 +11380,45 @@
       "n": 16,
       "hero": {
         "type": "video",
-        "url": "media/hero/flight-16-catch.mp4",
+        "url": "media/hero/flight-16-ship-catch.mp4",
         "sources": [
           {
-            "src": "media/hero/flight-16-catch-720.mp4",
+            "src": "media/hero/flight-16-ship-catch-720.mp4",
             "type": "video/mp4",
             "media": "(max-width: 720px)"
           },
           {
-            "src": "media/hero/flight-16-catch.webm",
+            "src": "media/hero/flight-16-ship-catch.webm",
             "type": "video/webm"
           },
           {
-            "src": "media/hero/flight-16-catch.mp4",
+            "src": "media/hero/flight-16-ship-catch.mp4",
             "type": "video/mp4"
           }
         ],
-        "poster": "media/hero/flight-16-catch-poster.jpg",
-        "caption": "Pad 2 chopsticks catch Booster 23 — first V3 booster catch",
+        "poster": "media/hero/flight-16-ship-catch-poster.jpg",
+        "caption": "Mechazilla catches Ship 43 — first full two-stage recovery",
         "credit": "© SpaceX",
-        "creditUrl": "https://x.com/SpaceX/status/2135123539711697034",
+        "creditUrl": "https://x.com/SpaceX/status/2135462114399494413",
         "sourceKind": "cut",
-        "sourceRange": "X amplify ~0:16–0:25; crop bottom telemetry (3840×1840); chopsticks settle"
+        "sourceRange": "X amplify ~0:04–0:13; crop bottom telemetry (3840×1840); chopsticks settle"
       },
       "live": {
-        "active": true,
+        "active": false,
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 reentry — GO for overflight of land; catch ~20:44–20:50 CET",
-        "note": "In flight as of 20:26 CET Tue 22 Dec. Ship 43 reached atmospheric Entry Interface at 20:19 CET (NSF). SpaceX polled GO for overflight of land at 20:22–20:24 CET (NSF / Spaceflight Now), clearing the next hurdle for the Pad 2 catch; last remaining off-ramp is a Gulf splashdown if needed. Planned catch ~20:44–20:50 CET. Webcast live.",
-        "updated": "2026-12-22T19:26:00Z",
-        "updatedLocal": "Tue 22 Dec 2026, 20:26 CET"
+        "catchTargetLocal": "Booster 23 CAUGHT (21 Dec 22:21 CET); Ship 43 CAUGHT (22 Dec ~20:46 CET)",
+        "note": "Flight complete as of 20:48 CET Tue 22 Dec. Ship 43 caught by Pad 2 chopsticks at ~20:46 CET (~22 h 32 min after liftoff). With Booster 23 caught earlier and all 24 Starlink V3 deployed, Flight 16 is the first full recovery of both stages on an orbital Starship flight (second Ship catch overall).",
+        "updated": "2026-12-22T19:48:00Z",
+        "updatedLocal": "Tue 22 Dec 2026, 20:48 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Webcast live: Ship 43 past Entry Interface; GO for overflight of land; Pad 2 catch ~20:44–20:50 CET. https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "note": "Flight complete. Ship 43 caught at Pad 2 ~20:46 CET Tue 22 Dec. Replay: https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -12352,6 +12352,290 @@
               "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
             }
           ]
+        },
+        {
+          "type": "video",
+          "hotlink": false,
+          "file": "media/hero/flight-16-catch.mp4",
+          "caption": "Booster 23 settles into the Pad 2 chopsticks on Flight 16 (first V3 / first Pad 2 catch).",
+          "role": "booster catch video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135123539711697034",
+          "directUrl": "media/hero/flight-16-catch-poster.jpg",
+          "poster": "media/hero/flight-16-catch-poster.jpg",
+          "videoUrl": "media/hero/flight-16-catch.mp4",
+          "width": 1280,
+          "height": 614,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Booster 23 caught by Pad 2 chopsticks",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135123539711697034"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 reentering Earth’s atmosphere on Flight 16.",
+          "role": "reentry video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135456917824696570",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135456785905459201/img/XHhjPHUvQyP_abUO.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135456785905459201/img/XHhjPHUvQyP_abUO.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135456785905459201/vid/avc1/3840x2160/MFpjQbYZXAuJq4NF.mp4",
+          "width": 3840,
+          "height": 2160,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Starship is reentering Earth’s atmosphere",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135456917824696570"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 in reentry plasma during Flight 16 return.",
+          "role": "reentry video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135456860895629491",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135456779211276288/img/iK_oWWx1OX4LEQbq.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135456779211276288/img/iK_oWWx1OX4LEQbq.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135456779211276288/vid/avc1/1168x656/8ZV7YiGzUQn8Z9lD.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: reentry plasma",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135456860895629491"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 over the California coast during peak heating on Flight 16.",
+          "role": "reentry video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135458264414408895",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135458230201401344/img/luWgdwL9Y1v6AfPJ.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135458230201401344/img/luWgdwL9Y1v6AfPJ.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135458230201401344/vid/avc1/1168x656/4BUdVR1ah4nsL-1g.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: California coast reentry",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135458264414408895"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 at peak heating during Flight 16 reentry.",
+          "role": "reentry",
+          "credit": "© Spaceflight Now",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceflightNow/status/2135458544573087928",
+          "directUrl": "https://pbs.twimg.com/media/HaKsKyIaEAENh4c.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Spaceflight Now: peak heating photo",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135458544573087928"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Land ahoy — Ship 43 approaching the Texas coast on Flight 16.",
+          "role": "reentry video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135458944264843566",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135458918054653952/img/h4iApJJGZpg3Wqdx.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135458918054653952/img/h4iApJJGZpg3Wqdx.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135458918054653952/vid/avc1/1168x656/cwCIENSGgKPtZg8I.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: land ahoy",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135458944264843566"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 through max dynamic pressure on the way to Starbase.",
+          "role": "reentry video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135460481254989993",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135460460241518592/img/OIZpbWjeHKLTB7k5.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135460460241518592/img/OIZpbWjeHKLTB7k5.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135460460241518592/vid/avc1/1168x656/6afXvbClgyVBV4zs.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: max dynamic pressure",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135460481254989993"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 overflight of Starbase on final approach.",
+          "role": "reentry video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135460911402144158",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135460890812051457/img/C8mSy70tcMOiqsBB.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135460890812051457/img/C8mSy70tcMOiqsBB.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135460890812051457/vid/avc1/1168x656/GeAkOOImw00x0-7X.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Starbase overflight",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135460911402144158"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 banking maneuver and final approach for the Pad 2 catch.",
+          "role": "catch video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135461413741011085",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135461357239537664/img/6wUUnX2m9nB5qU-g.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135461357239537664/img/6wUUnX2m9nB5qU-g.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135461357239537664/vid/avc1/3840x2160/GX2ADmJbyf_4U_Vv.mp4",
+          "width": 3840,
+          "height": 2160,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: banking maneuver and final approach",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135461413741011085"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ground cameras capture Ship 43 on final approach to Pad 2.",
+          "role": "catch video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135461695074234369",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135461669711048704/img/woAshGJt7IWxSY8Y.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135461669711048704/img/woAshGJt7IWxSY8Y.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135461669711048704/vid/avc1/1168x656/WpmZKQnU7za6exqb.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: ground cameras catch",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135461695074234369"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 caught by the Pad 2 chopsticks on Flight 16.",
+          "role": "catch video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135461895800762756",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135461854595911680/img/URA_tN3l8n4B4urs.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135461854595911680/img/URA_tN3l8n4B4urs.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135461854595911680/vid/avc1/1168x656/XUTNYeGeYDHLZBFj.mp4",
+          "width": 1168,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 caught by Pad 2 chopsticks",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135461895800762756"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 caught by the Pad 2 tower chopsticks on Flight 16.",
+          "role": "catch photo",
+          "credit": "© Spaceflight Now",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceflightNow/status/2135461961429377289",
+          "directUrl": "https://pbs.twimg.com/media/HaKvUJ3a4AAB5xJ.jpg?name=large",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Spaceflight Now: Ship 43 catch",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135461961429377289"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -12708,6 +12992,106 @@
               "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
             }
           ]
+        },
+        {
+          "event": "Deep reentry / plasma",
+          "planned": "~T+22:12",
+          "plannedSec": 79920,
+          "actual": "~T+22:12",
+          "actualSec": 79920,
+          "status": "ok",
+          "note": "Deep reentry / plasma phase ~20:26 CET.",
+          "sortSec": 79920,
+          "sources": [
+            {
+              "title": "SpaceX: Starship is reentering Earth’s atmosphere",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135456917824696570"
+            }
+          ]
+        },
+        {
+          "event": "Over California coast, peak heating",
+          "planned": "~T+22:18",
+          "plannedSec": 80280,
+          "actual": "~T+22:18",
+          "actualSec": 80280,
+          "status": "ok",
+          "note": "Over California coast with peak heating ~20:31–20:34 CET.",
+          "sortSec": 80280,
+          "sources": [
+            {
+              "title": "NASASpaceflight: California coast reentry",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135458264414408895"
+            },
+            {
+              "title": "Spaceflight Now: peak heating photo",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135458544573087928"
+            }
+          ]
+        },
+        {
+          "event": "Through plasma, max dynamic pressure",
+          "planned": "~T+22:26",
+          "plannedSec": 80760,
+          "actual": "~T+22:26",
+          "actualSec": 80760,
+          "status": "ok",
+          "note": "Through plasma / max dynamic pressure ~20:40 CET.",
+          "sortSec": 80760,
+          "sources": [
+            {
+              "title": "NASASpaceflight: max dynamic pressure",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135460481254989993"
+            }
+          ]
+        },
+        {
+          "event": "Over Starbase, banking maneuver / final approach",
+          "planned": "~T+22:28",
+          "plannedSec": 80880,
+          "actual": "~T+22:28",
+          "actualSec": 80880,
+          "status": "ok",
+          "note": "Over Starbase banking maneuver and final approach ~20:42–20:44 CET.",
+          "sortSec": 80880,
+          "sources": [
+            {
+              "title": "SpaceX: banking maneuver and final approach",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135461413741011085"
+            }
+          ]
+        },
+        {
+          "event": "Ship 43 caught by Pad 2 chopsticks",
+          "planned": "~T+22:32",
+          "plannedSec": 81120,
+          "actual": "~T+22:32",
+          "actualSec": 81120,
+          "status": "ok",
+          "note": "Ship 43 caught ~20:46 CET Tue 22 Dec (~22 h 32 min after liftoff). First full two-stage recovery on an orbital Starship flight; second Ship catch overall.",
+          "sortSec": 81120,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 caught by Pad 2 chopsticks",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135461895800762756"
+            },
+            {
+              "title": "Spaceflight Now: Ship 43 catch",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135461961429377289"
+            },
+            {
+              "title": "SpaceX: Mechazilla catches Starship!",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135462114399494413"
+            }
+          ]
         }
       ],
       "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
@@ -12896,6 +13280,71 @@
           "title": "Spaceflight Now: cleared for flight over land",
           "site": "X (@SpaceflightNow)",
           "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 caught by Pad 2 chopsticks",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135461895800762756"
+        },
+        {
+          "title": "Spaceflight Now: Ship 43 catch",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135461961429377289"
+        },
+        {
+          "title": "SpaceX: Mechazilla catches Starship!",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135462114399494413"
+        },
+        {
+          "title": "SpaceX: first full recovery of an orbital launch vehicle",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135462210201907359"
+        },
+        {
+          "title": "SpaceX: Starship is reentering Earth’s atmosphere",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135456917824696570"
+        },
+        {
+          "title": "NASASpaceflight: reentry plasma",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135456860895629491"
+        },
+        {
+          "title": "NASASpaceflight: California coast reentry",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135458264414408895"
+        },
+        {
+          "title": "Spaceflight Now: peak heating photo",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135458544573087928"
+        },
+        {
+          "title": "NASASpaceflight: land ahoy",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135458944264843566"
+        },
+        {
+          "title": "NASASpaceflight: max dynamic pressure",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135460481254989993"
+        },
+        {
+          "title": "NASASpaceflight: Starbase overflight",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135460911402144158"
+        },
+        {
+          "title": "SpaceX: banking maneuver and final approach",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135461413741011085"
+        },
+        {
+          "title": "NASASpaceflight: ground cameras catch",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135461695074234369"
         }
       ]
     }
