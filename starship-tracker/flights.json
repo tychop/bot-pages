@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-22T19:26:00Z",
-  "lastUpdatedLabel": "Tue 22 Dec 2026, 20:26 CET",
+  "lastUpdated": "2026-12-22T19:48:00Z",
+  "lastUpdatedLabel": "Tue 22 Dec 2026, 20:48 CET",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
   "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
@@ -11,19 +11,19 @@
     "outcomeLabel": "Successes / failures",
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
-    "nextShort": "Flight 16",
-    "nextDetail": "In flight · Entry Interface · GO for overflight of land · Pad 2 catch ~20:44–20:50 CET"
+    "nextShort": "Not announced",
+    "nextDetail": "Next Starship flight not announced yet · Flight 16 complete — first full two-stage recovery"
   },
   "next": {
-    "aboutFlight": 16,
-    "status": "In flight · reentry · GO for overflight of land · catch ~20:44–20:50 CET",
+    "aboutFlight": null,
+    "status": "Between flights · next Starship flight not announced",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
-    "plan": "Ship 43 past Entry Interface (20:19 CET) and polled GO for overflight of land (20:22–20:24 CET). Last off-ramp is a Gulf splashdown if needed. Planned Pad 2 catch ~20:44–20:50 CET.",
-    "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "In flight · Entry Interface (20:19 CET) · GO for overflight of land (20:22–20:24 CET) · Pad 2 catch ~20:44–20:50 CET · Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
+    "plan": "Flight 16 complete. Waiting for SpaceX to announce the next flight; no date published yet.",
+    "hardware": null,
+    "callout": "Flight 16 succeeded with both stages caught at Pad 2. Next flight date not announced."
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
-  "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
+  "laterNote": "Flight 16 complete (B23/S43). Later dates remain no-earlier-than targets and will move.",
   "costNote": "SpaceX has never published a per-flight cost. All figures here are estimates or programme totals, not a price for any single flight.",
   "notes": [
     "Success and failure follow Wikipedia's launch-outcome column; SpaceX counts most flights as successful tests.",
@@ -1602,19 +1602,17 @@
     {
       "n": 16,
       "era": "V3",
-      "result": "In progress",
+      "result": "Success",
       "dateLocal": "Mon 21 Dec 2026, 22:14 CET",
-      "utc": "Launched 21:14 UTC Mon 21 Dec. Booster 23 caught; Ship ~275 km; 24 Starlink V3 deployed; nominal deorbit ~18:50 UTC Tue. Entry Interface ~19:19 UTC; GO for overflight of land ~19:22–19:24 UTC; Pad 2 catch ~19:44–19:50 UTC.",
+      "utc": "Launched 21:14 UTC Mon 21 Dec. Booster 23 caught ~21:21 UTC. Ship insertion ~275 km; all 24 Starlink V3 deployed. Ship 43 caught at Pad 2 ~19:46 UTC Tue 22 Dec (~22 h 32 min after liftoff). First full two-stage recovery on an orbital flight.",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "In progress. Ship 43 reached atmospheric Entry Interface at 20:19 CET and was polled GO for overflight of land (20:22–20:24 CET), clearing the next hurdle for the Pad 2 catch (~20:44–20:50 CET); last off-ramp is a Gulf splashdown if needed. Nominal deorbit burn complete earlier (19:50 CET). Booster 23 already caught and off Pad 2. Starlink 31-3 complete (24 Starlink V3).",
+      "summary": "Success. Liftoff 22:14 CET Mon 21 Dec from Pad 2 (B23/S43). Booster 23 caught ~22:21 CET (first V3 / first Pad 2 catch). Ship 43 reached ~275 km orbit, deployed all 24 Starlink V3 (Starlink 31-3), then completed a nominal deorbit and reentry. Ship 43 caught by Pad 2 chopsticks at ~20:46 CET Tue 22 Dec (~22 h 32 min after liftoff) — first full recovery of both stages on an orbital Starship flight (second Ship catch overall).",
       "goals": [
-        "Return Ship 43 to Starbase and catch after ~22.5 hours / more than 14 orbits (Tue 22 Dec)",
-        "First full recovery of an orbital launch system (both stages caught)",
         "Post-Flight 15 operational fixes and increased propellant reserve for boostback and landing burns"
       ],
       "achieved": [
@@ -1628,24 +1626,25 @@
         "Booster 23 moved off Pad 2 overnight — tower cleared for Ship 43 catch (confirmed 19:46 CET Tue 22 Dec)",
         "Ship 43 nominal deorbit burn complete (confirmed 19:50 CET Tue 22 Dec); on course for atmospheric reentry",
         "Ship 43 atmospheric Entry Interface (20:19 CET Tue 22 Dec)",
-        "GO for overflight of land during reentry (20:22–20:24 CET Tue 22 Dec)"
+        "GO for overflight of land during reentry (20:22–20:24 CET Tue 22 Dec)",
+        "Ship 43 caught by Pad 2 chopsticks (~20:46 CET Tue 22 Dec; ~22 h 32 min after liftoff)",
+        "First full recovery of both stages on an orbital Starship flight"
       ],
       "failed": [],
       "lessons": [],
-      "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET / ~T+6.5 min); first V3 and first Pad 2 catch (NSF: one engine out)",
-      "shipOutcome": "Past Entry Interface (20:19 CET); GO for overflight of land (20:22–20:24 CET); planned Pad 2 catch ~20:44–20:50 CET (Gulf splashdown remains last off-ramp)",
+      "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET Mon 21 Dec); first V3 and first Pad 2 catch (NSF: one engine out)",
+      "shipOutcome": "Caught by Pad 2 chopsticks (~20:46 CET Tue 22 Dec; ~22 h 32 min after liftoff) — second Ship catch overall",
       "firsts": [
         "First attempt to catch both Super Heavy and Ship on the same flight",
         "First full recovery attempt of an orbital launch system",
         "First V3 Super Heavy booster catch",
-        "First Super Heavy catch at Starbase Pad 2"
+        "First Super Heavy catch at Starbase Pad 2",
+        "First full recovery of both Super Heavy and Ship on an orbital flight",
+        "Second Ship catch by Mechazilla (Ship 43 at Pad 2)"
       ],
       "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
       "cost": "No public estimate.",
-      "uncertain": [
-        "Ship catch succeeds only if reentry and landing systems stay healthy through deorbit and descent (SpaceX).",
-        "Exact catch clock ~20:44 CET is the nominal ~22.5 h return; final timing follows the deorbit burn."
-      ],
+      "uncertain": [],
       "sources": [
         {
           "title": "SpaceX: Starship Flight 16 mission page / webcast",
@@ -1816,6 +1815,45 @@
           "title": "Spaceflight Now: cleared for flight over land",
           "site": "X (@SpaceflightNow)",
           "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 caught by Pad 2 chopsticks",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135461895800762756"
+        },
+        {
+          "title": "Spaceflight Now: Ship 43 catch",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135461961429377289"
+        },
+        {
+          "title": "SpaceX: Mechazilla catches Starship!",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135462114399494413"
+        },
+        {
+          "title": "SpaceX: first full recovery of an orbital launch vehicle",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135462210201907359"
+        }
+      ],
+      "homeHeadline": "First full recovery: Booster 23 and Ship 43 both caught at Pad 2",
+      "homeMoments": [
+        {
+          "label": "Liftoff",
+          "time": "Mon 21 Dec 2026, 22:14 CET"
+        },
+        {
+          "label": "Orbit · 24 Starlink V3",
+          "time": "Mon 21 Dec 2026, ~22:41–23:30 CET"
+        },
+        {
+          "label": "Booster catch",
+          "time": "Mon 21 Dec 2026, ~22:21 CET"
+        },
+        {
+          "label": "Ship catch",
+          "time": "Tue 22 Dec 2026, ~20:46 CET"
         }
       ]
     }
