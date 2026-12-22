@@ -11408,17 +11408,17 @@
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 deorbit COMPLETE — reentry ahead, catch ~20:44–20:50 CET",
-        "note": "In flight as of 20:01 CET Tue 22 Dec. Ship 43 nominal deorbit burn complete (NSF 19:49 CET; SpaceX 19:50 CET: \"Deorbit burn complete. Starship is on course to reenter Earth’s atmosphere ahead of a planned catch at Starbase in ~1 hour\"). Pad 2 cleared of Booster 23. Planned catch ~20:44–20:50 CET. Webcast live.",
-        "updated": "2026-12-22T19:01:00Z",
-        "updatedLocal": "Tue 22 Dec 2026, 20:01 CET"
+        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 reentry — GO for overflight of land; catch ~20:44–20:50 CET",
+        "note": "In flight as of 20:26 CET Tue 22 Dec. Ship 43 reached atmospheric Entry Interface at 20:19 CET (NSF). SpaceX polled GO for overflight of land at 20:22–20:24 CET (NSF / Spaceflight Now), clearing the next hurdle for the Pad 2 catch; last remaining off-ramp is a Gulf splashdown if needed. Planned catch ~20:44–20:50 CET. Webcast live.",
+        "updated": "2026-12-22T19:26:00Z",
+        "updatedLocal": "Tue 22 Dec 2026, 20:26 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Webcast live: Ship 43 deorbit burn complete (19:50 CET); reentry ahead of planned Pad 2 catch (~20:44–20:50 CET). https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "note": "Webcast live: Ship 43 past Entry Interface; GO for overflight of land; Pad 2 catch ~20:44–20:50 CET. https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -12286,6 +12286,72 @@
               "href": "https://x.com/NASASpaceflight/status/2135447755858321703"
             }
           ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 reaches atmospheric Entry Interface ahead of its Starbase return attempt (20:19 CET).",
+          "role": "reentry",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135455249511104977",
+          "directUrl": "https://pbs.twimg.com/media/HaKpMCzWIAA-XV9.jpg",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 Entry Interface",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135455249511104977"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 polled GO for overflight of land during reentry toward Starbase Pad 2 (20:22 CET).",
+          "role": "reentry",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135455920352358471",
+          "directUrl": "https://pbs.twimg.com/media/HaKp1UXXgAEn8VZ.jpg",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: GO for overflight of land",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135455920352358471"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "hotlink": true,
+          "file": null,
+          "caption": "Flight 16 cleared for flight over land on final approach to Starbase, leaving only a Gulf off-ramp if needed (20:24 CET).",
+          "role": "reentry",
+          "credit": "© Spaceflight Now",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceflightNow/status/2135456483857117622",
+          "directUrl": "https://pbs.twimg.com/media/HaKqSUNbUAA0quW.jpg",
+          "width": null,
+          "height": null,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "Spaceflight Now: cleared for flight over land",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -12603,6 +12669,45 @@
               "href": "https://x.com/SpaceX/status/2135448007923401142"
             }
           ]
+        },
+        {
+          "event": "Atmospheric Entry Interface",
+          "planned": "~T+22:05",
+          "plannedSec": 79500,
+          "actual": "~T+22:05",
+          "actualSec": 79500,
+          "status": "ok",
+          "note": "Ship 43 reached atmospheric Entry Interface at 20:19 CET (NASASpaceflight).",
+          "sortSec": 79500,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 Entry Interface",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135455249511104977"
+            }
+          ]
+        },
+        {
+          "event": "GO for overflight of land",
+          "planned": "~T+22:08",
+          "plannedSec": 79680,
+          "actual": "~T+22:08",
+          "actualSec": 79680,
+          "status": "ok",
+          "note": "Polled GO for overflight of land (20:22–20:24 CET). Last remaining off-ramp is a Gulf splashdown if needed ahead of the Pad 2 catch.",
+          "sortSec": 79680,
+          "sources": [
+            {
+              "title": "NASASpaceflight: GO for overflight of land",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135455920352358471"
+            },
+            {
+              "title": "Spaceflight Now: cleared for flight over land",
+              "site": "X (@SpaceflightNow)",
+              "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
+            }
+          ]
         }
       ],
       "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
@@ -12776,6 +12881,21 @@
           "title": "SpaceX: Deorbit burn complete; on course for reentry and catch",
           "site": "X (@SpaceX)",
           "href": "https://x.com/SpaceX/status/2135448007923401142"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 Entry Interface",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135455249511104977"
+        },
+        {
+          "title": "NASASpaceflight: GO for overflight of land",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135455920352358471"
+        },
+        {
+          "title": "Spaceflight Now: cleared for flight over land",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135456483857117622"
         }
       ]
     }
