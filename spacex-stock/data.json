@@ -1,21 +1,21 @@
 {
-  "updated": "Mon 21 Dec 2026, 15:35 CET (Europe/Amsterdam) · market data: Dec 18 close",
+  "updated": "Tue 22 Dec 2026, 15:25 CET (Europe/Amsterdam) · market data: Dec 21 close",
   "market": {
-    "price": 154,
-    "capT": 2.09,
-    "change": "+1.04%",
-    "changeUsd": 1.59,
-    "changeNote": "Dec 18 close",
+    "price": 151.77,
+    "capT": 2.06,
+    "change": "-1.45%",
+    "changeUsd": -2.23,
+    "changeNote": "Dec 21 close",
     "nextCatalyst": {
-      "name": "Starship Flight 16 double-catch (relaunch)",
-      "at": "2026-12-21T21:00:00.000Z",
-      "when": "Mon 21 Dec, 22:00 CET (scrubbed Sun Dec 20; Tue Dec 22 backup)"
+      "name": "Starship Flight 16 Ship 43 tower catch (double-catch)",
+      "at": "2026-12-22T19:45:00.000Z",
+      "when": "Tue 22 Dec, ~20:45 CET (Booster 23 caught & 24 V3s deployed)"
     }
   },
   "vol": {
-    "iv": 0.439,
-    "rv20": 0.575,
-    "asOf": "Dec 18 2026 close"
+    "iv": 0.413,
+    "rv20": 0.486,
+    "asOf": "Dec 21 2026 close"
   },
   "shortWeights": {
     "starlink": [
@@ -719,6 +719,56 @@
           "top1": 0.35
         }
       }
+    },
+    {
+      "date": "2026-12-22",
+      "priceDate": "2026-12-21",
+      "price": 151.77,
+      "priceNote": "Dec 21 close",
+      "readings": {
+        "1d": {
+          "rise": 0.5,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1w": {
+          "rise": 0.5151,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1m": {
+          "rise": 0.5069,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1y": {
+          "rise": 0.55,
+          "x2": 0.1,
+          "x10": 0.002,
+          "x100": 0.00001,
+          "top1": 0.1
+        },
+        "5y": {
+          "rise": 0.6,
+          "x2": 0.35,
+          "x10": 0.02,
+          "x100": 0.0005,
+          "top1": 0.3
+        },
+        "10y": {
+          "rise": 0.62,
+          "x2": 0.45,
+          "x10": 0.06,
+          "x100": 0.003,
+          "top1": 0.35
+        }
+      }
     }
   ],
   "closes": [
@@ -981,6 +1031,10 @@
     {
       "date": "2026-12-18",
       "close": 154
+    },
+    {
+      "date": "2026-12-21",
+      "close": 151.77
     }
   ],
   "factors": [
@@ -1028,6 +1082,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21–22 (X)",
+          "title": "Flight 16 deployed all 24 Starlink V3 satellites (+24 Tbps capacity; >10x V2 bandwidth per @elonmusk, targeting ~100 Tbps/flight by 2028); Bastrop factory video showed V5 user terminal line running 3x faster. Score stays +4",
+          "meta": "X (@SpaceX, @Starlink, @elonmusk, @SawyerMerritt)"
+        },
         {
           "lead": "Dec 16 (X)",
           "title": "Starlink Mini 2 (built-in battery, IP67) began shipping Dec 12; Musk posted AI agents will drive >1000X bandwidth demand. Nov consumer net adds slowed to ~280K vs 420K+ in Oct; CFO Johnsen confirmed V3 sats in orbit & early-2027 D2C V3",
@@ -1171,7 +1230,11 @@
         "xStarlinkMini2",
         "xMuskAgents",
         "tikrStarlinkNov",
-        "wfTmt1209"
+        "wfTmt1209",
+        "xSpaceXV3Deploy",
+        "xStarlink24Tb",
+        "xMusk100Tb",
+        "xSawyerV5"
       ],
       "chart": "subs"
     },
@@ -1219,6 +1282,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21–22",
+          "title": "Flight 16 launched Dec 21 (22:13 CET): Super Heavy Booster 23 caught by chopsticks (first V3 booster catch, 4th overall); Ship 43 deployed 24 Starlink V3s, polled GO past mid-Chile, and attempts the first full double-catch tonight ~20:45 CET. Score stays +4 pending catch",
+          "meta": "Space.com, X (@SpaceX, @elonmusk)"
+        },
         {
           "lead": "Dec 20–21",
           "title": "Starship Flight 16 scrubbed Sun Dec 20 at T-21 min due to a ground-side propellant loading leak (no vehicle damage); SpaceX expects quick repairs and targets Mon Dec 21 at 22:00 CET (75-min window; Tue Dec 22 backup before Jan 4 stand-down). Dragon completed an ISS port relocation Mon Dec 21. Score stays +4",
@@ -1383,7 +1451,12 @@
         "sfnF16Scrub",
         "xSpaceXF16Scrub",
         "xMuskF16Push",
-        "xF16RelaunchNews"
+        "xF16RelaunchNews",
+        "spaceF16Launch",
+        "spaceF16ShipCatch",
+        "xSpaceXB23Catch",
+        "xSpaceXChileGo",
+        "xMuskFullReuse"
       ],
       "chart": "none"
     },
@@ -1435,6 +1508,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21–22",
+          "title": "SpaceX factory video on X confirmed its Bastrop, TX Starlink plant will manufacture Starmind orbital data-center satellites (first HJT solar line targeted H1 2027). Score stays +1",
+          "meta": "Bastropia, X (@SpaceX)"
+        },
         {
           "lead": "Dec 17",
           "title": "Opponents moved to overturn FCC's 1M-satellite Starmind conditional approval; CFO Johnsen guided first AI satellites in H2 2027; Jefferies modeled 4.1 GW orbital compute by 2030 ($210 PT) and ARK published viral 2036 bull model",
@@ -1537,7 +1615,8 @@
         "xMuskTW",
         "spaceStarmindOpp",
         "wfTmt1209",
-        "xArk2036News"
+        "xArk2036News",
+        "bastropStarmind1222"
       ],
       "chart": "none"
     },
@@ -1589,6 +1668,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21–22",
+          "title": "Musk tempered Grok 4.8 expectations ahead of this week's release ('not yet a leading model'), while X news reports the 1.8T looped Grok finishes training this week (Grok 4.9 in 3–4 weeks) ahead of 3.6T teacher training Dec 24. Score stays +3",
+          "meta": "Yahoo Finance, X news"
+        },
         {
           "lead": "Dec 18",
           "title": "Score +2 → +3: Cochise County approved $50B 6 GW Colossus 3 AZ campus (7–2, Dec 9); Starbase approved $24B compute/power tax abatements; CFO guided ~13 GW compute in 2027 (<1-yr payback); Musk unveiled Grok 4.8 (next week), 4.9 (3–4 wks) & 3.6T training Dec 24",
@@ -1741,7 +1825,9 @@
         "xMuskJensen",
         "cdColossus3",
         "wfTmt1209",
-        "xMuskGrok1218"
+        "xMuskGrok1218",
+        "yfGrok48",
+        "xGrok18News"
       ],
       "chart": "revenue"
     },
@@ -2588,6 +2674,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 21",
+          "title": "FCC published its Direct-to-Device Licensed Spectrum Proposed Rule in the Federal Register (91 FR 84020); Mexico petitioned the FAA (Dec 7 filing, reported Dec 21) to require SpaceX to clean up Gulf rocket debris. Score stays −1",
+          "meta": "Federal Register, UPI"
+        },
+        {
           "lead": "Dec 17",
           "title": "13 Senate Commerce Democrats (Cantwell, Schumer) demanded answers from Commerce/NTIA by Jan 4 on alleged BEAD SpaceX favoritism; AT&T fighting SpaceX's $8B 800 MHz FCC deal; FAA cleared Flight 16",
           "meta": "Senate Commerce, Investing.com"
@@ -2671,7 +2762,9 @@
         "ives",
         "wall247",
         "xStarbaseTax",
-        "senateBead1217"
+        "senateBead1217",
+        "fedRegD2d1221",
+        "upiMexico1221"
       ],
       "chart": "none"
     },
@@ -2808,7 +2901,7 @@
       "name": "Competition: Amazon Leo, China, Blue Origin",
       "group": "External influence",
       "link": "Indirect",
-      "score": 2,
+      "score": 1,
       "w": [
         1,
         2,
@@ -2839,6 +2932,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21",
+          "title": "Score +2 → +1: AT&T, T-Mobile, and Verizon's joint venture named AST SpaceMobile its first strategic direct-to-device satellite partner to eliminate U.S. cellular dead zones — bringing Starlink's own partner T-Mobile into a Big-3 carrier JV with AST as BlueBird 19 ships",
+          "meta": "AT&T, T-Mobile, Verizon, X news"
+        },
         {
           "lead": "Dec 19–21",
           "title": "SpaceX launched 24 Amazon Leo satellites (LF-4) on Falcon 9 from Cape Canaveral on Dec 19 (bringing Amazon Leo past 450 satellites in orbit); AST SpaceMobile confirmed shipping BlueBird 19 on Dec 21 (X news). Score stays +2",
@@ -2924,7 +3022,9 @@
         "boAmazon120",
         "rklbNeutron1215",
         "spaceLeo4",
-        "xAstsBb19News"
+        "xAstsBb19News",
+        "attAstsJv1221",
+        "xAstsJvNews"
       ],
       "chart": "none"
     },
@@ -3277,6 +3377,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 21–22",
+          "title": "Starship Flight 16 Ship 43 tower catch tonight (~20:45 CET) for first full orbital double-catch; SpaceX & Musk's 2-share Trump Accounts gift landed smoothly Mon Dec 21 in 9.2M American children's accounts (~$303/child). Score stays +1",
+          "meta": "Space.com, AP News"
+        },
+        {
           "lead": "Dec 7",
           "title": "The merger catalyst is gone (talks ended); next: lock-up Dec 8, Fed and Nvidia's delayed 10-Q Dec 9, Nasdaq-100 results Dec 11, Trump Account share delivery 'within a week or so' (Musk), Flight 16 after Ship 43's static fire. Score stays +1",
           "meta": "CNBC, sec.gov; X post (@elonmusk)"
@@ -3337,7 +3442,9 @@
         "electrekMerger",
         "f15Recap",
         "cnbcNvda",
-        "weekendBrief"
+        "weekendBrief",
+        "spaceF16ShipCatch",
+        "apTrumpAcc1221"
       ],
       "chart": "none"
     },
@@ -3381,6 +3488,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21",
+          "title": "Post-rebalance digestion: SPCX closed $151.77 (−1.45%, −$2.23) on 97.4M shares (vs 383.9M Fri), still +18.4% off Dec 7 low; 30D ATM IV compressed further to 41.29% (−2.56 pts) and 20D RV fell sharply to 48.6%. Score stays +2",
+          "meta": "stockanalysis.com, OptionsSkew"
+        },
         {
           "lead": "Dec 18",
           "title": "8 of last 9 sessions green: closed $154.00 (+1.04%, +$1.59) on 383.6M rebalance/triple-witching volume (+20.1% off Dec 7 low); 30D ATM IV compressed further to 43.85% (−2.32 pts) and 20D RV eased to 57.5%. Score stays +2",
@@ -3511,7 +3623,9 @@
         "saHist1217",
         "mcIv1217",
         "saHist1218",
-        "oskew1218"
+        "oskew1218",
+        "saHist1221",
+        "optSkew1221"
       ],
       "chart": "price"
     },
@@ -3555,6 +3669,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 21–22 (X)",
+          "title": "Enthusiastic tone on Flight 16's V3 Booster 23 catch & 24 Starlink V3 deploy (@elonmusk 73K+ likes on full reusability, ~100 Tbps/flight 2028 target; @SawyerMerritt Bastrop V5 line & Trump Accounts), tempered by AST SpaceMobile Big-3 carrier JV buzz and 'buy the catch or sell the news?' chatter. Score stays +1",
+          "meta": "X (@SpaceX, @elonmusk, @SawyerMerritt), X news"
+        },
         {
           "lead": "Dec 20–21 (X)",
           "title": "Constructive tone held through Sunday's Flight 16 scrub: @SpaceX and @elonmusk (50K+ likes) framed the ground-side propellant leak as a quick fix ahead of Monday's 22:00 CET relaunch; X news highlighted the double-catch attempt and Dragon's ISS port relocation. Score stays +1",
@@ -3720,7 +3839,11 @@
         "x13fFunds",
         "xSpaceXF16Scrub",
         "xMuskF16Push",
-        "xF16RelaunchNews"
+        "xF16RelaunchNews",
+        "xMuskFullReuse",
+        "xMusk100Tb",
+        "xSpaceXB23Catch",
+        "xAstsJvNews"
       ],
       "chart": "none"
     }
@@ -3728,59 +3851,68 @@
   "today": [
     {
       "lead": "Major news",
-      "title": "Starship Flight 16 scrubbed Sun Dec 20 at T-21 min due to a ground-side propellant loading leak (no vehicle damage); SpaceX expects quick repairs and targets relaunch today Mon Dec 21 at 22:00 CET (75-min window; Tue Dec 22 backup). Nasdaq-100 annual rebalance executed smoothly at Fri Dec 18's close on 383.6M shares (~$4B passive inflow est.)",
-      "meta": "Spaceflight Now, MajorHolders, X (@SpaceX, @elonmusk)"
+      "title": "Starship Flight 16 launched Mon Dec 21 (22:13 CET), caught V3 Super Heavy Booster 23 on the chopsticks (4th booster catch, 1st V3), and deployed all 24 Starlink V3 satellites (+24 Tbps); Ship 43 polled GO past mid-Chile and attempts the first full orbital double-catch tonight Tue Dec 22 at ~20:45 CET. Separately, 2 SpaceX shares landed in 9.2M American kids' Trump Accounts on Dec 21",
+      "meta": "Space.com, AP News, X (@SpaceX, @elonmusk)"
     },
     {
       "lead": "Price",
-      "title": "SPCX $154.00 at the Dec 18 close: +$1.59 (+1.04%) vs $152.41; range $148.48–$156.97 on 383.6M rebalance/triple-witching shares (+20.1% off Dec 7 low). Market cap ~$2.09T; 30D ATM IV fell to 43.85%, 20D RV to 57.5%. Mon Dec 21 open (not the close): ~$154.82 (+0.53%), shrugging off the Flight 16 scrub",
+      "title": "SPCX $151.77 at the Dec 21 close: −$2.23 (−1.45%) vs $154.00; range $150.83–$156.76 on 97.4M shares (post-Nasdaq-100 rebalance digestion; still +18.4% off Dec 7 low). Market cap ~$2.06T; 30D ATM IV compressed to 41.29% (−2.56 pts) and 20D RV fell to 48.6%. Tue Dec 22 pre-market (not the close): ~$151.87 (+0.07%)",
       "meta": "stockanalysis.com, OptionsSkew"
     },
     {
       "lead": "Score changes",
-      "title": "No factor score or thesis pillar changes today: the Flight 16 scrub was ground-side (relaunch tonight) and the Nasdaq-100 rebalance executed as expected. All meter readings are unchanged (1d 50.0%, 1w 51.6%, 1m 50.8%, 1y 55%, 5y 60%, 10y 62%)",
-      "meta": "Model readings"
+      "title": "Competition +2 → +1 after AT&T, T-Mobile, and Verizon's joint venture named AST SpaceMobile its first strategic U.S. direct-to-device satellite partner on Dec 21 (pulling Starlink's partner T-Mobile into a Big-3 carrier JV). Short-horizon rise readings ticked down slightly: 1d 50.0% (unchanged), 1w 51.5% (−0.1 pp), 1m 50.7% (−0.1 pp); long horizons unchanged (1y 55%, 5y 60%, 10y 62%)",
+      "meta": "AT&T, T-Mobile, Verizon, Model readings"
     },
     {
-      "lead": "Ecosystem & Comp",
-      "title": "Nasdaq rose +1.92% (24,888.18) and S&P 500 +1.46% on Dec 18 (3rd straight gain); SpaceX launched 24 Amazon Leo satellites (LF-4) on Falcon 9 Dec 19 (past 450 in orbit), and AST SpaceMobile confirmed shipping BlueBird 19 Dec 21",
-      "meta": "Portfolio Terminal, Space.com, X news"
+      "lead": "Ecosystem & Reg",
+      "title": "Nasdaq rose +0.52% (25,017.28) and S&P 500 +0.66% on Dec 21 (4th straight gain); TSLA −0.46% ($391.54). SpaceX confirmed its Bastrop plant will build Starmind orbital data-center satellites; Musk tempered Grok 4.8 ('not yet a leading model') while 1.8T looped Grok finishes training this week. FCC published its D2D Proposed Rule (91 FR 84020); Mexico petitioned FAA over Gulf debris",
+      "meta": "AP News, Bastropia, Yahoo Finance, Federal Register, UPI"
     },
     {
       "lead": "Track record",
-      "title": "Resolved since Dec 18: Dec 18 1-day call (50.0% rise, scored as ≤50% = fall) MISSED as SPCX rose $152.41 → $154.00 (+1.04%), taking 1-day to 7 of 11 (64%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
+      "title": "Resolved on Dec 21: Dec 21 1-day call (50.0% rise, scored as ≤50% = fall) HIT as SPCX slipped $154.00 → $151.77 (−1.45%), lifting 1-day to 8 of 12 (67%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
       "meta": "Computed from CLOSES and HISTORY"
     },
     {
       "lead": "X scan",
-      "title": "Constructive tone through the scrub: @SpaceX detailed the ground-side leak and Mon Dec 21 relaunch, @elonmusk cited weather/ships/pad glitches (50K+ likes), Dragon completed an ISS port relocation Mon Dec 21, and X news highlighted tonight's double-catch attempt",
-      "meta": "X (@SpaceX, @elonmusk), X news"
+      "title": "Bullish Flight 16 excitement: @SpaceX posted Booster 23's V3 catch, 24 V3 deploy, and mid-Chile GO poll; @elonmusk drew 73K+ likes on full reusability and projected ~100 Tbps/flight by 2028; @SawyerMerritt highlighted Bastrop's 3x-faster V5 terminal line & Trump Accounts, while AST SpaceMobile's Big-3 carrier JV and 'buy the catch / sell the news' debate drew caution",
+      "meta": "X (@SpaceX, @Starlink, @elonmusk, @SawyerMerritt), X news"
     }
   ],
   "todayLinks": [
-    "saHist1218",
-    "oskew1218",
-    "sfnF16Scrub",
-    "mhRebal1218",
-    "ptMkt1218",
-    "spaceLeo4",
-    "xSpaceXF16Scrub",
-    "xMuskF16Push",
-    "xF16RelaunchNews",
-    "xAstsBb19News"
+    "saHist1221",
+    "optSkew1221",
+    "spaceF16Launch",
+    "spaceF16ShipCatch",
+    "apTrumpAcc1221",
+    "attAstsJv1221",
+    "bastropStarmind1222",
+    "yfGrok48",
+    "fedRegD2d1221",
+    "upiMexico1221",
+    "apMacro1221",
+    "xSpaceXB23Catch",
+    "xSpaceXV3Deploy",
+    "xSpaceXChileGo",
+    "xMusk100Tb",
+    "xMuskFullReuse",
+    "xGrok18News",
+    "xAstsJvNews",
+    "xSawyerV5"
   ],
   "catalysts": [
     {
-      "at": "2026-12-21T21:00:00.000Z",
-      "label": "21 Dec",
-      "title": "Starship Flight 16 relaunch window (22:00 CET; Tue Dec 22 backup): first double-tower catch attempt + 24 Starlink V3s",
-      "meta": "Spaceflight Now, X (@SpaceX)"
+      "at": "2026-12-22T19:45:00.000Z",
+      "label": "22 Dec",
+      "title": "Starship Flight 16 Ship 43 tower catch (~20:45 CET): first full orbital double-catch attempt (Booster 23 caught & 24 V3s deployed)",
+      "meta": "Space.com, X (@SpaceX)"
     },
     {
-      "at": "2026-12-22T15:00:00.000Z",
-      "label": "22 Dec",
-      "title": "SpaceX Trump Accounts share distribution begins; Grok 4.8 release expected week of Dec 21",
-      "meta": "CNBC, X (@elonmusk)"
+      "at": "2026-12-23T18:00:00.000Z",
+      "label": "Week of 21 Dec",
+      "title": "Grok 4.8 release expected; 1.8T looped Grok finishes training (Grok 4.9 in 3–4 wks)",
+      "meta": "Yahoo Finance, X news"
     },
     {
       "at": "2026-12-24T21:00:00.000Z",
@@ -6556,6 +6688,146 @@
       "site": "x.com",
       "date": "Dec 21, 2026",
       "href": "https://x.com/i/trending/2134927993629728777"
+    },
+    {
+      "id": "saHist1221",
+      "title": "SPCX historical close: $151.77 (−1.45%, −$2.23) on 97.4M shares",
+      "site": "stockanalysis.com",
+      "date": "Dec 21, 2026",
+      "href": "https://stockanalysis.com/stocks/spcx/history/"
+    },
+    {
+      "id": "optSkew1221",
+      "title": "SPCX 30D ATM IV 41.29% (−2.56 pts), 25Δ risk reversal +3.15",
+      "site": "optionskew.com",
+      "date": "Dec 21, 2026",
+      "href": "https://optionskew.com/options/SPCX"
+    },
+    {
+      "id": "spaceF16Launch",
+      "title": "SpaceX launches Starship Flight 16, catches V3 Super Heavy Booster 23",
+      "site": "space.com",
+      "date": "Dec 21, 2026",
+      "href": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites"
+    },
+    {
+      "id": "spaceF16ShipCatch",
+      "title": "SpaceX to recover Starship upper stage today (~2:45 p.m. ET) in double-catch attempt",
+      "site": "space.com",
+      "date": "Dec 22, 2026",
+      "href": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase"
+    },
+    {
+      "id": "apTrumpAcc1221",
+      "title": "2 SpaceX shares arrive in 9.2M children's Trump Accounts (1 SpaceX + 1 Musk)",
+      "site": "apnews.com",
+      "date": "Dec 21, 2026",
+      "href": "https://apnews.com/article/trump-accounts-spacex-61b3e0651c152c93bdcd662261932d46"
+    },
+    {
+      "id": "attAstsJv1221",
+      "title": "AT&T, T-Mobile & Verizon JV selects AST SpaceMobile as first strategic D2D satellite partner",
+      "site": "about.att.com",
+      "date": "Dec 21, 2026",
+      "href": "https://about.att.com/story/2026/jv-ast-satellite-partner.html"
+    },
+    {
+      "id": "bastropStarmind1222",
+      "title": "SpaceX confirms Bastrop factory will build Starmind orbital data-center satellites",
+      "site": "bastropia.com",
+      "date": "Dec 22, 2026",
+      "href": "https://bastropia.com/news/spacex-starmind-satellites-bastrop-factory-fcc-solar-line-dec-22-2026"
+    },
+    {
+      "id": "yfGrok48",
+      "title": "Musk pours cold water on Grok 4.8 before release: 'not yet a leading model'",
+      "site": "finance.yahoo.com",
+      "date": "Dec 21, 2026",
+      "href": "https://finance.yahoo.com/technology/ai/articles/not-yet-leading-model-musk-210629811.html"
+    },
+    {
+      "id": "fedRegD2d1221",
+      "title": "FCC Proposed Rule: Unleashing Licensed Spectrum for Direct-to-Device (91 FR 84020)",
+      "site": "federalregister.gov",
+      "date": "Dec 21, 2026",
+      "href": "https://www.federalregister.gov/documents/2026/12/21/2026-25973/unleashing-licensed-spectrum-for-direct-to-device-single-network-future-supplemental-coverage-from"
+    },
+    {
+      "id": "upiMexico1221",
+      "title": "Mexico asks FAA to require SpaceX to clean up rocket debris in Gulf waters",
+      "site": "upi.com",
+      "date": "Dec 21, 2026",
+      "href": "https://www.upi.com/Top_News/World-News/2026/12/21/latam-mexico-spacex-debris-cleanup/8881797871960/"
+    },
+    {
+      "id": "apMacro1221",
+      "title": "US stocks rise for 4th straight session: S&P 500 +0.66%, Nasdaq +0.52% (25,017)",
+      "site": "apnews.com",
+      "date": "Dec 21, 2026",
+      "href": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-716b4025c51d5d07e58a6dbe9dd2dd18"
+    },
+    {
+      "id": "xSpaceXB23Catch",
+      "title": "@SpaceX: Liftoff and return of Super Heavy Booster 23, first V3 booster catch (from X)",
+      "site": "x.com",
+      "date": "Dec 22, 2026",
+      "href": "https://x.com/SpaceX/status/2135169835537469642"
+    },
+    {
+      "id": "xSpaceXV3Deploy",
+      "title": "@SpaceX: Payload deploy complete — all 24 Starlink V3 satellites in orbit (from X)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/SpaceX/status/2135140756843069584"
+    },
+    {
+      "id": "xSpaceXChileGo",
+      "title": "@SpaceX: Polled go past mid-Chile checkpoint; Starship healthy for Starbase return (from X)",
+      "site": "x.com",
+      "date": "Dec 22, 2026",
+      "href": "https://x.com/SpaceX/status/2135227328619819122"
+    },
+    {
+      "id": "xStarlink24Tb",
+      "title": "@Starlink: Flight 16 payload adds up to 24 Tbps capacity to constellation (from X)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/Starlink/status/2135133959663296664"
+    },
+    {
+      "id": "xMusk100Tb",
+      "title": "@elonmusk: Starship + V3 upgrades take capacity to ~100 Tbps/flight in 2028 (from X)",
+      "site": "x.com",
+      "date": "Dec 22, 2026",
+      "href": "https://x.com/elonmusk/status/2135210947665125883"
+    },
+    {
+      "id": "xMuskFullReuse",
+      "title": "@elonmusk: Catching both Starship & booster is the fundamental full-reusability breakthrough (from X)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/elonmusk/status/2135148038163190229"
+    },
+    {
+      "id": "xGrok18News",
+      "title": "X News: SpaceXAI's 1.8T looped Grok finishes training this week; Grok 4.9 in 3–4 weeks (from X)",
+      "site": "x.com",
+      "date": "Dec 22, 2026",
+      "href": "https://x.com/i/trending/2135299316491137181"
+    },
+    {
+      "id": "xAstsJvNews",
+      "title": "X News: AT&T, T-Mobile & Verizon partner with AST SpaceMobile for US D2D (from X)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/i/trending/2135016440990499107"
+    },
+    {
+      "id": "xSawyerV5",
+      "title": "@SawyerMerritt: Bastrop Starlink V5 user terminal line produces 3x faster (from X)",
+      "site": "x.com",
+      "date": "Dec 21, 2026",
+      "href": "https://x.com/SawyerMerritt/status/2135119246384644321"
     }
   ],
   "ecosystemLinks": [
