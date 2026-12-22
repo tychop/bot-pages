@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-21",
-  "lastUpdatedLabel": "Mon 21 Dec 2026, 22:24 CET",
+  "lastUpdated": "2026-12-22T18:15:00Z",
+  "lastUpdatedLabel": "Tue 22 Dec 2026, 19:15 CET",
   "title": "Starship Flight Tracker",
   "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
   "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
@@ -12,15 +12,15 @@
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
     "nextShort": "Flight 16",
-    "nextDetail": "In flight · liftoff 22:14 CET · Booster 23 caught at Pad 2 (~22:21 CET) · Ship 43 SECO · Starlink 31-3 / ship catch ahead"
+    "nextDetail": "In flight · Ship 43 GO for Starbase catch · deorbit 19:49 CET · catch ~20:44 CET · Booster 23 caught · 24 Starlink V3 deployed"
   },
   "next": {
     "aboutFlight": 16,
-    "status": "In flight · Booster 23 caught at Pad 2 · Ship 43 coasting toward Starlink deploy & catch",
+    "status": "In flight · Ship 43 GO for return & catch · deorbit 19:49 CET · catch ~20:44 CET",
     "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
-    "plan": "Starlink 31-3 underway: Booster 23 caught (~T+6.5 min). Ship 43 after nominal SECO; Starlink V3 deploy and Ship catch Tue 22 Dec after ~22.5 h (time TBD by SpaceX).",
+    "plan": "Starlink 31-3 complete (24 Starlink V3 on orbit). Booster 23 caught at Pad 2. Ship 43 final checkpoint GO (18:47 CET); deorbit burn T+21:35:37 (19:49:10 CET); tower catch ~20:44 CET. Webcast resumes ~19:47 CET.",
     "hardware": "Booster 23 / Ship 43 (V3) from Starbase Pad 2 (OLP-2)",
-    "callout": "In flight · Liftoff 22:14 CET · Hot staging ~22:17 CET · Booster 23 caught by Pad 2 chopsticks ~22:21 CET (first V3 booster catch and first Pad 2 catch; NSF noted one engine out) · Ship 43 nominal SECO ~22:23 CET · Starlink V3 deploy & Ship catch Tue 22 Dec ~20:44 CET (TBD). Webcast: https://x.com/i/broadcasts/2YRrVkRznZoApm"
+    "callout": "In flight · Final checkpoint GO for Starbase return & catch (18:47 CET) · Deorbit burn T+21:35:37 (19:49:10 CET) · Ship catch ~20:44 CET · Webcast resumes ~19:47 CET: https://x.com/i/broadcasts/2YRrVkRznZoApm"
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
   "laterNote": "Flight 16 uses B23 and S43 from Starbase Pad 2. Later dates remain no-earlier-than targets and will move.",
@@ -1604,16 +1604,15 @@
       "era": "V3",
       "result": "In progress",
       "dateLocal": "Mon 21 Dec 2026, 22:14 CET",
-      "utc": "Launched 21:14 UTC (3:14 p.m. CST). Booster 23 caught at Pad 2 (~21:21 UTC). Ship 43 nominal SECO (~21:23 UTC); Starlink 31-3 deploy & Ship catch (~22.5 h) ahead.",
+      "utc": "Launched 21:14 UTC Mon 21 Dec. Booster 23 caught (~21:21 UTC). Ship 43 orbital insertion (~21:41 UTC) into ~275 km; all 24 Starlink V3 deployed (~21:59–22:30 UTC). Final checkpoint GO for Starbase catch (17:47 UTC Tue); deorbit T+21:35:37 (18:49:10 UTC); catch ~19:44 UTC.",
       "booster": "Booster 23",
       "ship": "Ship 43",
       "boosterShort": "B23",
       "shipShort": "S43",
       "version": "V3 (Block 3)",
       "pad": "Starbase Pad 2 (OLP-2)",
-      "summary": "In flight. Liftoff 22:14 CET from Starbase Pad 2 (B23/S43). Hot staging ~22:17 CET. Booster 23 caught by Pad 2 chopsticks ~22:21 CET — first V3 booster catch and first Pad 2 catch (NSF noted one engine out). Ship 43 nominal SECO ~22:23 CET. Starlink V3 deploy and Ship catch Tue 22 Dec ~20:44 CET (time TBD by SpaceX). Mission: Starlink 31-3 (24 Starlink V3).",
+      "summary": "In progress. Liftoff 22:14 CET Mon 21 Dec from Pad 2; Booster 23 caught ~22:21 CET (first V3 / first Pad 2 catch). Ship 43 single-Raptor orbital insertion into ~275 km at 22:41 CET; Starlink 31-3 complete — all 24 Starlink V3 deployed (22:59–23:30 CET). Orbital coast checkpoints GO through final GO at 18:47 CET Tue 22 Dec (Hawaii off-ramp waived). Deorbit burn scheduled T+21:35:37 (19:49:10 CET); Ship catch ~20:44 CET. Webcast resumes ~19:47 CET.",
       "goals": [
-        "Orbital flight deploying 24 Starlink V3 satellites",
         "Return Ship 43 to Starbase and catch after ~22.5 hours / more than 14 orbits (Tue 22 Dec)",
         "First full recovery of an orbital launch system (both stages caught)",
         "Post-Flight 15 operational fixes and increased propellant reserve for boostback and landing burns"
@@ -1622,12 +1621,15 @@
         "Liftoff of B23/S43 from Pad 2 at 22:14 CET on 21 Dec 2026",
         "Catch Booster 23 at the Pad 2 tower",
         "Hot-staging / stage separation (~22:17 CET)",
-        "Ship 43 nominal SECO (~22:23 CET)"
+        "Ship 43 nominal SECO (~22:23 CET)",
+        "Ship 43 single-Raptor orbital insertion into ~275 km Earth orbit (22:41 CET Mon 21 Dec)",
+        "Deployment of all 24 Starlink V3 satellites (Starlink 31-3; 22:59–23:30 CET Mon 21 Dec)",
+        "Final checkpoint GO for return to Starbase and tower catch (18:47 CET Tue 22 Dec)"
       ],
       "failed": [],
       "lessons": [],
       "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET / ~T+6.5 min); first V3 and first Pad 2 catch (NSF: one engine out)",
-      "shipOutcome": "Nominal SECO (~22:23 CET); Starlink deploy & catch attempt after ~22.5 h (Tue 22 Dec, ~20:44 CET TBD)",
+      "shipOutcome": "In ~275 km orbit after single-Raptor insertion; all 24 Starlink V3 deployed. GO for Starbase return & catch — deorbit T+21:35:37 (19:49:10 CET), catch ~20:44 CET",
       "firsts": [
         "First attempt to catch both Super Heavy and Ship on the same flight",
         "First full recovery attempt of an orbital launch system",
@@ -1637,9 +1639,8 @@
       "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
       "cost": "No public estimate.",
       "uncertain": [
-        "Ship returns to launch site for catch only if critical reentry and landing systems stay healthy (SpaceX).",
-        "Exact Starlink deploy and Ship catch clock Tue 22 Dec TBD by SpaceX (~20:44 CET estimate from ~22.5 h after liftoff).",
-        "NSF noted one booster engine out during the landing/catch sequence."
+        "Ship catch succeeds only if reentry and landing systems stay healthy through deorbit and descent (SpaceX).",
+        "Exact catch clock ~20:44 CET is the nominal ~22.5 h return; final timing follows the deorbit burn."
       ],
       "sources": [
         {
@@ -1721,6 +1722,56 @@
           "title": "NASASpaceflight: Ship 43 SECO, nominal ascent",
           "site": "X (@NASASpaceflight)",
           "href": "https://x.com/NASASpaceflight/status/2135124004532801765"
+        },
+        {
+          "title": "SpaceX: Ship 43 orbital insertion burn",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135128499014787518"
+        },
+        {
+          "title": "Spaceflight Now: GO for orbital insertion",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135128366009430413"
+        },
+        {
+          "title": "SpaceX: Starlink V3 deploy underway",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135132957543161906"
+        },
+        {
+          "title": "SpaceX: All 24 Starlink V3 deployed",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135140756843069584"
+        },
+        {
+          "title": "SpaceX: early Hawaii off-ramp checkpoint",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135141196024430752"
+        },
+        {
+          "title": "NASASpaceflight: Booster 23 on Transport Stand",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135153179150930254"
+        },
+        {
+          "title": "SpaceX: Flight 16 liftoff & catch photo set",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135169835537469642"
+        },
+        {
+          "title": "SpaceX: Mid-Chile orbital checkpoint GO",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135227328619819122"
+        },
+        {
+          "title": "SpaceX: Final checkpoint GO for Starbase catch",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135431949602717767"
+        },
+        {
+          "title": "Spaceflight Now: GO for return to Starbase",
+          "site": "X (@SpaceflightNow)",
+          "href": "https://x.com/SpaceflightNow/status/2135433748061766089"
         }
       ]
     }
