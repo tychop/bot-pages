@@ -11408,17 +11408,17 @@
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster 23 CAUGHT (21 Dec 22:21 CET); Ship 43 GO for catch — deorbit 19:49 CET, catch ~20:44 CET",
-        "note": "In flight as of 19:15 CET Tue 22 Dec. Ship 43 on orbit after ~275 km insertion (22:41 CET Mon) and full Starlink 31-3 deploy (all 24 V3; 22:59–23:30 CET Mon). Final checkpoint GO for Starbase return & catch at 18:47 CET (Hawaii off-ramp waived). Deorbit burn T+21:35:37 (19:49:10 CET); tower catch ~20:44 CET. Webcast resumes ~19:47 CET. Booster 23 already caught at Pad 2.",
-        "updated": "2026-12-22T18:15:00Z",
-        "updatedLocal": "Tue 22 Dec 2026, 19:15 CET"
+        "catchTargetLocal": "Booster 23 CAUGHT & off Pad 2; Ship 43 deorbit prep — deorbit 19:49 CET, catch ~20:44 CET",
+        "note": "In flight as of 19:47 CET Tue 22 Dec. SpaceX confirmed Starship is preparing for its deorbit burn and reentry for a return-to-launch-site catch after ~21 hours in orbit (19:44 CET). Teams moved Booster 23 off Pad 2 overnight, clearing the tower for Ship 43 (19:46 CET). Deorbit burn T+21:35:37 (19:49:10 CET); catch ~20:44 CET. Webcast live.",
+        "updated": "2026-12-22T18:47:00Z",
+        "updatedLocal": "Tue 22 Dec 2026, 19:47 CET"
       },
       "video": {
         "platform": "SpaceX webcast / X",
         "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "missionPage": "https://www.spacex.com/launches/starship-flight-16",
         "timestamps": [],
-        "note": "Webcast resumes ~19:47 CET for deorbit (T+21:35:37 / 19:49:10 CET) and Ship 43 catch (~20:44 CET). https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "note": "Webcast live for deorbit (T+21:35:37 / 19:49:10 CET) and Ship 43 catch (~20:44 CET). Pad 2 cleared of Booster 23. https://x.com/i/broadcasts/2YRrVkRznZoApm",
         "sources": [
           {
             "title": "SpaceX Flight 16 X broadcast",
@@ -12190,6 +12190,54 @@
               "href": "https://x.com/NASASpaceflight/status/2135153179150930254"
             }
           ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Teams move Booster 23 off Starbase Pad 2 overnight, clearing the tower for Ship 43's return catch.",
+          "role": "pad clear video",
+          "credit": "© SpaceX",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/SpaceX/status/2135446949251985744",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135446480190115840/img/_uvLhSCFajZjPwtx.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135446480190115840/img/_uvLhSCFajZjPwtx.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135446480190115840/vid/avc1/1920x1080/cY-8f33aTUN86VZd.mp4",
+          "width": 1920,
+          "height": 1080,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "SpaceX: Booster 23 moved off Pad 2; tower cleared for Ship catch",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135446949251985744"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "hotlink": true,
+          "file": null,
+          "caption": "Ship 43 tests a flap on orbit while polling GO for Starbase return.",
+          "role": "orbit video",
+          "credit": "© NASASpaceflight",
+          "license": "All rights reserved (used with credit, personal site)",
+          "licenseUrl": null,
+          "pageUrl": "https://x.com/NASASpaceflight/status/2135431723446132772",
+          "directUrl": "https://pbs.twimg.com/amplify_video_thumb/2135431561059106816/img/bCTWxIEcJ8li27Vr.jpg",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2135431561059106816/img/bCTWxIEcJ8li27Vr.jpg",
+          "videoUrl": "https://video.twimg.com/amplify_video/2135431561059106816/vid/avc1/1160x656/oP3f1Zt5RHnsYiBs.mp4",
+          "width": 1160,
+          "height": 656,
+          "bytes": null,
+          "sources": [
+            {
+              "title": "NASASpaceflight: Ship 43 flap check on orbit",
+              "site": "X (@NASASpaceflight)",
+              "href": "https://x.com/NASASpaceflight/status/2135431723446132772"
+            }
+          ]
         }
       ],
       "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
@@ -12453,13 +12501,47 @@
           ]
         },
         {
+          "event": "Deorbit prep confirmed",
+          "planned": "~T+21:30",
+          "plannedSec": 77400,
+          "actual": "~T+21:30",
+          "actualSec": 77400,
+          "status": "ok",
+          "note": "SpaceX: Starship preparing for deorbit burn and reentry for a return-to-launch-site catch at Starbase after ~21 hours in orbit (19:44 CET).",
+          "sortSec": 77400,
+          "sources": [
+            {
+              "title": "SpaceX: Starship preparing for deorbit burn and catch",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135446308127203414"
+            }
+          ]
+        },
+        {
+          "event": "Pad 2 cleared — Booster 23 moved off tower",
+          "planned": "~T+21:32",
+          "plannedSec": 77520,
+          "actual": "~T+21:32",
+          "actualSec": 77520,
+          "status": "ok",
+          "note": "SpaceX: teams moved Booster 23 off Pad 2 overnight, clearing the tower for Ship 43's return catch (confirmed 19:46 CET).",
+          "sortSec": 77520,
+          "sources": [
+            {
+              "title": "SpaceX: Booster 23 moved off Pad 2; tower cleared for Ship catch",
+              "site": "X (@SpaceX)",
+              "href": "https://x.com/SpaceX/status/2135446949251985744"
+            }
+          ]
+        },
+        {
           "event": "Deorbit burn (19:49:10 CET)",
           "planned": "T+21:35:37",
           "plannedSec": 77737,
           "actual": null,
           "actualSec": null,
           "status": "planned",
-          "note": "Scheduled deorbit burn T+21:35:37 (19:49:10 CET / 18:49:10 UTC). Webcast resumes ~19:47 CET; Ship catch follows reentry (~20:44 CET).",
+          "note": "Scheduled deorbit burn T+21:35:37 (19:49:10 CET / 18:49:10 UTC). Deorbit prep confirmed 19:44 CET; Pad 2 cleared of Booster 23 (19:46 CET). Ship catch ~20:44 CET.",
           "sortSec": 77737,
           "sources": [
             {
@@ -12621,6 +12703,21 @@
           "title": "SpaceX Flight 16 X broadcast (deorbit webcast)",
           "site": "X / SpaceX",
           "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+        },
+        {
+          "title": "SpaceX: Starship preparing for deorbit burn and catch",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135446308127203414"
+        },
+        {
+          "title": "SpaceX: Booster 23 moved off Pad 2; tower cleared for Ship catch",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2135446949251985744"
+        },
+        {
+          "title": "NASASpaceflight: Ship 43 flap check on orbit",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2135431723446132772"
         }
       ]
     }
