@@ -1,21 +1,21 @@
 {
-  "updated": "Tue 22 Dec 2026, 15:25 CET (Europe/Amsterdam) · market data: Dec 21 close",
+  "updated": "Wed 23 Dec 2026, 15:28 CET (Europe/Amsterdam) · market data: Dec 22 close",
   "market": {
-    "price": 151.77,
-    "capT": 2.06,
-    "change": "-1.45%",
-    "changeUsd": -2.23,
-    "changeNote": "Dec 21 close",
+    "price": 150.35,
+    "capT": 2.04,
+    "change": "-0.94%",
+    "changeUsd": -1.42,
+    "changeNote": "Dec 22 close",
     "nextCatalyst": {
-      "name": "Starship Flight 16 Ship 43 tower catch (double-catch)",
-      "at": "2026-12-22T19:45:00.000Z",
-      "when": "Tue 22 Dec, ~20:45 CET (Booster 23 caught & 24 V3s deployed)"
+      "name": "Grok 4.8 release & Cochise County appeal deadline",
+      "at": "2026-12-24T21:00:00.000Z",
+      "when": "Thu 24 Dec (Grok 3.6T starts; AZ $50B campus appeal closes)"
     }
   },
   "vol": {
-    "iv": 0.413,
-    "rv20": 0.486,
-    "asOf": "Dec 21 2026 close"
+    "iv": 0.424,
+    "rv20": 0.473,
+    "asOf": "Dec 22 2026 close"
   },
   "shortWeights": {
     "starlink": [
@@ -769,6 +769,56 @@
           "top1": 0.35
         }
       }
+    },
+    {
+      "date": "2026-12-23",
+      "priceDate": "2026-12-22",
+      "price": 150.35,
+      "priceNote": "Dec 22 close",
+      "readings": {
+        "1d": {
+          "rise": 0.5071,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1w": {
+          "rise": 0.5209,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1m": {
+          "rise": 0.5108,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1y": {
+          "rise": 0.55,
+          "x2": 0.1,
+          "x10": 0.002,
+          "x100": 0.00001,
+          "top1": 0.1
+        },
+        "5y": {
+          "rise": 0.6,
+          "x2": 0.35,
+          "x10": 0.02,
+          "x100": 0.0005,
+          "top1": 0.3
+        },
+        "10y": {
+          "rise": 0.62,
+          "x2": 0.45,
+          "x10": 0.06,
+          "x100": 0.003,
+          "top1": 0.35
+        }
+      }
     }
   ],
   "closes": [
@@ -1035,6 +1085,10 @@
     {
       "date": "2026-12-21",
       "close": 151.77
+    },
+    {
+      "date": "2026-12-22",
+      "close": 150.35
     }
   ],
   "factors": [
@@ -1243,13 +1297,13 @@
       "name": "Starship and launch-cost lead",
       "group": "Internal driver",
       "link": "Direct",
-      "score": 4,
+      "score": 5,
       "w": [
         2,
         3,
         3
       ],
-      "line": "First orbital ship catch on Flight 15; booster lost after an abort",
+      "line": "Flight 16 achieved first-ever full orbital double-catch (Booster 23 & Ship 43 both caught at Pad 2)",
       "why": [
         "No one else lands and reuses orbital boosters at this cadence; Blue Origin is grounded until Jan 2027.",
         "Starship V3 reached orbit on Flight 14 and deployed 26 Starlink V3 satellites (26 Tbps).",
@@ -1282,6 +1336,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 22",
+          "title": "Score +4 → +5: Historic first full orbital double-catch completed — Ship 43 returned to Starbase Pad 2 after ~22.5h (14 orbits, 24 Starlink V3s deployed) and was caught by Mechazilla at 20:46 CET, joining Booster 23 caught Dec 21",
+          "meta": "New Space Economy, Scientific American, X (@SpaceX, @elonmusk, @SciGuySpace)"
+        },
         {
           "lead": "Dec 21–22",
           "title": "Flight 16 launched Dec 21 (22:13 CET): Super Heavy Booster 23 caught by chopsticks (first V3 booster catch, 4th overall); Ship 43 deployed 24 Starlink V3s, polled GO past mid-Chile, and attempts the first full double-catch tonight ~20:45 CET. Score stays +4 pending catch",
@@ -1456,7 +1515,13 @@
         "spaceF16ShipCatch",
         "xSpaceXB23Catch",
         "xSpaceXChileGo",
-        "xMuskFullReuse"
+        "xMuskFullReuse",
+        "nseF16Catch",
+        "sciamF16Catch",
+        "xSpaceXCatch",
+        "xSpaceXFullReuse",
+        "xMuskCatch",
+        "xBergerCatch"
       ],
       "chart": "none"
     },
@@ -2247,6 +2312,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 22",
+          "title": "AI & chip selloff snapped a 4-day rally: Nasdaq Composite fell −1.1% (24,746), S&P 500 −0.4% (7,318), and Nvidia dropped −4.60% ($134.93) after Congress passed tighter China chip-export restrictions and S&P Global cut Nvidia's credit rating. Score stays −1",
+          "meta": "The Motley Fool, Reuters"
+        },
+        {
           "lead": "Dec 18",
           "title": "Third straight rally: Nasdaq Composite gained +1.92% to 24,888.18 and S&P 500 rose +1.46% to 7,301.33 (Apple +2.75%, Microsoft and Nvidia up), though Micron (−6.22%) weighed on chips. Score stays −1",
           "meta": "Portfolio Terminal, Reuters"
@@ -2381,7 +2451,8 @@
         "reutersHuang",
         "gotrade1112",
         "mwAiRally1217",
-        "ptMkt1218"
+        "ptMkt1218",
+        "foolMkt1222"
       ],
       "chart": "mcap"
     },
@@ -2674,6 +2745,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 22 (X)",
+          "title": "@SpaceX publicly pushed back against Arizona AG Kris Mayes over SpaceX's proposed $50B supercomputer campus in Cochise County ahead of the Dec 24 appeal window close. Score stays −1",
+          "meta": "X (@SpaceX), FourWeekMBA"
+        },
+        {
           "lead": "Dec 21",
           "title": "FCC published its Direct-to-Device Licensed Spectrum Proposed Rule in the Federal Register (91 FR 84020); Mexico petitioned the FAA (Dec 7 filing, reported Dec 21) to require SpaceX to clean up Gulf rocket debris. Score stays −1",
           "meta": "Federal Register, UPI"
@@ -2764,7 +2840,8 @@
         "xStarbaseTax",
         "senateBead1217",
         "fedRegD2d1221",
-        "upiMexico1221"
+        "upiMexico1221",
+        "xSpaceXAzAg"
       ],
       "chart": "none"
     },
@@ -2933,6 +3010,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 22",
+          "title": "Blue Origin closed its first external financing round of $10B+ at a $140B valuation (backed by Bezos, Coatue, Nvidia, OpenAI, and Amazon) to fund New Glenn and TeraWave / Project Sunrise constellations; offset on the same day by SpaceX's historic Starship double-catch. Score stays +1",
+          "meta": "Data Center Dynamics"
+        },
+        {
           "lead": "Dec 21",
           "title": "Score +2 → +1: AT&T, T-Mobile, and Verizon's joint venture named AST SpaceMobile its first strategic direct-to-device satellite partner to eliminate U.S. cellular dead zones — bringing Starlink's own partner T-Mobile into a Big-3 carrier JV with AST as BlueBird 19 ships",
           "meta": "AT&T, T-Mobile, Verizon, X news"
@@ -3024,7 +3106,8 @@
         "spaceLeo4",
         "xAstsBb19News",
         "attAstsJv1221",
-        "xAstsJvNews"
+        "xAstsJvNews",
+        "dcdBlue10b"
       ],
       "chart": "none"
     },
@@ -3179,6 +3262,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 22–23",
+          "title": "TSLA closed Dec 22 at $392.16 (+0.16%, $1.55T cap) ahead of Tesla's first customer Cybercab deliveries on Dec 23 (highlighted on X alongside SpaceX's double-catch). Score stays 0",
+          "meta": "stockanalysis.com, X (@SawyerMerritt)"
+        },
+        {
           "lead": "Dec 7–14",
           "title": "Merger talks formally ended Dec 7 over valuation terms (TSLA fell >10% while SPCX rallied); ecosystem links continue via $16.8B Terafab and Grok Bots in Tesla vehicles (Dec 14)",
           "meta": "Washington Post"
@@ -3320,7 +3408,9 @@
         "xModelY",
         "xCybercab",
         "vergeDec",
-        "wapoMergerEnd"
+        "wapoMergerEnd",
+        "saTsla1222",
+        "xSawyerCybercab"
       ],
       "chart": "none"
     },
@@ -3376,6 +3466,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 22–23",
+          "title": "Major catalyst cleared: Starship Flight 16 completed the first full orbital double-catch on Dec 22 (SPCX +1.80% pre-market Dec 23 to $153.05). Next up: Grok 4.8 release, Dec 24 Cochise County appeal deadline, and Q4 2026 earnings (est. Jan 19–Feb 25). Score stays +1",
+          "meta": "New Space Economy, stockanalysis.com"
+        },
         {
           "lead": "Dec 21–22",
           "title": "Starship Flight 16 Ship 43 tower catch tonight (~20:45 CET) for first full orbital double-catch; SpaceX & Musk's 2-share Trump Accounts gift landed smoothly Mon Dec 21 in 9.2M American children's accounts (~$303/child). Score stays +1",
@@ -3444,7 +3539,9 @@
         "cnbcNvda",
         "weekendBrief",
         "spaceF16ShipCatch",
-        "apTrumpAcc1221"
+        "apTrumpAcc1221",
+        "nseF16Catch",
+        "saHist1222"
       ],
       "chart": "none"
     },
@@ -3488,6 +3585,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 22",
+          "title": "SPCX closed $150.35 (−0.94%, −$1.42) on 87.0M shares amid the Nasdaq/chip-curbs dip (range $146.95–$152.60), before bouncing +1.80% to $153.05 in Dec 23 pre-market on the Ship 43 catch; 30D mean IV ticked up to 42.4% (+1.1 pts) while 20D RV eased to 47.3%. Score stays +2",
+          "meta": "stockanalysis.com, AlphaQuery"
+        },
         {
           "lead": "Dec 21",
           "title": "Post-rebalance digestion: SPCX closed $151.77 (−1.45%, −$2.23) on 97.4M shares (vs 383.9M Fri), still +18.4% off Dec 7 low; 30D ATM IV compressed further to 41.29% (−2.56 pts) and 20D RV fell sharply to 48.6%. Score stays +2",
@@ -3625,7 +3727,9 @@
         "saHist1218",
         "oskew1218",
         "saHist1221",
-        "optSkew1221"
+        "optSkew1221",
+        "saHist1222",
+        "aqIv1222"
       ],
       "chart": "price"
     },
@@ -3634,13 +3738,13 @@
       "name": "X / social sentiment",
       "group": "External influence",
       "link": "Indirect",
-      "score": 1,
+      "score": 2,
       "w": [
         0.5,
         0,
         0
       ],
-      "line": "Bullish post-lockup flip: Ackman & ARK endorsements, Flight 16 hype, 1,110 new Q3 funds",
+      "line": "Euphoric X reaction to Flight 16's historic first full orbital double-catch",
       "why": [
         "Posts mentioning SPCX jumped to 11,658 on Nov 12 from 7,129 on Nov 11, close to the Nov 4 peak of 12,233.",
         "Since the last update: Musk's one-word 'Jensen' post (5.3M views, 92K likes) fed hire-Huang hopes; Morgan Stanley's Flight 15 note circulated; merger-ratio threads dominate SPCX talk.",
@@ -3669,6 +3773,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 22–23 (X)",
+          "title": "Score +1 → +2: Overwhelmingly bullish X reaction to Flight 16's first full orbital double-catch — @SpaceX ('Mechazilla catches Starship!' 73.8K likes; 'Humanity now has a fully reusable rocket' 73.3K likes), @elonmusk ('Catch as catch can' 63.5K likes), @SawyerMerritt (24.3K), @SciGuySpace (10.4K), and multiple top X News stories; $SPCX chatter upbeat alongside Trump Accounts buzz",
+          "meta": "X (@SpaceX, @elonmusk, @SawyerMerritt, @SciGuySpace), X news"
+        },
         {
           "lead": "Dec 21–22 (X)",
           "title": "Enthusiastic tone on Flight 16's V3 Booster 23 catch & 24 Starlink V3 deploy (@elonmusk 73K+ likes on full reusability, ~100 Tbps/flight 2028 target; @SawyerMerritt Bastrop V5 line & Trump Accounts), tempered by AST SpaceMobile Big-3 carrier JV buzz and 'buy the catch or sell the news?' chatter. Score stays +1",
@@ -3843,7 +3952,14 @@
         "xMuskFullReuse",
         "xMusk100Tb",
         "xSpaceXB23Catch",
-        "xAstsJvNews"
+        "xAstsJvNews",
+        "xSpaceXCatch",
+        "xSpaceXFullReuse",
+        "xMuskCatch",
+        "xMusk24Yrs",
+        "xSawyerDouble",
+        "xBergerCatch",
+        "xDoubleCatchNews"
       ],
       "chart": "none"
     }
@@ -3851,63 +3967,54 @@
   "today": [
     {
       "lead": "Major news",
-      "title": "Starship Flight 16 launched Mon Dec 21 (22:13 CET), caught V3 Super Heavy Booster 23 on the chopsticks (4th booster catch, 1st V3), and deployed all 24 Starlink V3 satellites (+24 Tbps); Ship 43 polled GO past mid-Chile and attempts the first full orbital double-catch tonight Tue Dec 22 at ~20:45 CET. Separately, 2 SpaceX shares landed in 9.2M American kids' Trump Accounts on Dec 21",
-      "meta": "Space.com, AP News, X (@SpaceX, @elonmusk)"
+      "title": "Historic first full orbital double-catch: Starship Flight 16's Ship 43 returned to Starbase Pad 2 on Tue Dec 22 (20:46 CET) after ~22.5h in orbit (14 orbits, 24 Starlink V3s deployed) and was caught by Mechazilla's chopsticks, joining Booster 23 caught Dec 21 — the first time both stages of an orbital rocket were recovered on one mission",
+      "meta": "New Space Economy, Scientific American, X (@SpaceX, @elonmusk)"
     },
     {
       "lead": "Price",
-      "title": "SPCX $151.77 at the Dec 21 close: −$2.23 (−1.45%) vs $154.00; range $150.83–$156.76 on 97.4M shares (post-Nasdaq-100 rebalance digestion; still +18.4% off Dec 7 low). Market cap ~$2.06T; 30D ATM IV compressed to 41.29% (−2.56 pts) and 20D RV fell to 48.6%. Tue Dec 22 pre-market (not the close): ~$151.87 (+0.07%)",
-      "meta": "stockanalysis.com, OptionsSkew"
+      "title": "SPCX $150.35 at the Dec 22 close: −$1.42 (−0.94%) vs $151.77; range $146.95–$152.60 on 87.0M shares during a broader AI/chip selloff. Market cap $2.04T; 30D mean IV ticked up to 42.4% (+1.1 pts) while 20D RV eased to 47.3%. Wed Dec 23 pre-market (not the close): $153.05 (+1.80%, +$2.70) following the Ship 43 catch",
+      "meta": "stockanalysis.com, AlphaQuery"
     },
     {
       "lead": "Score changes",
-      "title": "Competition +2 → +1 after AT&T, T-Mobile, and Verizon's joint venture named AST SpaceMobile its first strategic U.S. direct-to-device satellite partner on Dec 21 (pulling Starlink's partner T-Mobile into a Big-3 carrier JV). Short-horizon rise readings ticked down slightly: 1d 50.0% (unchanged), 1w 51.5% (−0.1 pp), 1m 50.7% (−0.1 pp); long horizons unchanged (1y 55%, 5y 60%, 10y 62%)",
-      "meta": "AT&T, T-Mobile, Verizon, Model readings"
+      "title": "Starship +4 → +5 and Cheapest Launch pillar 85% → 90% on the first full orbital double-catch; X sentiment +1 → +2 on the euphoric reaction. Short-horizon rise readings lifted: 1d 50.7% (+0.7 pp), 1w 52.1% (+0.6 pp), 1m 51.1% (+0.4 pp); long horizons unchanged (1y 55%, 5y 60%, 10y 62%)",
+      "meta": "Model readings"
     },
     {
-      "lead": "Ecosystem & Reg",
-      "title": "Nasdaq rose +0.52% (25,017.28) and S&P 500 +0.66% on Dec 21 (4th straight gain); TSLA −0.46% ($391.54). SpaceX confirmed its Bastrop plant will build Starmind orbital data-center satellites; Musk tempered Grok 4.8 ('not yet a leading model') while 1.8T looped Grok finishes training this week. FCC published its D2D Proposed Rule (91 FR 84020); Mexico petitioned FAA over Gulf debris",
-      "meta": "AP News, Bastropia, Yahoo Finance, Federal Register, UPI"
+      "lead": "Macro, Comp & Reg",
+      "title": "Nasdaq fell −1.1% (24,746), S&P 500 −0.4% (7,318), and Nvidia −4.60% on Dec 22 after Congress passed tighter China chip-export curbs and S&P Global cut Nvidia's rating; TSLA +0.16% ($392.16) ahead of Dec 23 Cybercab deliveries. Blue Origin closed a $10B+ Series A at $140B (Bezos, Coatue, Nvidia, OpenAI, Amazon). @SpaceX pushed back against Arizona AG Kris Mayes over its $50B Cochise County supercomputer ahead of the Dec 24 appeal deadline",
+      "meta": "The Motley Fool, Data Center Dynamics, stockanalysis.com, X (@SpaceX)"
     },
     {
       "lead": "Track record",
-      "title": "Resolved on Dec 21: Dec 21 1-day call (50.0% rise, scored as ≤50% = fall) HIT as SPCX slipped $154.00 → $151.77 (−1.45%), lifting 1-day to 8 of 12 (67%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
+      "title": "Resolved on Dec 22: Dec 22 1-day call (50.0% rise, scored as ≤50% = fall) HIT as SPCX dipped $151.77 → $150.35 (−0.94%), lifting 1-day to 9 of 13 (69%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
       "meta": "Computed from CLOSES and HISTORY"
     },
     {
       "lead": "X scan",
-      "title": "Bullish Flight 16 excitement: @SpaceX posted Booster 23's V3 catch, 24 V3 deploy, and mid-Chile GO poll; @elonmusk drew 73K+ likes on full reusability and projected ~100 Tbps/flight by 2028; @SawyerMerritt highlighted Bastrop's 3x-faster V5 terminal line & Trump Accounts, while AST SpaceMobile's Big-3 carrier JV and 'buy the catch / sell the news' debate drew caution",
-      "meta": "X (@SpaceX, @Starlink, @elonmusk, @SawyerMerritt), X news"
+      "title": "Euphoric X wave on the double-catch: @SpaceX ('Mechazilla catches Starship!' 73.8K likes; 'Humanity now has a fully reusable rocket' 73.3K likes), @elonmusk ('Catch as catch can' 63.5K likes; '24 years of incredibly hard work' 22.1K), @SawyerMerritt (24.3K), and @SciGuySpace (10.4K) led top X News stories; @SpaceX also drew 10.5K likes clashing with AZ AG Mayes",
+      "meta": "X (@SpaceX, @elonmusk, @SawyerMerritt, @SciGuySpace), X news"
     }
   ],
   "todayLinks": [
-    "saHist1221",
-    "optSkew1221",
-    "spaceF16Launch",
-    "spaceF16ShipCatch",
-    "apTrumpAcc1221",
-    "attAstsJv1221",
-    "bastropStarmind1222",
-    "yfGrok48",
-    "fedRegD2d1221",
-    "upiMexico1221",
-    "apMacro1221",
-    "xSpaceXB23Catch",
-    "xSpaceXV3Deploy",
-    "xSpaceXChileGo",
-    "xMusk100Tb",
-    "xMuskFullReuse",
-    "xGrok18News",
-    "xAstsJvNews",
-    "xSawyerV5"
+    "saHist1222",
+    "aqIv1222",
+    "nseF16Catch",
+    "sciamF16Catch",
+    "dcdBlue10b",
+    "foolMkt1222",
+    "saTsla1222",
+    "xSpaceXCatch",
+    "xSpaceXFullReuse",
+    "xMuskCatch",
+    "xMusk24Yrs",
+    "xBergerCatch",
+    "xSawyerDouble",
+    "xSawyerCybercab",
+    "xSpaceXAzAg",
+    "xDoubleCatchNews"
   ],
   "catalysts": [
-    {
-      "at": "2026-12-22T19:45:00.000Z",
-      "label": "22 Dec",
-      "title": "Starship Flight 16 Ship 43 tower catch (~20:45 CET): first full orbital double-catch attempt (Booster 23 caught & 24 V3s deployed)",
-      "meta": "Space.com, X (@SpaceX)"
-    },
     {
       "at": "2026-12-23T18:00:00.000Z",
       "label": "Week of 21 Dec",
@@ -3973,18 +4080,18 @@
     {
       "key": "launch",
       "name": "Cheapest launch system",
-      "conf": 85,
+      "conf": 90,
       "status": "Holding",
       "tone": "success",
       "for": [
         "90% of global mass to orbit in Q3 2026.",
-        "Falcon booster reuse is routine; Starship V3 reached orbit with 26 Starlink V3 satellites.",
-        "Nearest rival Blue Origin is grounded until January 2027; ULA's Vulcan failed again on Nov 15.",
-        "Flight 15 (Nov 14): first-ever tower catch of an orbital Starship upper stage."
+        "Flight 16 (Dec 21–22): first-ever full orbital double-catch — both V3 Super Heavy Booster 23 and Ship 43 caught at Starbase Pad 2 after deploying 24 Starlink V3s.",
+        "Falcon booster reuse is routine; Flight 15 (Nov 14) proved the first orbital Starship upper-stage catch.",
+        "Nearest rival Blue Origin is grounded until January 2027 (though freshly armed with $10B+ Series A); ULA's Vulcan failed again on Nov 15."
       ],
       "against": [
-        "Starship is not yet fully reusable: the Flight 15 booster cut its boostback short and was lost offshore; root cause under investigation.",
-        "No official cost per kg; Flight 14 had engine-loss issues."
+        "Rapid turnaround, ship reflight cadence, and orbital propellant transfer still to be proven at scale.",
+        "No official Starship cost per kg yet."
       ]
     },
     {
@@ -7206,6 +7313,14 @@
         {
           "label": "Dec 18",
           "value": 2.09
+        },
+        {
+          "label": "Dec 21",
+          "value": 2.06
+        },
+        {
+          "label": "Dec 22",
+          "value": 2.04
         }
       ],
       "annotations": [
