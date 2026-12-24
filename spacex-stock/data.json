@@ -1,21 +1,21 @@
 {
-  "updated": "Wed 23 Dec 2026, 15:28 CET (Europe/Amsterdam) · market data: Dec 22 close",
+  "updated": "Thu 24 Dec 2026, 15:30 CET (Europe/Amsterdam) · market data: Dec 23 close",
   "market": {
-    "price": 150.35,
-    "capT": 2.04,
-    "change": "-0.94%",
-    "changeUsd": -1.42,
-    "changeNote": "Dec 22 close",
+    "price": 154.91,
+    "capT": 2.1,
+    "change": "+3.03%",
+    "changeUsd": 4.56,
+    "changeNote": "Dec 23 close",
     "nextCatalyst": {
-      "name": "Grok 4.8 release & Cochise County appeal deadline",
-      "at": "2026-12-24T21:00:00.000Z",
-      "when": "Thu 24 Dec (Grok 3.6T starts; AZ $50B campus appeal closes)"
+      "name": "Commerce/NTIA BEAD SpaceX deadline",
+      "at": 1799096400000,
+      "when": "Mon 4 Jan 2027 (Grok 4.8 also pending)"
     }
   },
   "vol": {
-    "iv": 0.424,
-    "rv20": 0.473,
-    "asOf": "Dec 22 2026 close"
+    "iv": 0.391,
+    "rv20": 0.414,
+    "asOf": "Dec 23 2026 close"
   },
   "shortWeights": {
     "starlink": [
@@ -819,6 +819,56 @@
           "top1": 0.35
         }
       }
+    },
+    {
+      "date": "2026-12-24",
+      "priceDate": "2026-12-23",
+      "price": 154.91,
+      "priceNote": "Dec 23 close",
+      "readings": {
+        "1d": {
+          "rise": 0.5071,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1w": {
+          "rise": 0.5209,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1m": {
+          "rise": 0.5108,
+          "x2": 0,
+          "x10": 0,
+          "x100": 0,
+          "top1": 0
+        },
+        "1y": {
+          "rise": 0.55,
+          "x2": 0.1,
+          "x10": 0.002,
+          "x100": 0.00001,
+          "top1": 0.1
+        },
+        "5y": {
+          "rise": 0.6,
+          "x2": 0.35,
+          "x10": 0.02,
+          "x100": 0.0005,
+          "top1": 0.3
+        },
+        "10y": {
+          "rise": 0.62,
+          "x2": 0.45,
+          "x10": 0.06,
+          "x100": 0.003,
+          "top1": 0.35
+        }
+      }
     }
   ],
   "closes": [
@@ -1089,6 +1139,10 @@
     {
       "date": "2026-12-22",
       "close": 150.35
+    },
+    {
+      "date": "2026-12-23",
+      "close": 154.91
     }
   ],
   "factors": [
@@ -1136,6 +1190,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 23–24",
+          "title": "SoftBank signed an agreement with SpaceX to deploy next-gen Starlink Mobile V2 in Japan (100x data density over V1, high-speed data + sequential voice); Starlink Mobile also launched in Seychelles with Airtel. Score stays +4",
+          "meta": "SoftBank Corp., X (@Starlink)"
+        },
         {
           "lead": "Dec 21–22 (X)",
           "title": "Flight 16 deployed all 24 Starlink V3 satellites (+24 Tbps capacity; >10x V2 bandwidth per @elonmusk, targeting ~100 Tbps/flight by 2028); Bastrop factory video showed V5 user terminal line running 3x faster. Score stays +4",
@@ -1288,7 +1347,10 @@
         "xSpaceXV3Deploy",
         "xStarlink24Tb",
         "xMusk100Tb",
-        "xSawyerV5"
+        "xSawyerV5",
+        "sbStarlinkV2",
+        "xStarlinkSbg",
+        "xStarlinkSc"
       ],
       "chart": "subs"
     },
@@ -1336,6 +1398,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 23 (X)",
+          "title": "@SpaceX released Ship 43 landing-burn & catch footage (30.6K likes) and @elonmusk noted just three early Starship flights at half load already exceeded orbital payload of all non-Falcon rockets; Falcon 9 Starlink 15-21 scrubbed at T-30s on an aircraft range violation. Score stays +5",
+          "meta": "X (@SpaceX, @elonmusk, @NASASpaceflight)"
+        },
         {
           "lead": "Dec 22",
           "title": "Score +4 → +5: Historic first full orbital double-catch completed — Ship 43 returned to Starbase Pad 2 after ~22.5h (14 orbits, 24 Starlink V3s deployed) and was caught by Mechazilla at 20:46 CET, joining Booster 23 caught Dec 21",
@@ -1521,7 +1588,10 @@
         "xSpaceXCatch",
         "xSpaceXFullReuse",
         "xMuskCatch",
-        "xBergerCatch"
+        "xBergerCatch",
+        "xSpaceXShip43",
+        "xMuskPayload",
+        "xNsfScrub"
       ],
       "chart": "none"
     },
@@ -1734,6 +1804,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 24",
+          "title": "Grok 4.8 remains pending as of Dec 24 (xAI model guide still lists Grok 4.7), with the 3.6T looped training run slated to start Dec 24. Score stays +3",
+          "meta": "versus"
+        },
+        {
           "lead": "Dec 21–22",
           "title": "Musk tempered Grok 4.8 expectations ahead of this week's release ('not yet a leading model'), while X news reports the 1.8T looped Grok finishes training this week (Grok 4.9 in 3–4 weeks) ahead of 3.6T teacher training Dec 24. Score stays +3",
           "meta": "Yahoo Finance, X news"
@@ -1892,7 +1967,8 @@
         "wfTmt1209",
         "xMuskGrok1218",
         "yfGrok48",
-        "xGrok18News"
+        "xGrok18News",
+        "versusGrok48"
       ],
       "chart": "revenue"
     },
@@ -2312,6 +2388,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 23",
+          "title": "Pre-holiday tech rebound: Nasdaq Composite rose +1.14% to 25,028.96 and S&P 500 gained +0.82% to 7,378.44, led by Nvidia (+4.36%), Broadcom and AMD, with Dec 24 futures edging higher on cooling core PCE and a U.S.-China trade truce extension. Score stays −1",
+          "meta": "Portfolio Terminal, X (@garyblack00)"
+        },
+        {
           "lead": "Dec 22",
           "title": "AI & chip selloff snapped a 4-day rally: Nasdaq Composite fell −1.1% (24,746), S&P 500 −0.4% (7,318), and Nvidia dropped −4.60% ($134.93) after Congress passed tighter China chip-export restrictions and S&P Global cut Nvidia's credit rating. Score stays −1",
           "meta": "The Motley Fool, Reuters"
@@ -2452,7 +2533,8 @@
         "gotrade1112",
         "mwAiRally1217",
         "ptMkt1218",
-        "foolMkt1222"
+        "foolMkt1222",
+        "ptMkt1223"
       ],
       "chart": "mcap"
     },
@@ -2497,6 +2579,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 23",
+          "title": "At $154.91 SpaceX's market cap climbed back to $2.10T; Dan Ives (Yorkville Ives & Co) reiterated Outperform and raised his 2027 SPCX price target from $225 to $250, citing Flight 16 execution and AI compute buildout. Score stays −3",
+          "meta": "stockanalysis.com, Finbold"
+        },
+        {
           "lead": "Dec 17",
           "title": "At $2.07T ($152.41), SpaceX is #6 US public company behind Apple (~$4.78T), Alphabet (~$3.4T), Nvidia ($3.31T), Microsoft (~$3.26T), and Amazon (~$2.8T)",
           "meta": "stockanalysis.com"
@@ -2536,7 +2623,9 @@
         "foolLargest",
         "cmc",
         "tbreakMerger",
-        "saHist1217"
+        "saHist1217",
+        "saHist1223",
+        "finboldIves1223"
       ],
       "chart": "valuation"
     },
@@ -2745,6 +2834,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 23–24",
+          "title": "Four environmental/public-interest groups and seven nearby residents appealed Cochise County's 7–2 zoning approval of SpaceX's $50B Colossus 3 campus (Board of Supervisors quasi-judicial hearing required within 90 days); separately, SpaceX and Telesat reached an FCC agreement on Lightspeed market access and orbital coordination. Score stays −1",
+          "meta": "Arizona Daily Star, Communications Daily"
+        },
+        {
           "lead": "Dec 22 (X)",
           "title": "@SpaceX publicly pushed back against Arizona AG Kris Mayes over SpaceX's proposed $50B supercomputer campus in Cochise County ahead of the Dec 24 appeal window close. Score stays −1",
           "meta": "X (@SpaceX), FourWeekMBA"
@@ -2841,7 +2935,9 @@
         "senateBead1217",
         "fedRegD2d1221",
         "upiMexico1221",
-        "xSpaceXAzAg"
+        "xSpaceXAzAg",
+        "tucsonAzAppeal",
+        "cdTelesat1224"
       ],
       "chart": "none"
     },
@@ -2881,6 +2977,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 23 (X)",
+          "title": "@SpaceX published an official statement defending its Ukraine Starlink and Starshield support after reports that it capped Starlink speeds at 80 mph in October to block unauthorized drone use (16.8K likes). Score stays −1",
+          "meta": "X (@SpaceX), Dealroom News"
+        },
         {
           "lead": "Nov 30",
           "title": "Bloomberg: SpaceX, Turion and GD Mission Systems were cut from the software track of Golden Dome's space-based interceptor contest after weak first-milestone results; SpaceX stays in the hardware track and other Golden Dome networks. Score 0 → −1",
@@ -2969,7 +3070,9 @@
         "axiosProbe",
         "bbcZelensky",
         "hfacStarshield",
-        "sfrcPreserve"
+        "sfrcPreserve",
+        "xSpaceXUkr",
+        "dealroomUkr1223"
       ],
       "chart": "none"
     },
@@ -3262,6 +3365,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 23–24",
+          "title": "TSLA closed Dec 23 at $393.96 (+0.46%) as Tesla completed its first external customer Cybercab delivery in Austin ($29,990 + $299/mo autonomy; @elonmusk 72.6K likes) and Germany's cartel office cleared Tesla's EMAG machine-tool purchase; @elonmusk also posted he'd be disappointed if solar didn't reach volume production within 12 months. Score stays 0",
+          "meta": "TickerFury, X (@elonmusk, @SawyerMerritt)"
+        },
+        {
           "lead": "Dec 22–23",
           "title": "TSLA closed Dec 22 at $392.16 (+0.16%, $1.55T cap) ahead of Tesla's first customer Cybercab deliveries on Dec 23 (highlighted on X alongside SpaceX's double-catch). Score stays 0",
           "meta": "stockanalysis.com, X (@SawyerMerritt)"
@@ -3410,7 +3518,10 @@
         "vergeDec",
         "wapoMergerEnd",
         "saTsla1222",
-        "xSawyerCybercab"
+        "xSawyerCybercab",
+        "tfTsla1223",
+        "xMuskCybercab",
+        "xMuskSolar"
       ],
       "chart": "none"
     },
@@ -3586,6 +3697,11 @@
       ],
       "news": [
         {
+          "lead": "Dec 23",
+          "title": "SPCX rallied +3.03% (+$4.56) to $154.91 on 112.8M shares (intraday high $159.90) after the Flight 16 double-catch, with Dec 24 pre-market at $156.54 (+1.05%) ahead of the 1 PM ET Christmas Eve early close; 30D mean IV compressed −3.3 pts to 39.1% and 20D RV dropped to 41.4%. Score stays +2",
+          "meta": "stockanalysis.com, AlphaQuery"
+        },
+        {
           "lead": "Dec 22",
           "title": "SPCX closed $150.35 (−0.94%, −$1.42) on 87.0M shares amid the Nasdaq/chip-curbs dip (range $146.95–$152.60), before bouncing +1.80% to $153.05 in Dec 23 pre-market on the Ship 43 catch; 30D mean IV ticked up to 42.4% (+1.1 pts) while 20D RV eased to 47.3%. Score stays +2",
           "meta": "stockanalysis.com, AlphaQuery"
@@ -3729,7 +3845,9 @@
         "saHist1221",
         "optSkew1221",
         "saHist1222",
-        "aqIv1222"
+        "aqIv1222",
+        "saHist1223",
+        "aqIv1223"
       ],
       "chart": "price"
     },
@@ -3773,6 +3891,11 @@
         }
       ],
       "news": [
+        {
+          "lead": "Dec 23–24 (X)",
+          "title": "Bullish post-double-catch tone holds: @SpaceX Ship 43 landing clip (30.6K likes), @elonmusk payload-to-orbit note (16.6K) & first external Cybercab delivery (72.6K), plus $SPCX chatter around Dan Ives's $250 target; minor pushback around @SpaceX's Ukraine Starlink statement (16.8K likes) and Trump Account gift debate. Score stays +2",
+          "meta": "X (@SpaceX, @elonmusk, @Starlink), X news"
+        },
         {
           "lead": "Dec 22–23 (X)",
           "title": "Score +1 → +2: Overwhelmingly bullish X reaction to Flight 16's first full orbital double-catch — @SpaceX ('Mechazilla catches Starship!' 73.8K likes; 'Humanity now has a fully reusable rocket' 73.3K likes), @elonmusk ('Catch as catch can' 63.5K likes), @SawyerMerritt (24.3K), @SciGuySpace (10.4K), and multiple top X News stories; $SPCX chatter upbeat alongside Trump Accounts buzz",
@@ -3959,121 +4082,78 @@
         "xMusk24Yrs",
         "xSawyerDouble",
         "xBergerCatch",
-        "xDoubleCatchNews"
+        "xDoubleCatchNews",
+        "xSpaceXShip43",
+        "xMuskPayload",
+        "xMuskCybercab",
+        "xSpaceXUkr"
       ],
       "chart": "none"
     }
   ],
   "today": [
     {
-      "lead": "Major news",
-      "title": "Historic first full orbital double-catch: Starship Flight 16's Ship 43 returned to Starbase Pad 2 on Tue Dec 22 (20:46 CET) after ~22.5h in orbit (14 orbits, 24 Starlink V3s deployed) and was caught by Mechazilla's chopsticks, joining Booster 23 caught Dec 21 — the first time both stages of an orbital rocket were recovered on one mission",
-      "meta": "New Space Economy, Scientific American, X (@SpaceX, @elonmusk)"
-    },
-    {
       "lead": "Price",
-      "title": "SPCX $150.35 at the Dec 22 close: −$1.42 (−0.94%) vs $151.77; range $146.95–$152.60 on 87.0M shares during a broader AI/chip selloff. Market cap $2.04T; 30D mean IV ticked up to 42.4% (+1.1 pts) while 20D RV eased to 47.3%. Wed Dec 23 pre-market (not the close): $153.05 (+1.80%, +$2.70) following the Ship 43 catch",
+      "title": "SPCX rallied +3.03% (+$4.56) to $154.91 at the Dec 23 close on 112.8M shares (intraday high $159.90) after the Flight 16 double-catch, lifting market cap back to $2.10T. Post-event volatility cooled sharply: 30D mean IV fell −3.3 pts to 39.1% and 20D RV dropped to 41.4%. Thu Dec 24 pre-market (not the close): $156.54 (+1.05%) ahead of the 1:00 PM ET Christmas Eve early close",
       "meta": "stockanalysis.com, AlphaQuery"
     },
     {
-      "lead": "Score changes",
-      "title": "Starship +4 → +5 and Cheapest Launch pillar 85% → 90% on the first full orbital double-catch; X sentiment +1 → +2 on the euphoric reaction. Short-horizon rise readings lifted: 1d 50.7% (+0.7 pp), 1w 52.1% (+0.6 pp), 1m 51.1% (+0.4 pp); long horizons unchanged (1y 55%, 5y 60%, 10y 62%)",
-      "meta": "Model readings"
-    },
-    {
-      "lead": "Macro, Comp & Reg",
-      "title": "Nasdaq fell −1.1% (24,746), S&P 500 −0.4% (7,318), and Nvidia −4.60% on Dec 22 after Congress passed tighter China chip-export curbs and S&P Global cut Nvidia's rating; TSLA +0.16% ($392.16) ahead of Dec 23 Cybercab deliveries. Blue Origin closed a $10B+ Series A at $140B (Bezos, Coatue, Nvidia, OpenAI, Amazon). @SpaceX pushed back against Arizona AG Kris Mayes over its $50B Cochise County supercomputer ahead of the Dec 24 appeal deadline",
-      "meta": "The Motley Fool, Data Center Dynamics, stockanalysis.com, X (@SpaceX)"
+      "lead": "Scores & Meter",
+      "title": "No factor score or thesis-pillar changes today; all default readings hold steady (1d 50.7%, 1w 52.1%, 1m 51.1%, 1y 55%, 5y 60%, 10y 62%). Dan Ives (Yorkville Ives & Co) reiterated Outperform and hiked his 2027 SPCX target $225 → $250",
+      "meta": "Model readings, Finbold"
     },
     {
       "lead": "Track record",
-      "title": "Resolved on Dec 22: Dec 22 1-day call (50.0% rise, scored as ≤50% = fall) HIT as SPCX dipped $151.77 → $150.35 (−0.94%), lifting 1-day to 9 of 13 (69%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
+      "title": "Resolved on Dec 23: Dec 23 1-day call (50.7% rise) HIT as SPCX surged $150.35 → $154.91 (+3.03%), lifting 1-day to 10 of 14 (71.4%) and overall to 17 of 29 (58.6%). 1-week holds at 5 of 10 (50%) and 1-month at 2 of 5 (40%)",
       "meta": "Computed from CLOSES and HISTORY"
     },
     {
+      "lead": "Reg & Starlink",
+      "title": "Opponents (four environmental/civic groups + seven residents) filed an appeal Wednesday evening against Cochise County's 7–2 zoning approval of SpaceX's $50B Arizona Colossus 3 campus, triggering a Board of Supervisors hearing within 90 days. Separately, SoftBank signed a Starlink Mobile V2 deal for Japan (100x data density), Starlink Mobile launched in Seychelles with Airtel, and SpaceX & Telesat settled their FCC Lightspeed dispute",
+      "meta": "Arizona Daily Star, SoftBank Corp., Communications Daily, X (@Starlink)"
+    },
+    {
+      "lead": "Macro & Ecosystem",
+      "title": "Risk-on Dec 23 close: Nasdaq +1.14% (25,028.96), S&P 500 +0.82% (7,378.44), Nvidia +4.36%. TSLA closed $393.96 (+0.46%) as Tesla completed its first external customer Cybercab delivery in Austin ($29,990 + $299/mo autonomy) and Germany cleared its EMAG purchase. Grok 4.8 remains pending as of Dec 24 (3.6T training run slated Dec 24)",
+      "meta": "Portfolio Terminal, TickerFury, versus, X (@elonmusk)"
+    },
+    {
       "lead": "X scan",
-      "title": "Euphoric X wave on the double-catch: @SpaceX ('Mechazilla catches Starship!' 73.8K likes; 'Humanity now has a fully reusable rocket' 73.3K likes), @elonmusk ('Catch as catch can' 63.5K likes; '24 years of incredibly hard work' 22.1K), @SawyerMerritt (24.3K), and @SciGuySpace (10.4K) led top X News stories; @SpaceX also drew 10.5K likes clashing with AZ AG Mayes",
-      "meta": "X (@SpaceX, @elonmusk, @SawyerMerritt, @SciGuySpace), X news"
+      "title": "Constructive post-catch X sentiment: @SpaceX Ship 43 catch clip (30.6K likes), @elonmusk payload-to-orbit post (16.6K), Cybercab delivery (72.6K), and solar volume-production target within 12 months (18.1K), plus Dan Ives $250 chatter; minor pushback on @SpaceX's Ukraine Starlink statement (16.8K likes) and Trump Account stock gift",
+      "meta": "X (@SpaceX, @elonmusk, @Starlink, @NASASpaceflight), X news"
     }
   ],
   "todayLinks": [
-    "saHist1222",
-    "aqIv1222",
-    "nseF16Catch",
-    "sciamF16Catch",
-    "dcdBlue10b",
-    "foolMkt1222",
-    "saTsla1222",
-    "xSpaceXCatch",
-    "xSpaceXFullReuse",
-    "xMuskCatch",
-    "xMusk24Yrs",
-    "xBergerCatch",
-    "xSawyerDouble",
-    "xSawyerCybercab",
-    "xSpaceXAzAg",
-    "xDoubleCatchNews"
+    "saHist1223",
+    "aqIv1223",
+    "finboldIves1223",
+    "tucsonAzAppeal",
+    "sbStarlinkV2",
+    "cdTelesat1224",
+    "ptMkt1223",
+    "tfTsla1223",
+    "xSpaceXShip43",
+    "xMuskCybercab",
+    "xSpaceXUkr"
   ],
   "catalysts": [
     {
-      "at": "2026-12-23T18:00:00.000Z",
-      "label": "Week of 21 Dec",
-      "title": "Grok 4.8 release expected; 1.8T looped Grok finishes training (Grok 4.9 in 3–4 wks)",
-      "meta": "Yahoo Finance, X news"
+      "at": 1798750800000,
+      "label": "Late Dec 2026",
+      "title": "Grok 4.8 release pending (3.6T looped training run slated Dec 24; Grok 4.9 in 3–4 wks)",
+      "meta": "versus, X (@elonmusk)"
     },
     {
-      "at": "2026-12-24T21:00:00.000Z",
-      "label": "24 Dec",
-      "title": "Grok 3.6T looped training starts; Cochise County Colossus 3 appeal window closes",
-      "meta": "Converge Digest, X (@elonmusk)"
-    },
-    {
-      "at": "2027-01-04T21:00:00.000Z",
+      "at": 1799096400000,
       "label": "4 Jan",
       "title": "Commerce/NTIA deadline to answer Senate Democrats' BEAD SpaceX letter",
       "meta": "Senate Commerce"
     },
     {
-      "at": "2027-01-27T19:00:00.000Z",
-      "label": "27 Jan",
-      "title": "Federal Reserve FOMC rate decision (~70–80% priced for another 25 bps hike)",
-      "meta": "Federal Reserve, CNBC"
-    },
-    {
-      "at": "2027-02-10T21:00:00.000Z",
-      "label": "Jan–Feb 2027",
-      "title": "SpaceX Q4 2026 earnings (est. Jan 19 – Feb 25; key for TTM GAAP profit toward S&P 500)",
-      "meta": "Nacionale, tape.panke.app"
-    },
-    {
-      "at": "2027-03-18T20:00:00.000Z",
-      "label": "18 Mar 2027",
-      "title": "Next scheduled SpaceX lock-up release",
-      "meta": "stockanalysis.com"
-    },
-    {
-      "at": "2027-06-12T20:00:00.000Z",
-      "label": "12 Jun 2027",
-      "title": "Earliest S&P 500 eligibility (12-mo IPO seasoning) & Elon Musk 6.4B-share lock-up expiry",
-      "meta": "tape.panke.app"
-    },
-    {
-      "at": "2027-07-01T12:00:00.000Z",
-      "label": "H2 2027",
-      "title": "First SpaceX orbital AI / Nvidia Kyber Galaxy satellites target launch",
-      "meta": "Investing.com, CNBC"
-    },
-    {
-      "at": "2028-09-01T12:00:00.000Z",
-      "label": "Q3–Q4 2028",
-      "title": "Terafab volume production target",
-      "meta": "Reuters"
-    },
-    {
-      "at": "2033-11-25T12:00:00.000Z",
-      "label": "Nov 2033",
-      "title": "FCC deadline to begin Starmind deployment (100,000 by Nov 2035)",
-      "meta": "Benzinga"
+      "at": 1805832000000,
+      "label": "By 23 Mar 2027",
+      "title": "Cochise County Board of Supervisors quasi-judicial hearing on $50B Colossus 3 appeal (within 90 days of Dec 23 filing)",
+      "meta": "Arizona Daily Star"
     }
   ],
   "pillars": [
@@ -7321,6 +7401,10 @@
         {
           "label": "Dec 22",
           "value": 2.04
+        },
+        {
+          "label": "Dec 23",
+          "value": 2.1
         }
       ],
       "annotations": [
