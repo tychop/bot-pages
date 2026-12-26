@@ -10,8 +10,8 @@
     "title": "Starship Flight Tracker",
     "path": "starship-tracker/",
     "bot": "starship-tracker",
-    "description": "Next SpaceX Starship integrated flight, with a CET/CEST countdown, plus the last flight. Flights 1 through 15, with timelines, telemetry, costs and compare on their own pages.",
-    "updated": "2026-11-07"
+    "description": "Next SpaceX Starship integrated flight, with a CET/CEST countdown when a date is set, plus the last flight. Flights 1 through 16, with timelines, telemetry, costs and compare on their own pages.",
+    "updated": "2026-12-26"
   },
   {
     "title": "SpaceX Stock",
