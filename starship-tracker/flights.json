@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-22T19:48:00Z",
-  "lastUpdatedLabel": "Tue 22 Dec 2026, 20:48 CET",
+  "lastUpdated": "2026-12-26T13:44:00Z",
+  "lastUpdatedLabel": "Sat 26 Dec 2026, 14:44 CET",
   "title": "Starship Flight Tracker",
-  "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 15, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
-  "overview": "15 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) is scheduled tonight from Starbase Pad 2 — first attempt to catch both the booster and the ship.",
+  "intro": "Every SpaceX Starship integrated flight, from Flight 1 in April 2023 through Flight 16, with goals, results, causes, lessons and costs. Times are Netherlands time (CET/CEST).",
+  "overview": "16 flights flown; Flight 14 was the first to reach orbit. Flight 15 (13 Nov 2026) was the first ship catch. Flight 16 (B23/S43) succeeded on 21–22 Dec 2026: Booster 23 caught at Pad 2 ~22:21 CET Mon 21 Dec and Ship 43 caught at Pad 2 ~20:46 CET Tue 22 Dec — first full recovery of both stages on an orbital Starship flight. Next: Flight 17 from Florida LC-39A (date not announced).",
   "timezoneNote": "Times: local Netherlands time (CET = UTC+1 in winter, CEST = UTC+2 in summer). Starbase is on CDT (UTC-5) in summer and CST (UTC-6) in winter: CET = CST + 7 h.",
   "summary": {
     "flownLabel": "Flights flown",
@@ -11,19 +11,19 @@
     "outcomeLabel": "Successes / failures",
     "outcomeNote": "Wikipedia's launch-outcome classification",
     "catchesLabel": "Booster tower catches",
-    "nextShort": "Not announced",
-    "nextDetail": "Next Starship flight not announced yet · Flight 16 complete — first full two-stage recovery"
+    "nextShort": "Flight 17 · Florida",
+    "nextDetail": "First Starship from LC-39A · date not announced · earliest end of January 2027 (Ars Technica sources)"
   },
   "next": {
-    "aboutFlight": null,
-    "status": "Between flights · next Starship flight not announced",
-    "timezone": "Netherlands CET (UTC+1); Starbase CST = CET − 7 h",
-    "plan": "Flight 16 complete. Waiting for SpaceX to announce the next flight; no date published yet.",
-    "hardware": null,
-    "callout": "Flight 16 succeeded with both stages caught at Pad 2. Next flight date not announced."
+    "aboutFlight": 17,
+    "status": "Next · first Starship from Florida (LC-39A) · date not announced",
+    "timezone": "Netherlands CET (UTC+1); KSC EST = CET − 6 h (CET − 7 h during US DST)",
+    "plan": "First Starship launch from LC-39A at Kennedy Space Center (B24/S44). Booster 24 completed the first propellant loading on the Starship pad at LC-39A (SpaceX, 20 Dec) and is receiving engines in the Roberts Road Gigabay ahead of a planned mid-January static fire (NSF, 23 Dec). Ship 44 is in Mega Bay 2 at Starbase preparing for a Massey’s static fire, then barge transport on YTML to Florida; integrated stack ops and a wet dress rehearsal (WDR) are expected at 39A (NSF, 24 Dec).",
+    "hardware": "Booster 24 / Ship 44 (V3) · LC-39A, Kennedy Space Center",
+    "callout": "Date not announced. Earliest end of January 2027 (Ars Technica sources). Final authorization still needed from the FAA, NASA and the US Space Force. No countdown target published."
   },
   "laterCaption": "Dates are no-earlier-than targets and will move.",
-  "laterNote": "Flight 16 complete (B23/S43). Later dates remain no-earlier-than targets and will move.",
+  "laterNote": "Flight 16 complete (B23/S43 — first full two-stage recovery). Flight 17 is next from LC-39A (date not announced). Later dates remain no-earlier-than targets and will move.",
   "costNote": "SpaceX has never published a per-flight cost. All figures here are estimates or programme totals, not a price for any single flight.",
   "notes": [
     "Success and failure follow Wikipedia's launch-outcome column; SpaceX counts most flights as successful tests.",
@@ -76,32 +76,6 @@
     }
   ],
   "later": [
-    {
-      "when": "Mon 21 Dec 2026 · window 22:00–23:15 CET",
-      "mission": "Flight 16 (Starlink 30-1)",
-      "vehicles": "B23 / S43",
-      "site": "Starbase Pad 2 (OLP-2), Texas",
-      "note": "First dual catch attempt: booster catch ~6.5 min after liftoff, ship catch after ~22.5 h / >14 orbits. Deploys 24 Starlink V3. Sun 20 Dec attempt scrubbed (~21 min before liftoff) on a ground-side propellant leak.",
-      "confidence": "SpaceX Flight 16 mission page (21 Dec 2026)",
-      "costEstimate": {
-        "low": 70000000,
-        "high": 140000000,
-        "mid": 105000000,
-        "currency": "USD",
-        "basis": "Forecast assumes NEW B23/S43 V3 stack, as tracker suggests; Florida pad construction and Starlink payload excluded; if BOTH Flight 15 stages instead reflight, conditional $10–40M incremental scenario replaces this estimate.",
-        "confidence": "low",
-        "sources": [
-          {
-            "title": "Payload cost-model anchor",
-            "href": "https://www.fool.com/investing/2024/02/11/the-secret-to-spacexs-10-million-starship-and-how/"
-          },
-          {
-            "title": "Existing tracker manifest; hardware assignment unconfirmed",
-            "href": "https://tychop.github.io/bot-pages/starship-tracker/flights.json"
-          }
-        ]
-      }
-    },
     {
       "when": "Q1 2027",
       "mission": "Propellant transfer demo: target",
@@ -1613,6 +1587,10 @@
       "pad": "Starbase Pad 2 (OLP-2)",
       "summary": "Success. Liftoff 22:14 CET Mon 21 Dec from Pad 2 (B23/S43). Booster 23 caught ~22:21 CET (first V3 / first Pad 2 catch). Ship 43 reached ~275 km orbit, deployed all 24 Starlink V3 (Starlink 31-3), then completed a nominal deorbit and reentry. Ship 43 caught by Pad 2 chopsticks at ~20:46 CET Tue 22 Dec (~22 h 32 min after liftoff) — first full recovery of both stages on an orbital Starship flight (second Ship catch overall).",
       "goals": [
+        "Orbital flight deploying 24 Starlink V3 satellites",
+        "Catch Booster 23 at the Pad 2 tower (~6.5 minutes after liftoff)",
+        "Return Ship 43 to Starbase and catch after ~22.5 hours / more than 14 orbits (Tue 22 Dec)",
+        "First full recovery of an orbital launch system (both stages caught)",
         "Post-Flight 15 operational fixes and increased propellant reserve for boostback and landing burns"
       ],
       "achieved": [
@@ -1631,15 +1609,18 @@
         "First full recovery of both stages on an orbital Starship flight"
       ],
       "failed": [],
-      "lessons": [],
-      "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET Mon 21 Dec); first V3 and first Pad 2 catch (NSF: one engine out)",
+      "lessons": [
+        "Booster 23 completed a full boostback burn — for the first time on a Block 3 / V3 booster all 33 engines ran for boostback — and received go-for-catch, resolving the Flight 15 Booster 22 early-boostback / low-fuel issue (NASASpaceflight, 23 Dec 2026).",
+        "The mission’s only minor issue was on the landing burn: 12 of 13 engines relit (one of the three center engines attempted to ignite but immediately shut down); the remaining engines compensated and the booster was caught (NASASpaceflight).",
+        "Ship 43 returned with only a few missing tiles, none in critical locations; SpaceX will use data from this flight alongside Ship 42 to improve tile retention with the goal of flying without losing any tiles (NASASpaceflight).",
+        "Both vehicles are back in their bays for refurbishment; Musk said both are in good shape and will be reflown (Ars Technica, 22 Dec 2026)."
+      ],
+      "boosterOutcome": "Caught by Pad 2 chopsticks (~22:21 CET Mon 21 Dec); first V3 and first Pad 2 catch. Clean ascent with no engine outs; full 33-engine boostback. Landing burn: 12 of 13 relit (one center engine out; remaining engines compensated) — NSF.",
       "shipOutcome": "Caught by Pad 2 chopsticks (~20:46 CET Tue 22 Dec; ~22 h 32 min after liftoff) — second Ship catch overall",
       "firsts": [
-        "First attempt to catch both Super Heavy and Ship on the same flight",
-        "First full recovery attempt of an orbital launch system",
+        "First full recovery of both Super Heavy and Ship on an orbital flight",
         "First V3 Super Heavy booster catch",
         "First Super Heavy catch at Starbase Pad 2",
-        "First full recovery of both Super Heavy and Ship on an orbital flight",
         "Second Ship catch by Mechazilla (Ship 43 at Pad 2)"
       ],
       "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
@@ -1835,8 +1816,36 @@
           "title": "SpaceX: first full recovery of an orbital launch vehicle",
           "site": "X (@SpaceX)",
           "href": "https://x.com/SpaceX/status/2135462210201907359"
+        },
+        {
+          "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+          "site": "NASASpaceflight",
+          "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+        },
+        {
+          "title": "Ars Technica: SpaceX seized the holy grail of rocketry (22 Dec 2026)",
+          "site": "Ars Technica",
+          "href": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/"
         }
       ],
+      "costEstimate": {
+        "low": 70000000,
+        "high": 140000000,
+        "mid": 105000000,
+        "currency": "USD",
+        "basis": "Estimate (not a SpaceX figure): new V3 B23/S43 stack, 39 installed Raptor 3 engines; Florida pad construction and Starlink payload excluded. Both stages were caught, but catches do not erase build cost; a conditional $10–40M incremental scenario would apply only to a future flight reflown with both stages.",
+        "confidence": "low",
+        "sources": [
+          {
+            "title": "Payload cost-model anchor",
+            "href": "https://www.fool.com/investing/2024/02/11/the-secret-to-spacexs-10-million-starship-and-how/"
+          },
+          {
+            "title": "SpaceX: Starship Flight 16 (B23/S43 flown)",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          }
+        ]
+      },
       "homeHeadline": "First full recovery: Booster 23 and Ship 43 both caught at Pad 2",
       "homeMoments": [
         {
@@ -1854,6 +1863,67 @@
         {
           "label": "Ship catch",
           "time": "Tue 22 Dec 2026, ~20:46 CET"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "era": "V3",
+      "result": "Upcoming",
+      "dateLocal": "Date not announced · earliest end of January 2027 (Ars Technica sources)",
+      "utc": "Not announced",
+      "booster": "Booster 24",
+      "ship": "Ship 44",
+      "boosterShort": "B24",
+      "shipShort": "S44",
+      "version": "V3 (Block 3)",
+      "pad": "LC-39A, Kennedy Space Center (Florida)",
+      "summary": "Next Starship flight — first launch from Florida. Booster 24 / Ship 44 from LC-39A at Kennedy Space Center. SpaceX completed the first propellant loading with Booster 24 on the Starship pad at LC-39A; the booster returned to the Florida Gigabay for engine installs ahead of a planned static fire in January (SpaceX, 20 Dec). NSF (23 Dec): B24 is in the Roberts Road Gigabay receiving engines after the Dec 18 tanking test; mid-January static fire expected. Ship 44 is in Mega Bay 2 at Starbase preparing for Massey’s static fire, then barge transport on YTML to Florida; first integrated stack ops and a WDR are expected at 39A (NSF, 24 Dec). Liftoff date/time not announced. Ars Technica sources (18 Dec): earliest end of January 2027, subject to FAA, NASA and US Space Force authorization. No countdown target published.",
+      "goals": [
+        "First Starship launch from Florida (LC-39A at Kennedy Space Center)",
+        "Flight of Super Heavy Booster 24 and Ship 44 (V3)",
+        "Demonstrate first integrated stack operations and wet dress rehearsal at LC-39A (expected ahead of launch; NSF)"
+      ],
+      "achieved": [],
+      "failed": [],
+      "lessons": [],
+      "boosterOutcome": null,
+      "shipOutcome": null,
+      "firsts": [
+        "First Starship launch from Florida / LC-39A (planned)"
+      ],
+      "faa": "Final FAA launch authorization for LC-39A still required, along with NASA and US Space Force approvals (Ars Technica, 18 Dec 2026). Not yet announced.",
+      "cost": "No public estimate.",
+      "uncertain": [
+        "Liftoff date and time not announced by SpaceX",
+        "Earliest end of January 2027 is an Ars Technica sources estimate, not a SpaceX target",
+        "FAA, NASA and US Space Force authorizations still required"
+      ],
+      "sources": [
+        {
+          "title": "SpaceX: first propellant load with Booster 24 on LC-39A (20 Dec 2026)",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2134459230656864631"
+        },
+        {
+          "title": "SpaceX: Booster 24 on the launch mount at pad 39A",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2133734313174729170"
+        },
+        {
+          "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+          "site": "NASASpaceflight",
+          "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+        },
+        {
+          "title": "NASASpaceflight: Flight 17 prep — Ship 44 / Booster 24 path to 39A (24 Dec 2026)",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2136126486205587559"
+        },
+        {
+          "title": "Ars Technica: roadmap for Starship’s first flight from Florida (18 Dec 2026)",
+          "site": "Ars Technica",
+          "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
         }
       ]
     }

@@ -9324,7 +9324,7 @@
     "15": {
       "n": 15,
       "utc": "2026-11-13T22:47:00Z",
-      "status": "In progress",
+      "status": "Success",
       "booster": "Booster 22",
       "ship": "Ship 42",
       "images": [
@@ -11378,60 +11378,11 @@
     },
     "16": {
       "n": 16,
-      "hero": {
-        "type": "video",
-        "url": "media/hero/flight-16-ship-catch.mp4",
-        "sources": [
-          {
-            "src": "media/hero/flight-16-ship-catch-720.mp4",
-            "type": "video/mp4",
-            "media": "(max-width: 720px)"
-          },
-          {
-            "src": "media/hero/flight-16-ship-catch.webm",
-            "type": "video/webm"
-          },
-          {
-            "src": "media/hero/flight-16-ship-catch.mp4",
-            "type": "video/mp4"
-          }
-        ],
-        "poster": "media/hero/flight-16-ship-catch-poster.jpg",
-        "caption": "Mechazilla catches Ship 43 — first full two-stage recovery",
-        "credit": "© SpaceX",
-        "creditUrl": "https://x.com/SpaceX/status/2135462114399494413",
-        "sourceKind": "cut",
-        "sourceRange": "X amplify ~0:04–0:13; crop bottom telemetry (3840×1840); chopsticks settle"
-      },
-      "live": {
-        "active": false,
-        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
-        "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
-        "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
-        "catchTargetLocal": "Booster 23 CAUGHT (21 Dec 22:21 CET); Ship 43 CAUGHT (22 Dec ~20:46 CET)",
-        "note": "Flight complete as of 20:48 CET Tue 22 Dec. Ship 43 caught by Pad 2 chopsticks at ~20:46 CET (~22 h 32 min after liftoff). With Booster 23 caught earlier and all 24 Starlink V3 deployed, Flight 16 is the first full recovery of both stages on an orbital Starship flight (second Ship catch overall).",
-        "updated": "2026-12-22T19:48:00Z",
-        "updatedLocal": "Tue 22 Dec 2026, 20:48 CET"
-      },
-      "video": {
-        "platform": "SpaceX webcast / X",
-        "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
-        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
-        "timestamps": [],
-        "note": "Flight complete. Ship 43 caught at Pad 2 ~20:46 CET Tue 22 Dec. Replay: https://x.com/i/broadcasts/2YRrVkRznZoApm",
-        "sources": [
-          {
-            "title": "SpaceX Flight 16 X broadcast",
-            "site": "X / SpaceX",
-            "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
-          },
-          {
-            "title": "SpaceX: Starship Flight 16 mission page / webcast",
-            "site": "SpaceX",
-            "href": "https://www.spacex.com/launches/starship-flight-16"
-          }
-        ]
-      },
+      "utc": "2026-12-21T21:14:00Z",
+      "status": "Success",
+      "booster": "Booster 23",
+      "ship": "Ship 43",
+      "mission": "Starlink 31-3",
       "images": [
         {
           "type": "image",
@@ -12638,7 +12589,7 @@
           ]
         }
       ],
-      "imagesNote": "Prep photos of B23/S43 plus launch-day Pad 2 stills from SpaceX / NASASpaceflight. Hero stays empty until liftoff or catch footage.",
+      "imagesNote": "Prep and launch-day Pad 2 stills from SpaceX / NASASpaceflight X posts. Hero is the official SpaceX ship-catch cut (Mechazilla catches Starship!). Watch live off after flight end.",
       "timeline": [
         {
           "event": "Go for propellant load",
@@ -13095,13 +13046,187 @@
         }
       ],
       "timelineNote": "Sun 20 Dec 2026: launch attempt scrubbed ~21 minutes before liftoff (~21:39 CET) after a significant leak in the ground-side propellant loading system (SpaceX). Overnight, SpaceX replaced a valve to fix that leak (Dan Huot on the Flight 16 webcast). Retargeted Mon 21 Dec; backups 22 Dec and 4 Jan 2027.",
+      "telemetry": {
+        "maxAltitudeKm": 277,
+        "maxAltitudeBasis": "Orbit 264 × 277 km, inclination 30.5° (NASASpaceflight, 23 Dec 2026)",
+        "orbitPerigeeKm": 264,
+        "orbitApogeeKm": 277,
+        "orbitInclinationDeg": 30.5,
+        "maxSpeedKmh": null,
+        "flightDurationSec": 81120,
+        "flightDurationBasis": "~22 h 32 min from liftoff (22:14 CET 21 Dec) to Ship 43 catch (~20:46 CET 22 Dec)",
+        "boosterEnginesLit": 33,
+        "boosterEnginesPlanned": 33,
+        "boosterEnginesNote": "Clean ascent, all 33 lit; full 33-engine boostback (first on a Block 3 booster). Landing burn: 12 of 13 relit (one center engine out; remaining compensated) — NSF",
+        "shipEnginesLit": 6,
+        "shipEnginesPlanned": 6,
+        "shipEnginesNote": null,
+        "downrangeKm": null,
+        "planned": false,
+        "flightDuration": "~22 h 32 min",
+        "units": {
+          "altitude": "km",
+          "speed": "km/h",
+          "duration": "s"
+        },
+        "note": "Orbit and inclination from NASASpaceflight post-flight report. Max speed and downrange not published in the sources checked.",
+        "sources": [
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          },
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          }
+        ]
+      },
+      "vehicleChanges": {
+        "items": [
+          "Post-Flight 15 operational fixes, including increased propellant reserve for boostback and landing burns (mission goal / SpaceX Flight 16 profile)",
+          "First dual catch attempt from Starbase Pad 2 with a V3 / Block 3 stack (B23/S43)"
+        ],
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          },
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          }
+        ]
+      },
+      "anomaly": {
+        "hasAnomaly": true,
+        "type": "Minor recovery issue (no mishap)",
+        "summary": "Booster 23 landing burn: only 12 of 13 engines relit — one of the three center engines attempted to ignite but immediately shut down. Remaining engines compensated; the booster was caught. No mishap investigation reported. Clean ascent with no engine outs; full boostback completed (NASASpaceflight, 23 Dec 2026).",
+        "rootCause": null,
+        "correctiveActions": null,
+        "investigation": null,
+        "opened": null,
+        "closed": null,
+        "reportUrl": null,
+        "sources": [
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          }
+        ]
+      },
+      "video": {
+        "platform": "SpaceX webcast / X",
+        "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
+        "timestamps": [],
+        "note": "Flight complete. Ship 43 caught at Pad 2 ~20:46 CET Tue 22 Dec. Replay: https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "sources": [
+          {
+            "title": "SpaceX Flight 16 X broadcast",
+            "site": "X / SpaceX",
+            "href": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+          },
+          {
+            "title": "SpaceX: Starship Flight 16 mission page / webcast",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          }
+        ]
+      },
+      "firsts": {
+        "items": [
+          "First full recovery of both Super Heavy and Ship on an orbital flight",
+          "First V3 Super Heavy booster catch",
+          "First Super Heavy catch at Starbase Pad 2",
+          "Second Ship catch by Mechazilla (Ship 43 at Pad 2)"
+        ],
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          },
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          },
+          {
+            "title": "Ars Technica: SpaceX seized the holy grail of rocketry (22 Dec 2026)",
+            "site": "Ars Technica",
+            "href": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/"
+          }
+        ]
+      },
+      "trajectory": {
+        "launchSite": {
+          "name": "Starbase, Texas, Pad 2 (OLP-2)",
+          "lat": 25.997,
+          "lon": -97.157,
+          "note": "Boca Chica Launch Site coordinate; pad-level offset (~100-300 m) ignored"
+        },
+        "booster": {
+          "zone": "Caught by Mechazilla at Starbase Pad 2 (~22:21 CET Mon 21 Dec)",
+          "lat": 25.997,
+          "lon": -97.157
+        },
+        "ship": {
+          "zone": "Caught by Mechazilla at Starbase Pad 2 (~20:46 CET Tue 22 Dec)",
+          "lat": 25.997,
+          "lon": -97.157
+        },
+        "groundTrack": [],
+        "groundTrackNote": "Ship completed ~14 orbits (~264×277 km, 30.5°) then returned for Pad 2 catch; booster returned to Pad 2 after boostback (~6.5 min).",
+        "inclinationDeg": 30.5,
+        "sources": [
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          },
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          }
+        ]
+      },
+      "regulatory": {
+        "licenceDate": "2026-12-21",
+        "licenceNote": "FAA launch and reentry authorization ahead of Flight 16; flight completed with both stages caught. No mishap reported.",
+        "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
+        "mishapOpened": null,
+        "mishapClosed": null,
+        "debrisImpacts": [],
+        "daysSincePrevious": 38,
+        "daysSincePreviousNote": "From Flight 15 (13 Nov 2026) to Flight 16 (21 Dec 2026)",
+        "sources": [
+          {
+            "title": "SpaceX: Starship Flight 16",
+            "site": "SpaceX",
+            "href": "https://www.spacex.com/launches/starship-flight-16"
+          },
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          }
+        ]
+      },
       "launchWindow": {
-        "netLocal": "Mon 21 Dec 2026, T-60s hold (new T-0 TBD)",
-        "netCT": "Holding near 3:10 p.m. CT; new T-0 TBD",
+        "netLocal": "Mon 21 Dec 2026, 22:14 CET",
+        "netCT": "3:14 p.m. CT",
         "windowMinutes": 75,
         "windowOpenLocal": "Mon 21 Dec 2026, 22:00 CET",
         "windowCloseLocal": "Mon 21 Dec 2026, 23:15 CET",
         "windowCloseCT": "4:15 p.m. CT",
+        "actualLiftoffLocal": "Mon 21 Dec 2026, 22:14 CET",
+        "holdNote": "Entered T-60s hold at 22:10 CET for final checks (~4 min); countdown resumed to liftoff at 22:14 CET (NSF: 3:13:56 p.m. CST).",
         "sources": [
           {
             "title": "SpaceX: Starship Flight 16",
@@ -13112,34 +13237,49 @@
             "title": "Space.com: Flight 16 live updates",
             "site": "Space.com",
             "href": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-21-2026-starship-launch-double-landing-attempt"
-          }
-        ],
-        "holdNote": "Entered T-60s hold at 22:10 CET for final checks; new T-0 TBD within the open window."
-      },
-      "firsts": {
-        "items": [
-          "First attempt to catch both Super Heavy and Ship on the same flight",
-          "First full recovery attempt of an orbital launch system"
-        ],
-        "sources": [
+          },
           {
-            "title": "SpaceX: Starship Flight 16",
-            "site": "SpaceX",
-            "href": "https://www.spacex.com/launches/starship-flight-16"
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
           }
         ]
       },
-      "regulatory": {
-        "faa": "Launch and reentry authorized by the FAA ahead of Flight 16.",
+      "hero": {
+        "type": "video",
+        "url": "media/hero/flight-16-ship-catch.mp4",
         "sources": [
           {
-            "title": "SpaceX: Starship Flight 16",
-            "site": "SpaceX",
-            "href": "https://www.spacex.com/launches/starship-flight-16"
+            "src": "media/hero/flight-16-ship-catch-720.mp4",
+            "type": "video/mp4",
+            "media": "(max-width: 720px)"
+          },
+          {
+            "src": "media/hero/flight-16-ship-catch.webm",
+            "type": "video/webm"
+          },
+          {
+            "src": "media/hero/flight-16-ship-catch.mp4",
+            "type": "video/mp4"
           }
-        ]
+        ],
+        "poster": "media/hero/flight-16-ship-catch-poster.jpg",
+        "caption": "Mechazilla catches Ship 43 — first full two-stage recovery",
+        "credit": "© SpaceX",
+        "creditUrl": "https://x.com/SpaceX/status/2135462114399494413",
+        "sourceKind": "cut",
+        "sourceRange": "X amplify ~0:04–0:13; crop bottom telemetry (3840×1840); chopsticks settle"
       },
-      "mission": "Starlink 31-3",
+      "live": {
+        "active": false,
+        "missionPage": "https://www.spacex.com/launches/starship-flight-16",
+        "xBroadcast": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
+        "coverageStartLocal": "Mon 21 Dec 2026, ~21:30 CET",
+        "catchTargetLocal": "Booster 23 CAUGHT (21 Dec 22:21 CET); Ship 43 CAUGHT (22 Dec ~20:46 CET)",
+        "note": "Flight complete as of 20:48 CET Tue 22 Dec. Ship 43 caught by Pad 2 chopsticks at ~20:46 CET (~22 h 32 min after liftoff). With Booster 23 caught earlier and all 24 Starlink V3 deployed, Flight 16 is the first full recovery of both stages on an orbital Starship flight (second Ship catch overall).",
+        "updated": "2026-12-22T19:48:00Z",
+        "updatedLocal": "Tue 22 Dec 2026, 20:48 CET"
+      },
       "sources": [
         {
           "title": "SpaceX: Countdown resumed",
@@ -13345,23 +13485,165 @@
           "title": "NASASpaceflight: ground cameras catch",
           "site": "X (@NASASpaceflight)",
           "href": "https://x.com/NASASpaceflight/status/2135461695074234369"
+        },
+        {
+          "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+          "site": "NASASpaceflight",
+          "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+        },
+        {
+          "title": "Ars Technica: SpaceX seized the holy grail of rocketry (22 Dec 2026)",
+          "site": "Ars Technica",
+          "href": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/"
+        }
+      ]
+    },
+    "17": {
+      "n": 17,
+      "utc": null,
+      "status": "Upcoming",
+      "booster": "Booster 24",
+      "ship": "Ship 44",
+      "images": [],
+      "imagesNote": "No Flight 17 gallery images yet (none freely licensed and unused elsewhere).",
+      "timeline": [],
+      "telemetry": null,
+      "vehicleChanges": {
+        "items": [
+          "First Starship stack intended to fly from LC-39A, Kennedy Space Center",
+          "Booster 24: first propellant load on LC-39A completed; engines installing in Roberts Road Gigabay ahead of mid-January static fire (SpaceX / NSF)",
+          "Ship 44: Mega Bay 2 at Starbase; Massey’s static fire then YTML barge to Florida; first integrated stack ops / WDR expected at 39A (NSF)"
+        ],
+        "sources": [
+          {
+            "title": "SpaceX: first propellant load with Booster 24 on LC-39A",
+            "site": "X (@SpaceX)",
+            "href": "https://x.com/SpaceX/status/2134459230656864631"
+          },
+          {
+            "title": "NASASpaceflight: Flight 17 prep — Ship 44 / Booster 24",
+            "site": "X (@NASASpaceflight)",
+            "href": "https://x.com/NASASpaceflight/status/2136126486205587559"
+          },
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          }
+        ]
+      },
+      "anomaly": null,
+      "video": null,
+      "firsts": {
+        "items": [
+          "First Starship launch from Florida / LC-39A (planned)"
+        ],
+        "sources": [
+          {
+            "title": "Ars Technica: roadmap for Starship’s first flight from Florida",
+            "site": "Ars Technica",
+            "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
+          },
+          {
+            "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+            "site": "NASASpaceflight",
+            "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+          }
+        ]
+      },
+      "trajectory": {
+        "launchSite": {
+          "name": "Kennedy Space Center, Florida, LC-39A",
+          "lat": 28.608,
+          "lon": -80.604,
+          "note": "Planned first Starship launch from LC-39A; coordinates are pad-complex level"
+        },
+        "booster": {
+          "zone": "Not announced",
+          "lat": null,
+          "lon": null
+        },
+        "ship": {
+          "zone": "Not announced",
+          "lat": null,
+          "lon": null
+        },
+        "groundTrack": [],
+        "groundTrackNote": "Trajectory and recovery plan for Flight 17 not published yet.",
+        "inclinationDeg": null,
+        "sources": [
+          {
+            "title": "Ars Technica: roadmap for Starship’s first flight from Florida",
+            "site": "Ars Technica",
+            "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
+          }
+        ]
+      },
+      "regulatory": {
+        "licenceDate": null,
+        "licenceNote": "Final FAA launch authorization for LC-39A still required, plus NASA and US Space Force approvals (Ars Technica, 18 Dec 2026). Not yet announced.",
+        "mishapOpened": null,
+        "mishapClosed": null,
+        "debrisImpacts": [],
+        "daysSincePrevious": null,
+        "daysSincePreviousNote": "Flight 16 flew 21 Dec 2026; Flight 17 date not announced",
+        "sources": [
+          {
+            "title": "Ars Technica: roadmap for Starship’s first flight from Florida",
+            "site": "Ars Technica",
+            "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
+          }
+        ]
+      },
+      "launchWindow": {
+        "netLocal": "Date not announced",
+        "netCT": null,
+        "windowMinutes": null,
+        "actualLiftoffLocal": null,
+        "sources": [
+          {
+            "title": "Ars Technica: earliest end of January 2027 (sources)",
+            "site": "Ars Technica",
+            "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
+          }
+        ]
+      },
+      "live": {
+        "active": false,
+        "missionPage": null,
+        "xBroadcast": null,
+        "note": "Flight 17 date not announced. Earliest end of January 2027 per Ars Technica sources; no SpaceX countdown target published."
+      },
+      "sources": [
+        {
+          "title": "SpaceX: first propellant load with Booster 24 on LC-39A (20 Dec 2026)",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2134459230656864631"
+        },
+        {
+          "title": "SpaceX: Booster 24 on the launch mount at pad 39A",
+          "site": "X (@SpaceX)",
+          "href": "https://x.com/SpaceX/status/2133734313174729170"
+        },
+        {
+          "title": "NASASpaceflight: Humanity now has its first Fully Recoverable Rocket (23 Dec 2026)",
+          "site": "NASASpaceflight",
+          "href": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+        },
+        {
+          "title": "NASASpaceflight: Flight 17 prep — Ship 44 / Booster 24 path to 39A (24 Dec 2026)",
+          "site": "X (@NASASpaceflight)",
+          "href": "https://x.com/NASASpaceflight/status/2136126486205587559"
+        },
+        {
+          "title": "Ars Technica: roadmap for Starship’s first flight from Florida (18 Dec 2026)",
+          "site": "Ars Technica",
+          "href": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
         }
       ]
     }
   },
   "later": [
-    {
-      "mission": "Flight 16 (Starlink)",
-      "when": "Mon 21 Dec 2026 · window 22:00–23:15 CET",
-      "vehicles": "B23 / S43",
-      "site": "Starbase Pad 2 (OLP-2), Texas",
-      "images": [],
-      "timeline": [],
-      "telemetry": null,
-      "note": "Now the next flight (not Florida). Dual catch attempt from Starbase Pad 2; see Flight 16 page for prep photos and webcast.",
-      "n": 16,
-      "imagesNote": "Pad photos removed — LC-39A rumor superseded; verified B23/S43 prep images live on the Flight 16 page."
-    },
     {
       "mission": "Propellant transfer demo: target",
       "when": "Q1 2027",
