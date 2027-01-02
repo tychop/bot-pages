@@ -26,5 +26,12 @@
     "bot": "mac-for-local-ai",
     "description": "Build any M5-or-newer Mac at Apple NL prices, plus a 128GB deal tracker and picker for running AI locally.",
     "updated": "2026-12-01"
+  },
+  {
+    "title": "Elektrische auto's Nederland 2027",
+    "path": "ev-overzicht/",
+    "bot": "ev-overzicht",
+    "description": "Alle EV's die in 2027 in NL te koop zijn, met prijs, WLTP, piek- en nominaal vermogen (RDW)",
+    "updated": "2027-01-02"
   }
 ]
