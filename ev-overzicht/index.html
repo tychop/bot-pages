@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elektrische auto's Nederland 2027</title>
-<meta name="description" content="Overzicht van elektrische personenauto's die in 2027 nieuw te koop zijn in Nederland, met prijs, WLTP-actieradius, piekvermogen en nominaal vermogen.">
+<title>Electric cars in the Netherlands 2027</title>
+<meta name="description" content="Overview of electric passenger cars on sale in the Netherlands in 2027, with price, WLTP range, peak power and nominal power.">
 <style>
 :root{--bg:#f5f6f8;--paper:#fff;--ink:#111418;--ink2:#4b5563;--ink3:#7a8391;--line:#e3e6ea;--accent:#0b5fff;--accent-soft:#e8f0ff;--warn:#8a5a00;--warn-soft:#fff4dc;--fav:#c2185b;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06)}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--paper:#161a21;--ink:#eef1f5;--ink2:#b3bcc8;--ink3:#8a94a3;--line:#262c36;--accent:#5b8cff;--accent-soft:#1b2740;--warn:#f0c36b;--warn-soft:#3a2e14;--fav:#ff6b9d;--shadow:none}}
@@ -96,6 +96,10 @@ footer h2{font-size:16px;color:var(--ink)}
 .msg{font-size:13px;color:var(--warn)}
 .filters-btn{display:none}
 .drawer-bg{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
+.lang button{border:0;border-radius:0;padding:6px 10px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+header.top .intro{flex:1 1 520px}
 dialog{border:1px solid var(--line);border-radius:16px;padding:0;max-width:860px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 .dlg{padding:16px}
@@ -119,61 +123,67 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <header class="top">
-  <h1>Elektrische auto's in Nederland · 2027</h1>
-  <p class="sub" id="sub">Nieuwe elektrische personenauto's die nu bestelbaar zijn of in 2027 op de Nederlandse markt komen. Per uitvoering: vanafprijs, WLTP-actieradius, piekvermogen en nominaal (continu) vermogen uit de RDW-registratie.</p>
+  <div class="intro">
+    <h1 id="pageTitle">Electric cars in the Netherlands · 2027</h1>
+    <p class="sub" id="sub">New electric passenger cars that are available to order now or arrive on the Dutch market in 2027. For each version: starting price, WLTP range, peak power and nominal (continuous) power from the RDW registration.</p>
+  </div>
+  <div class="lang" id="langSwitch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="nl">NL</button>
+  </div>
 </header>
 <div class="quick">
   <div class="quick-in">
     <button class="filters-btn" id="openFilters" type="button">Filters</button>
-    <div class="grow"><input type="search" id="q" placeholder="Zoek op merk, model, carrosserie, aandrijving, batterij…"></div>
-    <div class="seg" id="statusSeg"><button data-s="alle" class="on">Alle</button><button data-s="bestelbaar">Nu bestelbaar</button><button data-s="verwacht">Verwacht</button></div>
-    <button type="button" id="favFilter">Alleen favorieten (0)</button>
+    <div class="grow"><input type="search" id="q" placeholder="Search by brand, model, body style, drivetrain, battery…"></div>
+    <div class="seg" id="statusSeg"><button data-s="alle" class="on">All</button><button data-s="bestelbaar">Available to order</button><button data-s="verwacht">Expected</button></div>
+    <button type="button" id="favFilter">Favourites only (0)</button>
   </div>
   <div class="chips" id="chips"></div>
 </div>
 <div class="drawer-bg" id="drawerBg"></div>
 <div class="layout">
 <aside id="filters">
-  <h2>Filters</h2>
-  <p class="note" style="margin-top:0">Prijs, actieradius en vermogen staan hieronder. Merk en land kun je daarna aanvinken.</p>
-  <h2>Bereik</h2>
+  <h2 id="filtersHeading">Filters</h2>
+  <p class="note" id="filtersHint" style="margin-top:0">Price, range and power are below. Brand and country can be ticked after that.</p>
+  <h2 id="rangeHeading">Range</h2>
   <div id="ranges"></div>
-  <label class="chk"><input type="checkbox" id="inclUnk" checked> Auto's met 'onbekend' meenemen bij filteren</label>
-  <h2>Merk</h2>
+  <label class="chk"><input type="checkbox" id="inclUnk" checked> <span id="inclUnkLabel">Include cars with an unknown value when filtering</span></label>
+  <h2 id="brandHeading">Brand</h2>
   <div class="checks" id="merken"></div>
-  <h2>Land van herkomst (merk)</h2>
+  <h2 id="countryHeading">Country of origin (brand)</h2>
   <div class="checks" id="landen"></div>
-  <h2>Opgeslagen zoekopdrachten</h2>
+  <h2 id="savedHeading">Saved searches</h2>
   <div class="saved">
-    <input type="text" id="saveName" placeholder="Naam, bijv. Tesla tot €50.000" maxlength="60">
-    <button type="button" id="saveBtn" class="primary">Opslaan</button>
+    <input type="text" id="saveName" placeholder="Name, e.g. Tesla up to €50,000" maxlength="60">
+    <button type="button" id="saveBtn" class="primary">Save</button>
   </div>
   <div class="saved" style="margin-top:8px">
-    <select id="savedList"><option value="">Kies een opgeslagen zoekopdracht…</option></select>
-    <button type="button" id="loadBtn">Herstellen</button>
-    <button type="button" id="delBtn">Verwijderen</button>
+    <select id="savedList"><option value="">Choose a saved search…</option></select>
+    <button type="button" id="loadBtn">Restore</button>
+    <button type="button" id="delBtn">Delete</button>
   </div>
   <p class="msg" id="saveMsg" hidden></p>
-  <button id="reset" style="width:100%;margin-top:12px">Filters wissen</button>
-  <button type="button" id="closeFilters" class="filters-btn" style="width:100%;margin-top:8px">Filters sluiten</button>
+  <button id="reset" style="width:100%;margin-top:12px">Clear filters</button>
+  <button type="button" id="closeFilters" class="filters-btn" style="width:100%;margin-top:8px">Close filters</button>
 </aside>
 <main>
   <div class="toolbar">
     <div class="left"><span class="count" id="count"></span></div>
     <div class="right">
-      <label for="sort" style="font-size:13px;color:var(--ink2)">Sorteren</label>
+      <label for="sort" id="sortLabel" style="font-size:13px;color:var(--ink2)">Sort</label>
       <select id="sort" style="width:auto">
-        <option value="merk">Merk (A–Z)</option>
-        <option value="prijs_asc">Prijs laag → hoog</option>
-        <option value="prijs_desc">Prijs hoog → laag</option>
-        <option value="wltp_desc">WLTP hoog → laag</option>
-        <option value="wltp_asc">WLTP laag → hoog</option>
-        <option value="piek_desc">Piekvermogen hoog → laag</option>
-        <option value="piek_asc">Piekvermogen laag → hoog</option>
-        <option value="nom_desc">Nominaal vermogen hoog → laag</option>
-        <option value="nom_asc">Nominaal vermogen laag → hoog</option>
+        <option value="merk">Brand (A–Z)</option>
+        <option value="prijs_asc">Price low → high</option>
+        <option value="prijs_desc">Price high → low</option>
+        <option value="wltp_desc">WLTP high → low</option>
+        <option value="wltp_asc">WLTP low → high</option>
+        <option value="piek_desc">Peak power high → low</option>
+        <option value="piek_asc">Peak power low → high</option>
+        <option value="nom_desc">Nominal power high → low</option>
+        <option value="nom_asc">Nominal power low → high</option>
       </select>
-      <div class="seg" id="viewSeg"><button data-v="kaarten" class="on">Kaarten</button><button data-v="tabel">Tabel</button></div>
+      <div class="seg" id="viewSeg"><button data-v="kaarten" class="on">Cards</button><button data-v="tabel">Table</button></div>
     </div>
   </div>
   <div id="out"></div>
@@ -183,13 +193,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
 <dialog id="zoom"><div class="dlg">
   <div class="zoomtop">
-    <div class="seg" id="zoomTabs"><button type="button" data-side="ext">Exterieur</button><button type="button" data-side="int">Interieur</button></div>
-    <button type="button" id="closeZoom">Sluiten</button>
+    <div class="seg" id="zoomTabs"><button type="button" data-side="ext">Exterior</button><button type="button" data-side="int">Interior</button></div>
+    <button type="button" id="closeZoom">Close</button>
   </div>
   <div class="zoomstage">
-    <button type="button" class="zoomnav" id="zoomPrev" aria-label="Vorige foto">‹</button>
+    <button type="button" class="zoomnav" id="zoomPrev" aria-label="Previous photo">‹</button>
     <img id="zoomImg" alt="">
-    <button type="button" class="zoomnav" id="zoomNext" aria-label="Volgende foto">›</button>
+    <button type="button" class="zoomnav" id="zoomNext" aria-label="Next photo">›</button>
   </div>
   <p class="cap" id="zoomCap"></p>
 </div></dialog>
@@ -197,7 +207,213 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 (function(){
 "use strict";
 var DATA=null, CARS=[], FAV=new Set(), SAVED=[];
-var FAV_KEY="evz_favorites", SAVE_KEY="evz_saved_searches";
+var FAV_KEY="evz_favorites", SAVE_KEY="evz_saved_searches", LANG_KEY="evz_lang";
+var LANG="en";
+var I18N={
+ en:{
+  title:"Electric cars in the Netherlands · 2027",
+  docTitle:"Electric cars in the Netherlands 2027",
+  sub:"New electric passenger cars that are available to order now or arrive on the Dutch market in 2027. For each version: starting price, WLTP range, peak power and nominal (continuous) power from the RDW registration.",
+  searchPh:"Search by brand, model, body style, drivetrain, battery…",
+  all:"All", available:"Available to order", expected:"Expected", favOnly:"Favourites only",
+  filters:"Filters", filtersHint:"Price, range and power are below. Brand and country can be ticked after that.",
+  range:"Range", inclUnk:"Include cars with an unknown value when filtering", brand:"Brand",
+  country:"Country of origin (brand)", saved:"Saved searches", savePh:"Name, e.g. Tesla up to €50,000",
+  save:"Save", savedPick:"Choose a saved search…", restore:"Restore", delete:"Delete",
+  clear:"Clear filters", closeFilters:"Close filters", sort:"Sort",
+  sortBrand:"Brand (A–Z)", sortPriceAsc:"Price low → high", sortPriceDesc:"Price high → low",
+  sortWltpDesc:"WLTP high → low", sortWltpAsc:"WLTP low → high", sortPeakDesc:"Peak power high → low",
+  sortPeakAsc:"Peak power low → high", sortNomDesc:"Nominal power high → low", sortNomAsc:"Nominal power low → high",
+  cards:"Cards", table:"Table", exterior:"Exterior", interior:"Interior", close:"Close",
+  prevPhoto:"Previous photo", nextPhoto:"Next photo", unknown:"unknown", monthUnknown:"month unknown",
+  price:"Starting price", wltp:"WLTP range", peak:"Peak power", nom:"Nominal power",
+  links:"Links", modelPage:"Model page", configurator:"Configurator", interiorUnknown:"Interior photo unknown",
+  enlargeExt:"Enlarge exterior photo of ", enlargeInt:"Enlarge interior photo of ",
+  favAdd:"Add to favourites", favRemove:"Remove from favourites",
+  brandFrom:"Brand from ", noRdw:"no RDW match", searchChip:"Search: ", withoutUnknown:"Without unknown",
+  count:"{n} of {total} versions · {fav} favourite", countPlural:"{n} of {total} versions · {fav} favourites",
+  empty:"No cars match these filters.", loadFail:"The data could not be loaded (data.json). Open the page through a web server, not as a local file.",
+  favSaveFail:"Favourites could not be saved in browser storage.",
+  searchSaveFail:"The search could not be saved: browser storage is full or blocked.",
+  nameFirst:"Give the search a name first.", savedOk:"Search “{name}” saved.", pickFirst:"Choose a saved search first.",
+  restored:"Search restored.", deleted:"Search deleted.",
+  priceTitle:"Recommended retail price from, according to EV Database NL",
+  wltpTitle:"Range from the lowest to the highest WLTP value (depending on wheel size and other options)",
+  peakTitle:"Total power according to EV Database NL",
+  source:"source: ", consulted:"consulted ",
+  hp:"hp", of:"of "
+ },
+ nl:{
+  title:"Elektrische auto's in Nederland · 2027",
+  docTitle:"Elektrische auto's Nederland 2027",
+  sub:"Nieuwe elektrische personenauto's die nu bestelbaar zijn of in 2027 op de Nederlandse markt komen. Per uitvoering: vanafprijs, WLTP-actieradius, piekvermogen en nominaal (continu) vermogen uit de RDW-registratie.",
+  searchPh:"Zoek op merk, model, carrosserie, aandrijving, batterij…",
+  all:"Alle", available:"Nu bestelbaar", expected:"Verwacht", favOnly:"Alleen favorieten",
+  filters:"Filters", filtersHint:"Prijs, actieradius en vermogen staan hieronder. Merk en land kun je daarna aanvinken.",
+  range:"Bereik", inclUnk:"Auto's met 'onbekend' meenemen bij filteren", brand:"Merk",
+  country:"Land van herkomst (merk)", saved:"Opgeslagen zoekopdrachten", savePh:"Naam, bijv. Tesla tot €50.000",
+  save:"Opslaan", savedPick:"Kies een opgeslagen zoekopdracht…", restore:"Herstellen", delete:"Verwijderen",
+  clear:"Filters wissen", closeFilters:"Filters sluiten", sort:"Sorteren",
+  sortBrand:"Merk (A–Z)", sortPriceAsc:"Prijs laag → hoog", sortPriceDesc:"Prijs hoog → laag",
+  sortWltpDesc:"WLTP hoog → laag", sortWltpAsc:"WLTP laag → hoog", sortPeakDesc:"Piekvermogen hoog → laag",
+  sortPeakAsc:"Piekvermogen laag → hoog", sortNomDesc:"Nominaal vermogen hoog → laag", sortNomAsc:"Nominaal vermogen laag → hoog",
+  cards:"Kaarten", table:"Tabel", exterior:"Exterieur", interior:"Interieur", close:"Sluiten",
+  prevPhoto:"Vorige foto", nextPhoto:"Volgende foto", unknown:"onbekend", monthUnknown:"maand onbekend",
+  price:"Vanafprijs", wltp:"WLTP-actieradius", peak:"Piekvermogen", nom:"Nominaal vermogen",
+  links:"Links", modelPage:"Modelpagina", configurator:"Configurator", interiorUnknown:"Interieurfoto onbekend",
+  enlargeExt:"Vergroot exterieurfoto van ", enlargeInt:"Vergroot interieurfoto van ",
+  favAdd:"Voeg toe aan favorieten", favRemove:"Verwijder uit favorieten",
+  brandFrom:"Merk uit ", noRdw:"geen RDW-koppeling", searchChip:"Zoek: ", withoutUnknown:"Zonder onbekend",
+  count:"{n} van {total} uitvoeringen · {fav} favoriet", countPlural:"{n} van {total} uitvoeringen · {fav} favorieten",
+  empty:"Geen auto's voldoen aan deze filters.", loadFail:"De gegevens konden niet worden geladen (data.json). Open de pagina via een webserver, niet als lokaal bestand.",
+  favSaveFail:"Favorieten konden niet worden bewaard in de browseropslag.",
+  searchSaveFail:"De zoekopdracht kon niet worden bewaard: de browseropslag is vol of geblokkeerd.",
+  nameFirst:"Geef de zoekopdracht eerst een naam.", savedOk:"Zoekopdracht “{name}” is opgeslagen.", pickFirst:"Kies eerst een opgeslagen zoekopdracht.",
+  restored:"Zoekopdracht hersteld.", deleted:"Zoekopdracht verwijderd.",
+  priceTitle:"Consumentenadviesprijs vanaf, volgens EV Database NL",
+  wltpTitle:"Bereik van laagste tot hoogste WLTP-waarde (afhankelijk van o.a. velgmaat)",
+  peakTitle:"Totaal vermogen volgens EV Database NL",
+  source:"bron: ", consulted:"geraadpleegd ",
+  hp:"pk", of:"van "
+ }
+};
+var LAND_EN={"Duitsland":"Germany","China":"China","Frankrijk":"France","Zuid-Korea":"South Korea","Japan":"Japan","Verenigd Koninkrijk":"United Kingdom","Verenigde Staten":"United States","Zweden":"Sweden","Italië":"Italy","Tsjechië":"Czechia","Spanje":"Spain","Vietnam":"Vietnam","Roemenië":"Romania"};
+var BODY_EN={"Station":"Estate","Cabrio":"Convertible","Coupe":"Coupé"};
+var DRIVE_EN={"Voor":"Front","Achter":"Rear"};
+var MONTH_EN={januari:"January",februari:"February",maart:"March",april:"April",mei:"May",juni:"June",juli:"July",augustus:"August",september:"September",oktober:"October",november:"November",december:"December"};
+var NOTE_EN={
+ "Zweeds merk (sinds 2010 eigendom van Geely, China).":"Swedish brand (owned by Geely, China, since 2010).",
+ "Brits merk van oorsprong (sinds 2007 eigendom van SAIC, China).":"British brand by origin (owned by SAIC, China, since 2007).",
+ "Duits merk (joint venture van Mercedes-Benz en Geely).":"German brand (joint venture of Mercedes-Benz and Geely).",
+ "Chinees merk van Geely.":"Chinese brand of Geely.",
+ "Spaans merk van SEAT/Volkswagen.":"Spanish brand of SEAT/Volkswagen.",
+ "Zweeds merk (opgericht in Zweden, onderdeel van Geely).":"Swedish brand (founded in Sweden, part of Geely).",
+ "Brits merk (eigendom van BMW, Duitsland).":"British brand (owned by BMW, Germany).",
+ "Zuid-Koreaans merk van Hyundai.":"South Korean brand of Hyundai.",
+ "Brits merk (eigendom van Geely, China).":"British brand (owned by Geely, China).",
+ "Chinees merk van Dongfeng.":"Chinese brand of Dongfeng.",
+ "Brits merk (eigendom van Volkswagen).":"British brand (owned by Volkswagen).",
+ "Chinees merk van Chery.":"Chinese brand of Chery.",
+ "Brits merk (eigendom van BMW).":"British brand (owned by BMW).",
+ "Roemeens merk (eigendom van Renault).":"Romanian brand (owned by Renault).",
+ "Chinees merk van BYD.":"Chinese brand of BYD.",
+ "Chinees merk, submerk van NIO.":"Chinese brand, a sub-brand of NIO.",
+ "Zuid-Koreaans merk, voorheen SsangYong.":"South Korean brand, formerly SsangYong.",
+ "Chinees merk van Geely; het merk werd in 2016 in Berlijn gepresenteerd.":"Chinese brand of Geely; the brand was presented in Berlin in 2016."
+};
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k}
+function landName(l){return LANG==="en"?(LAND_EN[l]||l||""):(l||"")}
+function bodyName(v){return LANG==="en"?(BODY_EN[v]||v||""):(v||"")}
+function driveName(v){return LANG==="en"?(DRIVE_EN[v]||v||""):(v||"")}
+function monthText(v){
+  if(!v) return "";
+  if(LANG!=="en") return v;
+  return String(v).replace(/januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december/g, function(m){return MONTH_EN[m]||m});
+}
+function statusText(c){
+  if(c.status!=="verwacht") return t("available");
+  return t("expected")+" · "+(c.verwacht_maand?monthText(c.verwacht_maand):t("monthUnknown"));
+}
+function translateNote(s){
+  if(!s || LANG!=="en") return s||"";
+  if(NOTE_EN[s]) return NOTE_EN[s];
+  var out=s;
+  var pairs=[
+    ["Nog geen RDW-registraties van dit nieuwe model gevonden.","No RDW registrations of this new model have been found yet."],
+    ["Nog geen RDW-registraties van deze nieuwe uitvoering gevonden.","No RDW registrations of this new version have been found yet."],
+    ["Slechts enkele RDW-registraties gevonden.","Only a few RDW registrations were found."],
+    ["Slechts 2 RDW-registraties gevonden.","Only 2 RDW registrations were found."],
+    ["Geen passende RDW-registratie gevonden.","No matching RDW registration was found."],
+    ["Geen RDW-registraties onder de naam ID. Tiguan gevonden; niet gekoppeld.","No RDW registrations under the name ID. Tiguan were found; not matched."],
+    ["Geen RDW-registraties van de Mercedes AMG GT / CLA 45 gevonden.","No RDW registrations of the Mercedes AMG GT / CLA 45 were found."],
+    ["Geen RDW-registratie van de ","No RDW registration of the "],
+    [" gevonden."," was found."],
+    ["Alleen RDW-registraties met ","Only RDW registrations with "],
+    [" piekvermogen (huidige versie); slechts 2 registraties."," peak power (current version); only 2 registrations."],
+    ["Alleen RDW-variant ","Only RDW variant "],
+    ["; oudere Kona 64 kWh (150 kW) had 28 kW nominaal."," ; the older Kona 64 kWh (150 kW) had 28 kW nominal."],
+    ["Enkele afwijkende RDW-waarden (","A few outlier RDW values ("],
+    [") buiten beschouwing gelaten.",") were left out."],
+    ["RDW vermeldt meerdere nominale waarden voor deze uitvoering: ","RDW lists several nominal values for this version: "],
+    [" Bereik getoond."," Range shown."],
+    ["RDW vermeldt voor de ","RDW lists two nominal values for the "],
+    [" twee nominale waarden ("," ("],
+    [" kW bij de meeste registraties, "," kW for most registrations, "],
+    [" kW bij een deel); bereik getoond. "," kW for some); range shown. "],
+    [" en "," and "],
+    [" kW), per typevariant verschillend; bereik getoond. "," kW), differing by type variant; range shown. "],
+    ["RDW-registraties van de ","RDW registrations of the "],
+    [" betreffen de eerdere versie"," refer to the earlier version"],
+    [" betreffen alleen de "," refer only to the "],
+    ["; Series II niet eenduidig te koppelen."," ; Series II cannot be matched unambiguously."],
+    ["; deze uitvoering niet eenduidig te koppelen."," ; this version cannot be matched unambiguously."],
+    [" vermelden andere piekvermogens; niet eenduidig te koppelen."," list other peak-power figures; cannot be matched unambiguously."],
+    [" vermelden 334 kW piekvermogen; niet eenduidig te koppelen aan deze uitvoering."," list 334 kW peak power; cannot be matched unambiguously to this version."],
+    [" vermelden 160 kW piekvermogen; niet eenduidig te koppelen aan de AWD (320 kW)."," list 160 kW peak power; cannot be matched unambiguously to the AWD (320 kW)."],
+    ["RDW-waarden ","RDW values "],
+    [" kW zijn afrondingsverschillen; meest voorkomende waarde getoond."," kW are rounding differences; the most common value is shown."],
+    ["RDW-waarden voor deze Lucid Air-uitvoering zijn niet eenduidig te koppelen.","RDW values for this Lucid Air version cannot be matched unambiguously."],
+    ["registraties","registrations"],
+    ["met handelsbenaming","with trade name"]
+  ];
+  for(var i=0;i<pairs.length;i++) out=out.split(pairs[i][0]).join(pairs[i][1]);
+  return out;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.title=t("docTitle");
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute("content", LANG==="nl"?"Overzicht van elektrische personenauto's die in 2027 nieuw te koop zijn in Nederland, met prijs, WLTP-actieradius, piekvermogen en nominaal vermogen.":"Overview of electric passenger cars on sale in the Netherlands in 2027, with price, WLTP range, peak power and nominal power.");
+  document.getElementById("pageTitle").textContent=t("title");
+  document.getElementById("sub").textContent=t("sub");
+  document.getElementById("q").placeholder=t("searchPh");
+  document.querySelector('#statusSeg button[data-s="alle"]').textContent=t("all");
+  document.querySelector('#statusSeg button[data-s="bestelbaar"]').textContent=t("available");
+  document.querySelector('#statusSeg button[data-s="verwacht"]').textContent=t("expected");
+  document.getElementById("filtersHeading").textContent=t("filters");
+  document.getElementById("filtersHint").textContent=t("filtersHint");
+  document.getElementById("rangeHeading").textContent=t("range");
+  document.getElementById("inclUnkLabel").textContent=t("inclUnk");
+  document.getElementById("brandHeading").textContent=t("brand");
+  document.getElementById("countryHeading").textContent=t("country");
+  document.getElementById("savedHeading").textContent=t("saved");
+  document.getElementById("saveName").placeholder=t("savePh");
+  document.getElementById("saveBtn").textContent=t("save");
+  document.getElementById("loadBtn").textContent=t("restore");
+  document.getElementById("delBtn").textContent=t("delete");
+  document.getElementById("reset").textContent=t("clear");
+  document.getElementById("closeFilters").textContent=t("closeFilters");
+  document.getElementById("sortLabel").textContent=t("sort");
+  var sort=document.getElementById("sort");
+  var sortKeys={merk:"sortBrand",prijs_asc:"sortPriceAsc",prijs_desc:"sortPriceDesc",wltp_desc:"sortWltpDesc",wltp_asc:"sortWltpAsc",piek_desc:"sortPeakDesc",piek_asc:"sortPeakAsc",nom_desc:"sortNomDesc",nom_asc:"sortNomAsc"};
+  Array.prototype.forEach.call(sort.options, function(o){o.textContent=t(sortKeys[o.value])});
+  document.querySelector('#viewSeg button[data-v="kaarten"]').textContent=t("cards");
+  document.querySelector('#viewSeg button[data-v="tabel"]').textContent=t("table");
+  document.querySelector('#zoomTabs button[data-side="ext"]').textContent=t("exterior");
+  document.querySelector('#zoomTabs button[data-side="int"]').textContent=t("interior");
+  document.getElementById("closeZoom").textContent=t("close");
+  document.getElementById("zoomPrev").setAttribute("aria-label", t("prevPhoto"));
+  document.getElementById("zoomNext").setAttribute("aria-label", t("nextPhoto"));
+  document.querySelectorAll("#langSwitch button").forEach(function(b){b.classList.toggle("on", b.getAttribute("data-lang")===LANG)});
+  FIELDS.forEach(function(f){
+    f.label=t(f.k==="prijs"?"price":f.k==="wltp"?"wltp":f.k==="piek"?"peak":"nom");
+    var input=document.getElementById(f.k+"_lo");
+    if(input) input.closest(".rng").querySelector("label.f").textContent=f.label;
+  });
+  if(CARS.length && document.getElementById("prijs_loT")){ fillCountryList(); refreshSavedList(); updFavBtn(); updRangeLabels(); footer(); render(); }
+}
+function setLang(lang, persist){
+  LANG=lang==="nl"?"nl":"en";
+  if(persist!==false){ try{localStorage.setItem(LANG_KEY, LANG)}catch(e){} }
+  applyLang();
+  if(!applying) hashFromState();
+}
+function fillCountryList(){
+  var lc={}, vlag={};
+  CARS.forEach(function(c){lc[c.land]=(lc[c.land]||0)+1; vlag[c.land]=c.vlag});
+  var landen=Object.keys(lc).sort(function(a,b){return landName(a).localeCompare(landName(b), LANG==="nl"?"nl":"en")});
+  document.getElementById("landen").innerHTML=landen.map(function(l){return '<label><input type="checkbox" data-land="'+esc(l)+'"'+(S.landen.has(l)?" checked":"")+'> '+esc(vlag[l]||"")+" "+esc(landName(l))+'<span class="cnt">'+lc[l]+'</span></label>'}).join("");
+}
 var S={q:"",status:"alle",merken:new Set(),landen:new Set(),inclUnk:true,onlyFavs:false,sort:"merk",view:"kaarten",
   r:{prijs:[null,null],wltp:[null,null],piek:[null,null],nom:[null,null]}, tsort:null};
 var applying=false;
@@ -233,13 +449,13 @@ function snapRange(f, lo, hi){
   return [a,b];
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
-function num(v){if(v==null)return"";var s=(Math.round(v*10)/10).toString().replace(".",",");return s}
-function euro(v){return "€ "+Math.round(v).toLocaleString("nl-NL")}
-function srcLink(b,kort){return b?'<span class="src"><a href="'+esc(b.url)+'" target="_blank" rel="noopener" title="Bron: '+esc(b.naam)+', geraadpleegd '+esc(b.datum)+'">bron: '+esc(kort||b.naam)+'</a></span>':''}
-function prijsTxt(c){return c.prijs==null?"onbekend":euro(c.prijs)}
-function wltpTxt(c){if(c.wltp_max==null)return"onbekend";return c.wltp_min!=null&&c.wltp_min!==c.wltp_max?c.wltp_min+"–"+c.wltp_max+" km":c.wltp_max+" km"}
-function piekTxt(c){return c.piek_kw==null?"onbekend":num(c.piek_kw)+" kW"+(c.piek_pk?" ("+c.piek_pk+" pk)":"")}
-function nomTxt(c){if(c.nominaal_bereik)return num(c.nominaal_min)+"–"+num(c.nominaal_max)+" kW";return c.nominaal_kw==null?"onbekend":num(c.nominaal_kw)+" kW"}
+function num(v){if(v==null)return"";var s=(Math.round(v*10)/10).toString();return LANG==="nl"?s.replace(".",","):s}
+function euro(v){var n=Math.round(v);return LANG==="nl"?("€ "+n.toLocaleString("nl-NL")):("€"+n.toLocaleString("en-GB"))}
+function srcLink(b,kort){return b?'<span class="src"><a href="'+esc(b.url)+'" target="_blank" rel="noopener" title="'+esc(t("source"))+esc(b.naam)+', '+esc(t("consulted"))+esc(b.datum)+'">'+esc(t("source"))+esc(kort||b.naam)+'</a></span>':''}
+function prijsTxt(c){return c.prijs==null?t("unknown"):euro(c.prijs)}
+function wltpTxt(c){if(c.wltp_max==null)return t("unknown");return c.wltp_min!=null&&c.wltp_min!==c.wltp_max?c.wltp_min+"–"+c.wltp_max+" km":c.wltp_max+" km"}
+function piekTxt(c){return c.piek_kw==null?t("unknown"):num(c.piek_kw)+" kW"+(c.piek_pk?" ("+c.piek_pk+" "+t("hp")+")":"")}
+function nomTxt(c){if(c.nominaal_bereik)return num(c.nominaal_min)+"–"+num(c.nominaal_max)+" kW";return c.nominaal_kw==null?t("unknown"):num(c.nominaal_kw)+" kW"}
 function nomKnown(c){return c.nominaal_kw!=null||c.nominaal_bereik}
 function fotoOf(c){return (c.foto||"").replace(/\.jpg$/, ".webp")}
 function showMsg(t){var el=document.getElementById("saveMsg"); if(!t){el.hidden=true;el.textContent="";return} el.hidden=false; el.textContent=t}
@@ -253,14 +469,18 @@ function loadStore(){
     var s=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]");
     SAVED=Array.isArray(s)?s:[];
   }catch(e){SAVED=[]}
+  try{
+    var lang=localStorage.getItem(LANG_KEY);
+    if(lang==="nl"||lang==="en") LANG=lang;
+  }catch(e){}
 }
 function saveFavs(){
   try{localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(FAV))); showMsg("")}
-  catch(e){showMsg("Favorieten konden niet worden bewaard in de browseropslag.")}
+  catch(e){showMsg(t("favSaveFail"))}
 }
 function saveSearches(){
   try{localStorage.setItem(SAVE_KEY, JSON.stringify(SAVED)); showMsg(""); return true}
-  catch(e){showMsg("De zoekopdracht kon niet worden bewaard: de browseropslag is vol of geblokkeerd."); return false}
+  catch(e){showMsg(t("searchSaveFail")); return false}
 }
 function snapshot(){
   return {q:S.q,status:S.status,merken:Array.from(S.merken),landen:Array.from(S.landen),inclUnk:S.inclUnk,onlyFavs:S.onlyFavs,sort:S.sort,view:S.view,
@@ -298,13 +518,13 @@ function syncUi(){
 }
 function updFavBtn(){
   var b=document.getElementById("favFilter");
-  b.textContent="Alleen favorieten ("+FAV.size+")";
+  b.textContent=t("favOnly")+" ("+FAV.size+")";
   b.classList.toggle("on", S.onlyFavs);
   b.setAttribute("aria-pressed", S.onlyFavs?"true":"false");
 }
 function refreshSavedList(){
   var sel=document.getElementById("savedList");
-  sel.innerHTML='<option value="">Kies een opgeslagen zoekopdracht…</option>'+SAVED.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join("");
+  sel.innerHTML='<option value="">'+esc(t("savedPick"))+'</option>'+SAVED.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join("");
 }
 function hashFromState(){
   var p=new URLSearchParams();
@@ -316,6 +536,7 @@ function hashFromState(){
   if(S.onlyFavs) p.set("fav","1");
   if(S.sort!=="merk") p.set("sort", S.sort);
   if(S.view!=="kaarten") p.set("view", S.view);
+  if(LANG==="nl") p.set("lang","nl");
   FIELDS.forEach(function(f){
     if(S.r[f.k][0]!==f.mn || S.r[f.k][1]!==f.mx) p.set(f.k, S.r[f.k][0]+"-"+S.r[f.k][1]);
   });
@@ -328,6 +549,7 @@ function stateFromHash(){
   var raw=location.hash.replace(/^#/,"");
   if(!raw) return null;
   var p=new URLSearchParams(raw);
+  if(p.get("lang")==="nl"||p.get("lang")==="en"){ LANG=p.get("lang"); try{localStorage.setItem(LANG_KEY, LANG)}catch(e){} applyLang(); }
   var st=snapshot();
   if(p.has("q")) st.q=p.get("q");
   if(p.has("status")) st.status=p.get("status");
@@ -351,9 +573,7 @@ function buildFilters(){
   CARS.forEach(function(c){mc[c.merk]=(mc[c.merk]||0)+1;lc[c.land]=(lc[c.land]||0)+1});
   var merken=Object.keys(mc).sort(function(a,b){return a.localeCompare(b,"nl")});
   document.getElementById("merken").innerHTML=merken.map(function(m){return '<label><input type="checkbox" data-merk="'+esc(m)+'"> '+esc(m)+'<span class="cnt">'+mc[m]+'</span></label>'}).join("");
-  var landen=Object.keys(lc).sort(function(a,b){return a.localeCompare(b,"nl")});
-  var vlag={};CARS.forEach(function(c){vlag[c.land]=c.vlag});
-  document.getElementById("landen").innerHTML=landen.map(function(l){return '<label><input type="checkbox" data-land="'+esc(l)+'"> '+esc(vlag[l]||"")+" "+esc(l)+'<span class="cnt">'+lc[l]+'</span></label>'}).join("");
+  fillCountryList();
   var html="";
   FIELDS.forEach(function(f){
     f.stops=fieldStops(f);
@@ -382,7 +602,7 @@ function updRangeLabels(){FIELDS.forEach(function(f){document.getElementById(f.k
 
 function normSearch(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 function haystack(c){
-  return " "+normSearch([c.merk,c.model,c.carrosserie,c.aandrijving,c.batterij,c.status,c.status_label,c.land,c.land_notitie,c.nominaal_notitie,c.verwacht_maand].filter(Boolean).join(" "))+" ";
+  return " "+normSearch([c.merk,c.model,c.carrosserie,c.aandrijving,c.batterij,c.status,c.status_label,c.land,c.land_notitie,c.nominaal_notitie,c.verwacht_maand,landName(c.land),LAND_EN[c.land],bodyName(c.carrosserie),BODY_EN[c.carrosserie],driveName(c.aandrijving),DRIVE_EN[c.aandrijving],statusText(c),"Available to order","Expected","Nu bestelbaar","Verwacht",translateNote(c.land_notitie),translateNote(c.nominaal_notitie)].filter(Boolean).join(" "))+" ";
 }
 function termHit(hay, term){
   var from=0, needle=" "+term;
@@ -441,75 +661,75 @@ function sorted(list){
   });
   return arr;
 }
-function nomTitle(c){var t=[];if(c.nominaal_rdw)t.push(c.nominaal_rdw);if(c.nominaal_notitie)t.push(c.nominaal_notitie);return t.join(". ")}
+function nomTitle(c){var bits=[];if(c.nominaal_rdw)bits.push(translateNote(c.nominaal_rdw));if(c.nominaal_notitie)bits.push(translateNote(c.nominaal_notitie));return bits.join(". ")}
 function linkBtns(c){
   var L=c.links||{}, h="";
-  if(L.model_url) h+='<a href="'+esc(L.model_url)+'" target="_blank" rel="noopener">Modelpagina</a>';
-  if(L.configurator_url) h+='<a href="'+esc(L.configurator_url)+'" target="_blank" rel="noopener">Configurator</a>';
+  if(L.model_url) h+='<a href="'+esc(L.model_url)+'" target="_blank" rel="noopener">'+esc(t("modelPage"))+'</a>';
+  if(L.configurator_url) h+='<a href="'+esc(L.configurator_url)+'" target="_blank" rel="noopener">'+esc(t("configurator"))+'</a>';
   return h?'<div class="links">'+h+'</div>':"";
 }
 function interiorInset(c){
   if(c.interieur_foto){
-    return '<button type="button" class="inset" data-enlarge="'+esc(c.id)+'" data-side="int" aria-label="Vergroot interieurfoto van '+esc(c.merk+" "+c.model)+'"><img src="'+esc(c.interieur_foto)+'" alt="Interieur van '+esc(c.merk+" "+c.model)+'" loading="lazy" width="320" height="180"><span class="lbl">Interieur</span></button>';
+    return '<button type="button" class="inset" data-enlarge="'+esc(c.id)+'" data-side="int" aria-label="'+esc(t("enlargeInt")+c.merk+" "+c.model)+'"><img src="'+esc(c.interieur_foto)+'" alt="'+esc(t("interior")+" "+t("of")+c.merk+" "+c.model)+'" loading="lazy" width="320" height="180"><span class="lbl">'+esc(t("interior"))+'</span></button>';
   }
-  return '<div class="inset missing" aria-label="Interieurfoto onbekend"><span>Interieurfoto onbekend</span></div>';
+  return '<div class="inset missing" aria-label="'+esc(t("interiorUnknown"))+'"><span>'+esc(t("interiorUnknown"))+'</span></div>';
 }
 function card(c){
   var b=c.bronnen, fav=FAV.has(String(c.id));
   function spec(k,v,unk,src,title){return '<div class="spec"'+(title?' title="'+esc(title)+'"':'')+'><div class="k">'+k+'</div><div class="v'+(unk?' unk':'')+'">'+esc(v)+'</div>'+src+'</div>'}
-  return '<article class="card" data-id="'+esc(c.id)+'"><div class="ph"><button type="button" class="extbtn" data-enlarge="'+esc(c.id)+'" data-side="ext" aria-label="Vergroot exterieurfoto van '+esc(c.merk+" "+c.model)+'"><img src="'+esc(fotoOf(c))+'" alt="Exterieur van '+esc(c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"></button><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span>'+
-   '<button type="button" class="favbtn'+(fav?" on":"")+'" data-fav="'+esc(c.id)+'" aria-label="'+(fav?"Verwijder uit favorieten":"Voeg toe aan favorieten")+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button>'+interiorInset(c)+'</div>'+
-   '<div class="body"><div class="brand"><span title="'+esc(c.land_notitie||("Merk uit "+c.land))+'">'+esc(c.vlag||"")+" "+esc(c.land||"")+'</span><span>·</span><span>'+esc(c.merk)+'</span></div>'+
+  return '<article class="card" data-id="'+esc(c.id)+'"><div class="ph"><button type="button" class="extbtn" data-enlarge="'+esc(c.id)+'" data-side="ext" aria-label="'+esc(t("enlargeExt")+c.merk+" "+c.model)+'"><img src="'+esc(fotoOf(c))+'" alt="'+esc(t("exterior")+" "+t("of")+c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"></button><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(statusText(c))+'</span>'+
+   '<button type="button" class="favbtn'+(fav?" on":"")+'" data-fav="'+esc(c.id)+'" aria-label="'+(fav?t("favRemove"):t("favAdd"))+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button>'+interiorInset(c)+'</div>'+
+   '<div class="body"><div class="brand"><span title="'+esc(translateNote(c.land_notitie)||(t("brandFrom")+landName(c.land)))+'">'+esc(c.vlag||"")+" "+esc(landName(c.land)||"")+'</span><span>·</span><span>'+esc(c.merk)+'</span></div>'+
    '<h3><button type="button" data-detail="'+esc(c.id)+'">'+esc(c.model)+'</button></h3><div class="specs">'+
-   spec("Vanafprijs",prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EV Database'),"Consumentenadviesprijs vanaf, volgens EV Database NL")+
-   spec("WLTP-actieradius",wltpTxt(c),c.wltp_max==null,srcLink(b.wltp,'EV Database'),c.wltp_min!==c.wltp_max?"Bereik van laagste tot hoogste WLTP-waarde (afhankelijk van o.a. velgmaat)":"")+
-   spec("Piekvermogen",piekTxt(c),c.piek_kw==null,srcLink(b.piek,'EV Database'),"Totaal vermogen volgens EV Database NL")+
-   spec("Nominaal vermogen",nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(c.nominaal_notitie||'')+'">geen RDW-koppeling</span>',nomTitle(c))+
-   '</div>'+(c.carrosserie||c.aandrijving?'<div class="note">'+esc([c.carrosserie,c.aandrijving,c.batterij].filter(Boolean).join(" · "))+'</div>':'')+
-   (c.nominaal_bereik&&c.nominaal_notitie?'<div class="note">'+esc(c.nominaal_notitie)+'</div>':'')+
-   (c.land_notitie?'<div class="note">'+esc(c.land_notitie)+'</div>':'')+
+   spec(t("price"),prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EV Database'),t("priceTitle"))+
+   spec(t("wltp"),wltpTxt(c),c.wltp_max==null,srcLink(b.wltp,'EV Database'),c.wltp_min!==c.wltp_max?t("wltpTitle"):"")+
+   spec(t("peak"),piekTxt(c),c.piek_kw==null,srcLink(b.piek,'EV Database'),t("peakTitle"))+
+   spec(t("nom"),nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(translateNote(c.nominaal_notitie)||'')+'">'+esc(t("noRdw"))+'</span>',nomTitle(c))+
+   '</div>'+(c.carrosserie||c.aandrijving?'<div class="note">'+esc([bodyName(c.carrosserie),driveName(c.aandrijving),c.batterij].filter(Boolean).join(" · "))+'</div>':'')+
+   (c.nominaal_bereik&&c.nominaal_notitie?'<div class="note">'+esc(translateNote(c.nominaal_notitie))+'</div>':'')+
+   (c.land_notitie?'<div class="note">'+esc(translateNote(c.land_notitie))+'</div>':'')+
    linkBtns(c)+
    '</div></article>';
 }
-var TCOLS=[["fav",""],["foto",""],["merk","Merk / model"],["status","Status"],["prijs","Vanafprijs"],["wltp","WLTP"],["piek","Piekvermogen"],["nom","Nominaal vermogen"],["links","Links"]];
+function tableCols(){return [["fav",""],["foto",""],["merk",LANG==="nl"?"Merk / model":"Brand / model"],["status","Status"],["prijs",t("price")],["wltp","WLTP"],["piek",t("peak")],["nom",t("nom")],["links",t("links")]];}
 function table(list){
-  var h='<div class="tablewrap"><table><thead><tr>'+TCOLS.map(function(t){var arrow=S.tsort&&S.tsort.k===t[0]?(S.tsort.dir===1?" ▲":" ▼"):"";var cls=["prijs","wltp","piek","nom"].indexOf(t[0])>=0?' class="num"':"";return '<th data-k="'+t[0]+'"'+cls+'>'+t[1]+arrow+'</th>'}).join("")+'</tr></thead><tbody>';
+  var h='<div class="tablewrap"><table><thead><tr>'+tableCols().map(function(col){var arrow=S.tsort&&S.tsort.k===col[0]?(S.tsort.dir===1?" ▲":" ▼"):"";var cls=["prijs","wltp","piek","nom"].indexOf(col[0])>=0?' class="num"':"";return '<th data-k="'+col[0]+'"'+cls+'>'+col[1]+arrow+'</th>'}).join("")+'</tr></thead><tbody>';
   h+=list.map(function(c){
     var b=c.bronnen, fav=FAV.has(String(c.id));
-    function td(v,unk,src,title){return '<td class="num"'+(title?' title="'+esc(title)+'"':'')+'>'+(unk?'<span class="unk">onbekend</span>':esc(v))+(src?'<br>'+src:'')+'</td>'}
-    var thumbs='<button type="button" data-enlarge="'+esc(c.id)+'" data-side="ext" style="display:block;padding:0;border:0;background:none;cursor:zoom-in"><img src="'+esc(fotoOf(c))+'" alt="Exterieur" loading="lazy"></button>';
-    if(c.interieur_foto) thumbs+='<button type="button" data-enlarge="'+esc(c.id)+'" data-side="int" style="display:block;margin-top:4px;padding:0;border:0;background:none;cursor:zoom-in"><img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy"></button>';
-    else thumbs+='<div class="src" style="margin-top:4px;white-space:normal;max-width:96px">Interieurfoto onbekend</div>';
+    function td(v,unk,src,title){return '<td class="num"'+(title?' title="'+esc(title)+'"':'')+'>'+(unk?'<span class="unk">'+esc(t("unknown"))+'</span>':esc(v))+(src?'<br>'+src:'')+'</td>'}
+    var thumbs='<button type="button" data-enlarge="'+esc(c.id)+'" data-side="ext" style="display:block;padding:0;border:0;background:none;cursor:zoom-in"><img src="'+esc(fotoOf(c))+'" alt="'+esc(t("exterior"))+'" loading="lazy"></button>';
+    if(c.interieur_foto) thumbs+='<button type="button" data-enlarge="'+esc(c.id)+'" data-side="int" style="display:block;margin-top:4px;padding:0;border:0;background:none;cursor:zoom-in"><img src="'+esc(c.interieur_foto)+'" alt="'+esc(t("interior"))+'" loading="lazy"></button>';
+    else thumbs+='<div class="src" style="margin-top:4px;white-space:normal;max-width:96px">'+esc(t("interiorUnknown"))+'</div>';
     return '<tr><td><button type="button" class="favbtn'+(fav?" on":"")+'" style="position:static;background:transparent" data-fav="'+esc(c.id)+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button></td>'+
-     '<td>'+thumbs+'</td><td class="nw"><button type="button" data-detail="'+esc(c.id)+'" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left"><b>'+esc(c.merk)+'</b><br>'+esc(c.model)+'</button><br><span class="src" title="'+esc(c.land_notitie||'')+'">'+esc(c.vlag||'')+' '+esc(c.land||'')+'</span></td>'+
-     '<td><span class="pill'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span></td>'+
+     '<td>'+thumbs+'</td><td class="nw"><button type="button" data-detail="'+esc(c.id)+'" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left"><b>'+esc(c.merk)+'</b><br>'+esc(c.model)+'</button><br><span class="src" title="'+esc(translateNote(c.land_notitie)||'')+'">'+esc(c.vlag||'')+' '+esc(landName(c.land)||'')+'</span></td>'+
+     '<td><span class="pill'+(c.status==="verwacht"?" verw":"")+'">'+esc(statusText(c))+'</span></td>'+
      td(prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EVDB'))+td(wltpTxt(c),c.wltp_max==null,srcLink(b.wltp,'EVDB'))+td(piekTxt(c),c.piek_kw==null,srcLink(b.piek,'EVDB'))+
-     td(nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(c.nominaal_notitie||'')+'">geen RDW-koppeling</span>',nomTitle(c))+
+     td(nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(translateNote(c.nominaal_notitie)||'')+'">'+esc(t("noRdw"))+'</span>',nomTitle(c))+
      '<td>'+(linkBtns(c)||'<span class="unk">—</span>')+'</td></tr>';
   }).join("");
   return h+'</tbody></table></div>';
 }
 function chips(){
   var bits=[];
-  if(S.q) bits.push(["q","Zoek: "+S.q]);
-  if(S.status!=="alle") bits.push(["status", S.status==="bestelbaar"?"Nu bestelbaar":"Verwacht"]);
-  if(S.onlyFavs) bits.push(["fav","Alleen favorieten"]);
+  if(S.q) bits.push(["q",t("searchChip")+S.q]);
+  if(S.status!=="alle") bits.push(["status", S.status==="bestelbaar"?t("available"):t("expected")]);
+  if(S.onlyFavs) bits.push(["fav",t("favOnly")]);
   S.merken.forEach(function(m){bits.push(["merk:"+m, m])});
-  S.landen.forEach(function(l){bits.push(["land:"+l, l])});
+  S.landen.forEach(function(l){bits.push(["land:"+l, landName(l)])});
   FIELDS.forEach(function(f){
     if(S.r[f.k][0]!==f.mn || S.r[f.k][1]!==f.mx) bits.push([f.k, f.label+": "+f.fmt(S.r[f.k][0])+" – "+f.fmt(S.r[f.k][1])]);
   });
-  if(!S.inclUnk) bits.push(["unk","Zonder onbekend"]);
+  if(!S.inclUnk) bits.push(["unk",t("withoutUnknown")]);
   document.getElementById("chips").innerHTML=bits.map(function(b){return '<button type="button" class="chip" data-chip="'+esc(b[0])+'">'+esc(b[1])+' ×</button>'}).join("");
   var n=bits.length;
-  document.getElementById("openFilters").textContent=n?("Filters ("+n+")"):"Filters";
+  document.getElementById("openFilters").textContent=n?(t("filters")+" ("+n+")"):t("filters");
 }
 function render(){
   var list=sorted(CARS.filter(passes));
-  document.getElementById("count").textContent=list.length+" van "+CARS.length+" uitvoeringen · "+FAV.size+" favoriet"+(FAV.size===1?"":"en");
+  document.getElementById("count").textContent=(FAV.size===1?t("count"):t("countPlural")).replace("{n}", list.length).replace("{total}", CARS.length).replace("{fav}", FAV.size);
   chips();
   var out=document.getElementById("out");
-  if(!list.length){out.innerHTML='<div class="empty">Geen auto\'s voldoen aan deze filters.</div>';return}
+  if(!list.length){out.innerHTML='<div class="empty">'+esc(t("empty"))+'</div>';return}
   out.innerHTML=S.view==="kaarten"?'<div class="cards">'+list.map(card).join("")+'</div>':table(list);
   if(S.view==="tabel"){out.querySelectorAll("th[data-k]").forEach(function(th){th.addEventListener("click",function(){var k=th.getAttribute("data-k");if(k==="foto"||k==="fav"||k==="links")return;if(S.tsort&&S.tsort.k===k)S.tsort.dir=-S.tsort.dir;else S.tsort={k:k,dir:(k==="merk"||k==="land"||k==="status"||k==="prijs")?1:-1};changed()})})}
 }
@@ -517,14 +737,14 @@ function changed(){ if(!applying) hashFromState(); render(); }
 function carById(id){for(var i=0;i<CARS.length;i++) if(String(CARS[i].id)===String(id)) return CARS[i]; return null}
 function openDetail(id){
   var c=carById(id); if(!c) return;
-  var photos='<div class="photos"><figure style="margin:0"><img src="'+esc(fotoOf(c))+'" alt="Exterieur"><figcaption class="src">Exterieur</figcaption></figure>';
-  if(c.interieur_foto) photos+='<figure style="margin:0"><img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy"><figcaption class="src">Interieur</figcaption></figure>';
-  else photos+='<figure style="margin:0"><div class="inset missing" style="position:static;width:100%;max-width:none;aspect-ratio:16/9"><span>Interieurfoto onbekend</span></div><figcaption class="src">Interieur</figcaption></figure>';
+  var photos='<div class="photos"><figure style="margin:0"><img src="'+esc(fotoOf(c))+'" alt="'+esc(t("exterior"))+'"><figcaption class="src">'+esc(t("exterior"))+'</figcaption></figure>';
+  if(c.interieur_foto) photos+='<figure style="margin:0"><img src="'+esc(c.interieur_foto)+'" alt="'+esc(t("interior"))+'" loading="lazy"><figcaption class="src">'+esc(t("interior"))+'</figcaption></figure>';
+  else photos+='<figure style="margin:0"><div class="inset missing" style="position:static;width:100%;max-width:none;aspect-ratio:16/9"><span>'+esc(t("interiorUnknown"))+'</span></div><figcaption class="src">'+esc(t("interior"))+'</figcaption></figure>';
   photos+='</div>';
-  document.getElementById("detailBody").innerHTML='<button type="button" id="closeDetail" style="float:right">Sluiten</button>'+
+  document.getElementById("detailBody").innerHTML='<button type="button" id="closeDetail" style="float:right">'+esc(t("close"))+'</button>'+
     '<div class="brand">'+esc(c.merk)+'</div><h2>'+esc(c.model)+'</h2>'+photos+
-    '<p>'+esc([c.status_label,c.carrosserie,c.aandrijving,c.batterij].filter(Boolean).join(" · "))+'</p>'+
-    '<p>Vanafprijs: '+esc(prijsTxt(c))+' · WLTP: '+esc(wltpTxt(c))+' · Piek: '+esc(piekTxt(c))+' · Nominaal: '+esc(nomTxt(c))+'</p>'+
+    '<p>'+esc([statusText(c),bodyName(c.carrosserie),driveName(c.aandrijving),c.batterij].filter(Boolean).join(" · "))+'</p>'+
+    '<p>'+esc(t("price"))+': '+esc(prijsTxt(c))+' · WLTP: '+esc(wltpTxt(c))+' · '+esc(LANG==="nl"?"Piek":"Peak")+': '+esc(piekTxt(c))+' · '+esc(LANG==="nl"?"Nominaal":"Nominal")+': '+esc(nomTxt(c))+'</p>'+
     linkBtns(c);
   document.getElementById("detail").showModal();
   document.getElementById("closeDetail").onclick=function(){document.getElementById("detail").close()};
@@ -537,9 +757,9 @@ function renderZoom(){
   if(sides.indexOf(ZOOM.side)<0) ZOOM.side="ext";
   var interior=ZOOM.side==="int";
   var src=interior?c.interieur_foto:fotoOf(c);
-  var label=interior?"Interieur":"Exterieur";
+  var label=interior?t("interior"):t("exterior");
   document.getElementById("zoomImg").src=src;
-  document.getElementById("zoomImg").alt=label+" van "+c.merk+" "+c.model;
+  document.getElementById("zoomImg").alt=label+" "+t("of")+c.merk+" "+c.model;
   document.getElementById("zoomCap").textContent=c.merk+" "+c.model+" · "+label;
   var canSwitch=sides.length>1;
   document.getElementById("zoomTabs").hidden=!canSwitch;
@@ -605,21 +825,21 @@ function bind(){
   });
   document.getElementById("saveBtn").addEventListener("click",function(){
     var name=(document.getElementById("saveName").value||"").trim();
-    if(!name){showMsg("Geef de zoekopdracht eerst een naam."); return}
+    if(!name){showMsg(t("nameFirst")); return}
     var existing=SAVED.findIndex(function(s){return s.name===name});
     var item={name:name, state:snapshot(), savedAt:new Date().toISOString()};
     if(existing>=0) SAVED[existing]=item; else SAVED.push(item);
-    if(saveSearches()){refreshSavedList(); document.getElementById("saveName").value=""; showMsg("Zoekopdracht “"+name+"” is opgeslagen.")}
+    if(saveSearches()){refreshSavedList(); document.getElementById("saveName").value=""; showMsg(t("savedOk").replace("{name}", name))}
   });
   document.getElementById("loadBtn").addEventListener("click",function(){
     var i=document.getElementById("savedList").value;
-    if(i===""){showMsg("Kies eerst een opgeslagen zoekopdracht."); return}
-    applyState(SAVED[+i].state); changed(); showMsg("Zoekopdracht hersteld.");
+    if(i===""){showMsg(t("pickFirst")); return}
+    applyState(SAVED[+i].state); changed(); showMsg(t("restored"));
   });
   document.getElementById("delBtn").addEventListener("click",function(){
     var i=document.getElementById("savedList").value;
-    if(i===""){showMsg("Kies eerst een opgeslagen zoekopdracht."); return}
-    SAVED.splice(+i,1); saveSearches(); refreshSavedList(); showMsg("Zoekopdracht verwijderd.");
+    if(i===""){showMsg(t("pickFirst")); return}
+    SAVED.splice(+i,1); saveSearches(); refreshSavedList(); showMsg(t("deleted"));
   });
   document.getElementById("closeZoom").addEventListener("click",function(){document.getElementById("zoom").close()});
   document.getElementById("zoom").addEventListener("click",function(e){if(e.target.id==="zoom") document.getElementById("zoom").close()});
@@ -633,26 +853,42 @@ function bind(){
     if(e.key==="ArrowLeft"){e.preventDefault(); shiftZoom(-1)}
     else if(e.key==="ArrowRight"){e.preventDefault(); shiftZoom(1)}
   });
+  document.getElementById("langSwitch").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-lang]"); if(!b) return;
+    setLang(b.getAttribute("data-lang"));
+  });
   window.addEventListener("hashchange",function(){var st=stateFromHash(); if(st){applyState(st); render()}});
 }
 function footer(){
   var b=DATA.bronnen;
-  document.getElementById("foot").innerHTML='<h2>Bronnen en uitleg</h2><ul>'+
-   '<li><b>Modellenlijst, vanafprijs, WLTP en piekvermogen:</b> <a href="'+esc(b.evdb.url)+'" target="_blank" rel="noopener">EV Database NL</a>, geraadpleegd '+esc(b.evdb.datum)+'. Opgenomen zijn uitvoeringen die daar als bestelbaar staan, plus uitvoeringen die als verwacht/voorbestelling staan; uit productie genomen uitvoeringen zijn weggelaten. Prijzen zijn consumentenadviesprijzen "vanaf".</li>'+
-   '<li><b>WLTP-bereik:</b> als een uitvoering meerdere WLTP-waarden heeft (bijvoorbeeld door velgmaat), staat het bereik van de laagste tot de hoogste waarde. Voor sorteren en filteren telt het bereik mee zodra het overlapt met het gekozen filter.</li>'+
-   '<li><b>Nominaal vermogen:</b> <a href="'+esc(b.rdw.url)+'" target="_blank" rel="noopener">RDW Open Data</a>, dataset "Gekentekende voertuigen brandstof" (8ys7-d773), veld <i>nominaal_continu_maximumvermogen</i>, gekoppeld via het kenteken aan "Gekentekende voertuigen" (m9d7-ebf2) op merk, handelsbenaming en waar nodig type/variant, en gecontroleerd op piekvermogen. Geraadpleegd '+esc(b.rdw.datum)+'. Als de RDW voor één uitvoering meerdere waarden vermeldt, staat er een bereik. Is de koppeling niet eenduidig of zijn er nog geen registraties, dan staat er "onbekend".</li>'+
-   '<li><b>Land van herkomst</b> is het land waar het merk vandaan komt, niet waar de auto gebouwd wordt. Beweeg over de vlag voor een toelichting bij merken met een andere eigenaar.</li>'+
-   '<li>"Onbekend" staat bij sorteren altijd onderaan en telt niet als getal bij filteren; met het vinkje links bepaal je of die auto\'s toch zichtbaar blijven.</li>'+
-   '<li>Zoeken kijkt naar merk, model, carrosserie, aandrijving, batterij, status, land en toelichtingen. Alle ingevoerde woorden moeten voorkomen, en een woord telt vanaf het begin van een kenmerk (bijvoorbeeld “Model Y” of “84 kWh”).</li>'+
-   '<li>Favorieten en opgeslagen zoekopdrachten blijven in deze browser bewaard (lokale opslag). De huidige filters staan ook in de adresbalk, zodat je een weergave kunt delen.</li>'+
-   '<li>Foto\'s: EV Database NL. Een interieurfoto wordt alleen getoond als die in de galerij als interieur is herkend. Officiële model- en configuratorlinks staan er alleen bij als de Nederlandse pagina bereikbaar is. Gegevens gegenereerd op '+esc(DATA.gegenereerd)+'.</li></ul>';
+  if(LANG==="nl"){
+    document.getElementById("foot").innerHTML='<h2>Bronnen en uitleg</h2><ul>'+
+     '<li><b>Modellenlijst, vanafprijs, WLTP en piekvermogen:</b> <a href="'+esc(b.evdb.url)+'" target="_blank" rel="noopener">EV Database NL</a>, geraadpleegd '+esc(b.evdb.datum)+'. Opgenomen zijn uitvoeringen die daar als bestelbaar staan, plus uitvoeringen die als verwacht/voorbestelling staan; uit productie genomen uitvoeringen zijn weggelaten. Prijzen zijn consumentenadviesprijzen "vanaf".</li>'+
+     '<li><b>WLTP-bereik:</b> als een uitvoering meerdere WLTP-waarden heeft (bijvoorbeeld door velgmaat), staat het bereik van de laagste tot de hoogste waarde. Voor sorteren en filteren telt het bereik mee zodra het overlapt met het gekozen filter.</li>'+
+     '<li><b>Nominaal vermogen:</b> <a href="'+esc(b.rdw.url)+'" target="_blank" rel="noopener">RDW Open Data</a>, dataset "Gekentekende voertuigen brandstof" (8ys7-d773), veld <i>nominaal_continu_maximumvermogen</i>, gekoppeld via het kenteken aan "Gekentekende voertuigen" (m9d7-ebf2) op merk, handelsbenaming en waar nodig type/variant, en gecontroleerd op piekvermogen. Geraadpleegd '+esc(b.rdw.datum)+'. Als de RDW voor één uitvoering meerdere waarden vermeldt, staat er een bereik. Is de koppeling niet eenduidig of zijn er nog geen registraties, dan staat er "onbekend".</li>'+
+     '<li><b>Land van herkomst</b> is het land waar het merk vandaan komt, niet waar de auto gebouwd wordt. Beweeg over de vlag voor een toelichting bij merken met een andere eigenaar.</li>'+
+     '<li>"Onbekend" staat bij sorteren altijd onderaan en telt niet als getal bij filteren; met het vinkje links bepaal je of die auto\'s toch zichtbaar blijven.</li>'+
+     '<li>Zoeken kijkt naar merk, model, carrosserie, aandrijving, batterij, status, land en toelichtingen. Alle ingevoerde woorden moeten voorkomen, en een woord telt vanaf het begin van een kenmerk (bijvoorbeeld “Model Y” of “84 kWh”).</li>'+
+     '<li>Favorieten en opgeslagen zoekopdrachten blijven in deze browser bewaard (lokale opslag). De huidige filters staan ook in de adresbalk, zodat je een weergave kunt delen.</li>'+
+     '<li>Foto\'s: EV Database NL. Een interieurfoto wordt alleen getoond als die in de galerij als interieur is herkend. Officiële model- en configuratorlinks staan er alleen bij als de Nederlandse pagina bereikbaar is. Gegevens gegenereerd op '+esc(DATA.gegenereerd)+'.</li></ul>';
+    return;
+  }
+  document.getElementById("foot").innerHTML='<h2>Sources and notes</h2><ul>'+
+   '<li><b>Model list, starting price, WLTP and peak power:</b> <a href="'+esc(b.evdb.url)+'" target="_blank" rel="noopener">EV Database NL</a>, consulted '+esc(b.evdb.datum)+'. Included versions are those listed there as available to order, plus versions listed as expected or pre-order. Discontinued versions are left out. Prices are recommended retail prices “from”.</li>'+
+   '<li><b>WLTP range:</b> if a version has several WLTP values (for example because of wheel size), the page shows the range from the lowest to the highest value. For sorting and filtering, the range counts as soon as it overlaps the chosen filter.</li>'+
+   '<li><b>Nominal power:</b> <a href="'+esc(b.rdw.url)+'" target="_blank" rel="noopener">RDW Open Data</a>, dataset “Gekentekende voertuigen brandstof” (8ys7-d773), field <i>nominaal_continu_maximumvermogen</i>, matched via the licence plate to “Gekentekende voertuigen” (m9d7-ebf2) on brand, trade name and, where needed, type/variant, and checked against peak power. Consulted '+esc(b.rdw.datum)+'. If RDW lists several values for one version, a range is shown. If the match is not unambiguous or there are no registrations yet, the value is “unknown”.</li>'+
+   '<li><b>Country of origin</b> is the country the brand comes from, not where the car is built. Hover the flag for a note on brands with a different owner.</li>'+
+   '<li>“Unknown” always sorts last and does not count as a number when filtering. The checkbox on the left decides whether those cars stay visible.</li>'+
+   '<li>Search looks at brand, model, body style, drivetrain, battery, status, country and notes. Every entered word must match, and a word counts from the start of a characteristic (for example “Model Y” or “84 kWh”).</li>'+
+   '<li>Favourites and saved searches stay in this browser (local storage). The current filters are also in the address bar, so a view can be shared.</li>'+
+   '<li>Photos: EV Database NL. An interior photo is shown only when it was identified as an interior in the gallery. Official model and configurator links are shown only when the Dutch page is reachable. Data generated on '+esc(DATA.gegenereerd)+'.</li></ul>';
 }
 fetch("data.json").then(function(r){return r.json()}).then(function(d){
   DATA=d;CARS=d.autos.map(function(c){c.foto=fotoOf(c);return c});
-  loadStore(); buildFilters(); bind(); footer(); refreshSavedList();
+  loadStore(); applyLang(); buildFilters(); applyLang(); bind(); footer(); refreshSavedList();
   var st=stateFromHash(); if(st) applyState(st); else syncUi();
   hashFromState(); render();
-}).catch(function(e){document.getElementById("out").innerHTML='<div class="empty">De gegevens konden niet worden geladen (data.json). Open de pagina via een webserver, niet als lokaal bestand.</div>'});
+}).catch(function(e){document.getElementById("out").innerHTML='<div class="empty">'+esc(t("loadFail"))+'</div>'});
 })();
 </script>
 </body>

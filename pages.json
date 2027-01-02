@@ -28,10 +28,10 @@
     "updated": "2026-12-01"
   },
   {
-    "title": "Elektrische auto's Nederland 2027",
+    "title": "Electric cars in the Netherlands 2027",
     "path": "ev-overzicht/",
     "bot": "ev-overzicht",
-    "description": "Alle EV's die in 2027 in NL te koop zijn, met prijs, WLTP, piek- en nominaal vermogen (RDW)",
+    "description": "All EVs on sale in the Netherlands in 2027, with price, WLTP range, peak power and nominal power (RDW)",
     "updated": "2027-01-02"
   }
 ]
