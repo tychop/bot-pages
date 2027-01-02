@@ -202,11 +202,36 @@ var S={q:"",status:"alle",merken:new Set(),landen:new Set(),inclUnk:true,onlyFav
   r:{prijs:[null,null],wltp:[null,null],piek:[null,null],nom:[null,null]}, tsort:null};
 var applying=false;
 var FIELDS=[
- {k:"prijs",label:"Vanafprijs",step:1000,get:function(c){return c.prijs},fmt:function(v){return euro(v)}},
- {k:"wltp",label:"WLTP-actieradius",step:10,get:function(c){return c.wltp_max},fmt:function(v){return v+" km"}},
- {k:"piek",label:"Piekvermogen",step:5,get:function(c){return c.piek_kw},fmt:function(v){return num(v)+" kW"}},
- {k:"nom",label:"Nominaal vermogen",step:5,get:function(c){return c.nominaal_max},fmt:function(v){return num(v)+" kW"}}
+ {k:"prijs",label:"Vanafprijs",get:function(c){return c.prijs},vals:function(c){return [c.prijs]},fmt:function(v){return euro(v)}},
+ {k:"wltp",label:"WLTP-actieradius",get:function(c){return c.wltp_max},vals:function(c){return [c.wltp_min,c.wltp_max]},fmt:function(v){return v+" km"}},
+ {k:"piek",label:"Piekvermogen",get:function(c){return c.piek_kw},vals:function(c){return [c.piek_kw]},fmt:function(v){return num(v)+" kW"}},
+ {k:"nom",label:"Nominaal vermogen",get:function(c){return c.nominaal_max},vals:function(c){return [c.nominaal_kw,c.nominaal_min,c.nominaal_max]},fmt:function(v){return num(v)+" kW"}}
 ];
+function fieldStops(f){
+  var seen={}, out=[];
+  CARS.forEach(function(c){
+    f.vals(c).forEach(function(v){
+      if(v==null||seen[v]) return;
+      seen[v]=1; out.push(+v);
+    });
+  });
+  out.sort(function(a,b){return a-b});
+  return out;
+}
+function stopIndex(f, v){
+  var stops=f.stops||[], best=0, dist=Infinity;
+  for(var i=0;i<stops.length;i++){
+    var d=Math.abs(stops[i]-v);
+    if(d<dist){dist=d; best=i}
+  }
+  return best;
+}
+function snapRange(f, lo, hi){
+  if(!f.stops||!f.stops.length) return [f.mn,f.mx];
+  var a=f.stops[stopIndex(f, +lo)], b=f.stops[stopIndex(f, +hi)];
+  if(a>b){var t=a; a=b; b=t}
+  return [a,b];
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
 function num(v){if(v==null)return"";var s=(Math.round(v*10)/10).toString().replace(".",",");return s}
 function euro(v){return "€ "+Math.round(v).toLocaleString("nl-NL")}
@@ -250,10 +275,8 @@ function applyState(st){
   S.tsort=st.tsort&&st.tsort.k?{k:st.tsort.k,dir:st.tsort.dir===-1?-1:1}:null;
   FIELDS.forEach(function(f){
     var r=st.r&&st.r[f.k];
-    if(r&&r.length===2&&r[0]!=null&&r[1]!=null){
-      S.r[f.k]=[Math.max(f.mn, Math.min(+r[0], f.mx)), Math.max(f.mn, Math.min(+r[1], f.mx))];
-      if(S.r[f.k][0]>S.r[f.k][1]) S.r[f.k]=[f.mn,f.mx];
-    } else S.r[f.k]=[f.mn,f.mx];
+    if(r&&r.length===2&&r[0]!=null&&r[1]!=null) S.r[f.k]=snapRange(f, r[0], r[1]);
+    else S.r[f.k]=[f.mn,f.mx];
   });
   syncUi();
   applying=false;
@@ -267,8 +290,8 @@ function syncUi(){
   document.querySelectorAll("#merken input[data-merk]").forEach(function(x){x.checked=S.merken.has(x.getAttribute("data-merk"))});
   document.querySelectorAll("#landen input[data-land]").forEach(function(x){x.checked=S.landen.has(x.getAttribute("data-land"))});
   FIELDS.forEach(function(f){
-    document.getElementById(f.k+"_lo").value=S.r[f.k][0];
-    document.getElementById(f.k+"_hi").value=S.r[f.k][1];
+    document.getElementById(f.k+"_lo").value=stopIndex(f, S.r[f.k][0]);
+    document.getElementById(f.k+"_hi").value=stopIndex(f, S.r[f.k][1]);
   });
   updRangeLabels();
   updFavBtn();
@@ -317,7 +340,7 @@ function stateFromHash(){
   FIELDS.forEach(function(f){
     if(!p.has(f.k)) return;
     var parts=p.get(f.k).split("-");
-    if(parts.length===2) st.r[f.k]=[+parts[0], +parts[1]];
+    if(parts.length===2) st.r[f.k]=snapRange(f, parts[0], parts[1]);
   });
   if(p.has("tsort")){var t=p.get("tsort").split(":"); st.tsort={k:t[0], dir:t[1]==="-1"?-1:1}}
   return st;
@@ -333,20 +356,22 @@ function buildFilters(){
   document.getElementById("landen").innerHTML=landen.map(function(l){return '<label><input type="checkbox" data-land="'+esc(l)+'"> '+esc(vlag[l]||"")+" "+esc(l)+'<span class="cnt">'+lc[l]+'</span></label>'}).join("");
   var html="";
   FIELDS.forEach(function(f){
-    var vals=CARS.map(f.get).filter(function(v){return v!=null});
-    var mn=Math.floor(Math.min.apply(null,vals)/f.step)*f.step, mx=Math.ceil(Math.max.apply(null,vals)/f.step)*f.step;
-    f.mn=mn;f.mx=mx;S.r[f.k]=[mn,mx];
+    f.stops=fieldStops(f);
+    f.mn=f.stops[0]; f.mx=f.stops[f.stops.length-1];
+    S.r[f.k]=[f.mn,f.mx];
+    var last=f.stops.length-1;
     html+='<div class="rng"><label class="f">'+f.label+'</label>'+
-      '<input type="range" id="'+f.k+'_lo" min="'+mn+'" max="'+mx+'" step="'+f.step+'" value="'+mn+'">'+
-      '<input type="range" id="'+f.k+'_hi" min="'+mn+'" max="'+mx+'" step="'+f.step+'" value="'+mx+'">'+
+      '<input type="range" id="'+f.k+'_lo" min="0" max="'+last+'" step="1" value="0">'+
+      '<input type="range" id="'+f.k+'_hi" min="0" max="'+last+'" step="1" value="'+last+'">'+
       '<div class="vals"><span id="'+f.k+'_loT"></span><span id="'+f.k+'_hiT"></span></div></div>';
   });
   document.getElementById("ranges").innerHTML=html;
   FIELDS.forEach(function(f){
     ["lo","hi"].forEach(function(side){
       document.getElementById(f.k+"_"+side).addEventListener("input",function(e){
-        var v=+e.target.value, r=S.r[f.k];
-        if(side==="lo"){r[0]=Math.min(v,r[1]);e.target.value=r[0]}else{r[1]=Math.max(v,r[0]);e.target.value=r[1]}
+        var i=+e.target.value, r=S.r[f.k], lo=stopIndex(f,r[0]), hi=stopIndex(f,r[1]);
+        if(side==="lo"){lo=Math.min(i,hi); e.target.value=lo}else{hi=Math.max(i,lo); e.target.value=hi}
+        r[0]=f.stops[lo]; r[1]=f.stops[hi];
         updRangeLabels(); changed();
       });
     });
