@@ -44,13 +44,18 @@ button.on,button.primary{background:var(--accent);border-color:var(--accent);col
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .card .ph{position:relative;aspect-ratio:16/9;background:var(--bg)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#111}
+.card .ph>img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;z-index:1;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#111}
 .badge.verw{background:#fff4dc;color:#7a4d00}
-.favbtn{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#9aa3af;font-size:18px;line-height:1;padding:0}
+.favbtn{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#9aa3af;font-size:18px;line-height:1;padding:0}
 .favbtn.on{color:var(--fav)}
-.phacts{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
-.phacts button{padding:4px 8px;font-size:12px;background:rgba(255,255,255,.92);color:#111}
+.inset{position:absolute;right:10px;bottom:10px;z-index:1;width:38%;max-width:156px;aspect-ratio:16/9;padding:0;border:2px solid rgba(255,255,255,.94);border-radius:10px;overflow:hidden;background:var(--paper);box-shadow:0 6px 16px rgba(16,24,40,.28);cursor:zoom-in}
+.inset img{width:100%;height:100%;object-fit:cover;display:block}
+.inset .lbl{position:absolute;left:6px;bottom:5px;font-size:10px;font-weight:650;letter-spacing:.01em;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;pointer-events:none}
+.inset.missing{display:flex;align-items:center;justify-content:center;cursor:default;background:color-mix(in srgb,var(--paper) 82%, var(--bg));border-color:rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(16,24,40,.16)}
+.inset.missing span{font-size:11px;line-height:1.25;text-align:center;color:var(--ink2);padding:6px 8px}
+#zoom img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--bg);display:block}
+#zoom .cap{margin:8px 0 0;color:var(--ink2);font-size:13px}
 .card .body{padding:14px 16px 16px}
 .brand{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
 .card h3{margin:2px 0 10px;font-size:18px;line-height:1.25}
@@ -95,6 +100,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   .drawer-bg.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
   aside.open{display:block;position:fixed;z-index:31;top:0;left:0;bottom:0;width:min(360px,92vw);max-height:none;border-radius:0;overflow:auto}
   .dlg .photos{grid-template-columns:1fr}
+  .inset{width:42%;max-width:148px}
+  .inset.missing span{font-size:10.5px;padding:5px 6px}
   header.top, .quick-in, .chips, .layout, footer{padding-left:14px;padding-right:14px}
 }
 </style>
@@ -164,10 +171,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <footer id="foot"></footer>
 <dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
+<dialog id="zoom"><div class="dlg"><button type="button" id="closeZoom" style="float:right">Sluiten</button><img id="zoomImg" alt="Interieur"><p class="cap" id="zoomCap">Interieur</p></div></dialog>
 <script>
 (function(){
 "use strict";
-var DATA=null, CARS=[], FAV=new Set(), SAVED=[], PHOTO={};
+var DATA=null, CARS=[], FAV=new Set(), SAVED=[];
 var FAV_KEY="evz_favorites", SAVE_KEY="evz_saved_searches";
 var S={q:"",merkq:"",status:"alle",merken:new Set(),landen:new Set(),inclUnk:true,onlyFavs:false,sort:"merk",view:"kaarten",
   r:{prijs:[null,null],wltp:[null,null],piek:[null,null],nom:[null,null]}, tsort:null};
@@ -394,21 +402,17 @@ function linkBtns(c){
   if(L.configurator_url) h+='<a href="'+esc(L.configurator_url)+'" target="_blank" rel="noopener">Configurator</a>';
   return h?'<div class="links">'+h+'</div>':"";
 }
-function photoSrc(c){
-  var mode=PHOTO[c.id]||"ext";
-  if(mode==="int" && c.interieur_foto) return c.interieur_foto;
-  return fotoOf(c);
+function interiorInset(c){
+  if(c.interieur_foto){
+    return '<button type="button" class="inset" data-enlarge="'+esc(c.id)+'" aria-label="Vergroot interieurfoto van '+esc(c.merk+" "+c.model)+'"><img src="'+esc(c.interieur_foto)+'" alt="Interieur van '+esc(c.merk+" "+c.model)+'" loading="lazy" width="320" height="180"><span class="lbl">Interieur</span></button>';
+  }
+  return '<div class="inset missing" aria-label="Interieurfoto onbekend"><span>Interieurfoto onbekend</span></div>';
 }
 function card(c){
   var b=c.bronnen, fav=FAV.has(String(c.id));
   function spec(k,v,unk,src,title){return '<div class="spec"'+(title?' title="'+esc(title)+'"':'')+'><div class="k">'+k+'</div><div class="v'+(unk?' unk':'')+'">'+esc(v)+'</div>'+src+'</div>'}
-  var acts="";
-  if(c.interieur_foto){
-    var mode=PHOTO[c.id]||"ext";
-    acts='<div class="phacts"><button type="button" data-photo="ext" data-id="'+esc(c.id)+'" class="'+(mode==="ext"?"on":"")+'">Exterieur</button><button type="button" data-photo="int" data-id="'+esc(c.id)+'" class="'+(mode==="int"?"on":"")+'">Interieur</button></div>';
-  }
-  return '<article class="card" data-id="'+esc(c.id)+'"><div class="ph"><img src="'+esc(photoSrc(c))+'" alt="'+esc(c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span>'+
-   '<button type="button" class="favbtn'+(fav?" on":"")+'" data-fav="'+esc(c.id)+'" aria-label="'+(fav?"Verwijder uit favorieten":"Voeg toe aan favorieten")+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button>'+acts+'</div>'+
+  return '<article class="card" data-id="'+esc(c.id)+'"><div class="ph"><img src="'+esc(fotoOf(c))+'" alt="Exterieur van '+esc(c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span>'+
+   '<button type="button" class="favbtn'+(fav?" on":"")+'" data-fav="'+esc(c.id)+'" aria-label="'+(fav?"Verwijder uit favorieten":"Voeg toe aan favorieten")+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button>'+interiorInset(c)+'</div>'+
    '<div class="body"><div class="brand"><span title="'+esc(c.land_notitie||("Merk uit "+c.land))+'">'+esc(c.vlag||"")+" "+esc(c.land||"")+'</span><span>·</span><span>'+esc(c.merk)+'</span></div>'+
    '<h3><button type="button" data-detail="'+esc(c.id)+'">'+esc(c.model)+'</button></h3><div class="specs">'+
    spec("Vanafprijs",prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EV Database'),"Consumentenadviesprijs vanaf, volgens EV Database NL")+
@@ -427,8 +431,9 @@ function table(list){
   h+=list.map(function(c){
     var b=c.bronnen, fav=FAV.has(String(c.id));
     function td(v,unk,src,title){return '<td class="num"'+(title?' title="'+esc(title)+'"':'')+'>'+(unk?'<span class="unk">onbekend</span>':esc(v))+(src?'<br>'+src:'')+'</td>'}
-    var thumbs='<img src="'+esc(fotoOf(c))+'" alt="" loading="lazy">';
-    if(c.interieur_foto) thumbs+='<img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy" style="margin-top:4px">';
+    var thumbs='<img src="'+esc(fotoOf(c))+'" alt="Exterieur" loading="lazy">';
+    if(c.interieur_foto) thumbs+='<button type="button" data-enlarge="'+esc(c.id)+'" style="display:block;margin-top:4px;padding:0;border:0;background:none;cursor:zoom-in"><img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy"></button>';
+    else thumbs+='<div class="src" style="margin-top:4px;white-space:normal;max-width:96px">Interieurfoto onbekend</div>';
     return '<tr><td><button type="button" class="favbtn'+(fav?" on":"")+'" style="position:static;background:transparent" data-fav="'+esc(c.id)+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button></td>'+
      '<td>'+thumbs+'</td><td class="nw"><button type="button" data-detail="'+esc(c.id)+'" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left"><b>'+esc(c.merk)+'</b><br>'+esc(c.model)+'</button><br><span class="src" title="'+esc(c.land_notitie||'')+'">'+esc(c.vlag||'')+' '+esc(c.land||'')+'</span></td>'+
      '<td><span class="pill'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span></td>'+
@@ -468,6 +473,7 @@ function openDetail(id){
   var c=carById(id); if(!c) return;
   var photos='<div class="photos"><figure style="margin:0"><img src="'+esc(fotoOf(c))+'" alt="Exterieur"><figcaption class="src">Exterieur</figcaption></figure>';
   if(c.interieur_foto) photos+='<figure style="margin:0"><img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy"><figcaption class="src">Interieur</figcaption></figure>';
+  else photos+='<figure style="margin:0"><div class="inset missing" style="position:static;width:100%;max-width:none;aspect-ratio:16/9"><span>Interieurfoto onbekend</span></div><figcaption class="src">Interieur</figcaption></figure>';
   photos+='</div>';
   document.getElementById("detailBody").innerHTML='<button type="button" id="closeDetail" style="float:right">Sluiten</button>'+
     '<div class="brand">'+esc(c.merk)+'</div><h2>'+esc(c.model)+'</h2>'+photos+
@@ -476,6 +482,13 @@ function openDetail(id){
     linkBtns(c);
   document.getElementById("detail").showModal();
   document.getElementById("closeDetail").onclick=function(){document.getElementById("detail").close()};
+}
+function openZoom(id){
+  var c=carById(id); if(!c||!c.interieur_foto) return;
+  document.getElementById("zoomImg").src=c.interieur_foto;
+  document.getElementById("zoomImg").alt="Interieur van "+c.merk+" "+c.model;
+  document.getElementById("zoomCap").textContent=c.merk+" "+c.model+" · Interieur";
+  document.getElementById("zoom").showModal();
 }
 function setDrawer(open){
   document.getElementById("filters").classList.toggle("open", open);
@@ -515,8 +528,8 @@ function bind(){
   document.getElementById("out").addEventListener("click",function(e){
     var fav=e.target.closest("[data-fav]");
     if(fav){var id=String(fav.getAttribute("data-fav")); if(FAV.has(id)) FAV.delete(id); else FAV.add(id); saveFavs(); updFavBtn(); render(); return}
-    var ph=e.target.closest("[data-photo]");
-    if(ph){PHOTO[ph.getAttribute("data-id")]=ph.getAttribute("data-photo"); render(); return}
+    var zoom=e.target.closest("[data-enlarge]");
+    if(zoom){openZoom(zoom.getAttribute("data-enlarge")); return}
     var d=e.target.closest("[data-detail]");
     if(d) openDetail(d.getAttribute("data-detail"));
   });
@@ -538,6 +551,8 @@ function bind(){
     if(i===""){showMsg("Kies eerst een opgeslagen zoekopdracht."); return}
     SAVED.splice(+i,1); saveSearches(); refreshSavedList(); showMsg("Zoekopdracht verwijderd.");
   });
+  document.getElementById("closeZoom").addEventListener("click",function(){document.getElementById("zoom").close()});
+  document.getElementById("zoom").addEventListener("click",function(e){if(e.target.id==="zoom") document.getElementById("zoom").close()});
   window.addEventListener("hashchange",function(){var st=stateFromHash(); if(st){applyState(st); render()}});
 }
 function footer(){
