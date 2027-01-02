@@ -7,6 +7,8 @@ Haalt opnieuw op:
   3. RDW Open Data: m9d7-ebf2 (gekentekende voertuigen, personenauto's vanaf 2023) en
      8ys7-d773 (brandstof; elektrisch) -> nominaal continu maximumvermogen
 Daarna: build_data.py -> ../data.json, ev_data.json, ev_data.csv; foto's -> ../img/<id>.webp
+Interieurfoto's komen uit interior_picks.json (galerijmap -> gecontroleerd framenummer) en worden
+../img/<id>_int.webp. Ontbreekt een gecontroleerd interieur, dan blijft de foto weg.
 
 Gebruik (vanuit deze map, ev-overzicht/_build):
   python3 update.py              # alles opnieuw ophalen en bouwen
@@ -139,6 +141,45 @@ def fetch_rdw():
     pickle.dump(recs, open('rdw/bev_recs.pkl', 'wb'))
     print('  %d elektrische personenauto-registraties' % len(recs))
 
+def gallery_folder(html):
+    m = re.search(r'/img/auto/([^/"\']+)/', html or '')
+    return m.group(1) if m else None
+
+def fetch_interiors():
+    """Downloadt alleen framenummers die in interior_picks.json als interieur zijn vastgelegd."""
+    picks_path = 'interior_picks.json'
+    if not os.path.exists(picks_path):
+        print('  interior_picks.json ontbreekt; interieurfoto\'s overgeslagen')
+        return
+    picks = json.load(open(picks_path))
+    os.makedirs('img_int', exist_ok=True)
+    n = 0
+    for d in json.load(open('evdb_details.json')):
+        hp = 'raw/det/%s.html' % d['id']
+        if not os.path.exists(hp):
+            continue
+        folder = gallery_folder(open(hp, encoding='utf-8', errors='ignore').read())
+        frame = picks.get(folder) if folder else None
+        if not frame:
+            continue
+        dst = 'img_int/%s.jpg' % d['id']
+        if os.path.exists(dst) and os.path.getsize(dst) > 8000:
+            n += 1
+            continue
+        urls = [
+            'https://ev-database.org/img/auto/%s/%s-%02d@2x.jpg' % (folder, folder, int(frame)),
+            'https://ev-database.org/img/auto/%s/%s-%02d.jpg' % (folder, folder, int(frame)),
+        ]
+        got = False
+        for url in urls:
+            if get(url, dst):
+                got = True
+                break
+        if got:
+            n += 1
+        time.sleep(0.2)
+    print('  interieurfoto\'s beschikbaar voor %d uitvoeringen' % n)
+
 def make_images():
     from PIL import Image
     os.makedirs(os.path.join(SITE, 'img'), exist_ok=True)
@@ -151,6 +192,17 @@ def make_images():
             im.save(os.path.join(SITE, 'img', '%s.webp' % d['id']), 'WEBP', quality=78, method=6)
         except Exception as e:
             print('  foto mislukt', d['id'], e)
+    for d in json.load(open('evdb_details.json')):
+        src = 'img_int/%s.jpg' % d['id']
+        dest = os.path.join(SITE, 'img', '%s_int.webp' % d['id'])
+        if not os.path.exists(src):
+            # Houd een al gepubliceerde interieurfoto als de bron-jpg niet in de cache staat.
+            continue
+        try:
+            im = Image.open(src).convert('RGB').resize((960, 540), Image.LANCZOS)
+            im.save(dest, 'WEBP', quality=76, method=6)
+        except Exception as e:
+            print('  interieurfoto mislukt', d['id'], e)
 
 def report():
     sys.path.insert(0, BASE)
@@ -180,6 +232,8 @@ if __name__ == '__main__':
         meta['evdb_date'] = ds
         if '--skip-rdw' not in args: meta['rdw_date'] = ds
         json.dump(meta, open('sources_meta.json', 'w'), ensure_ascii=False)
+    if os.path.exists('evdb_details.json'):
+        fetch_interiors()
     make_images()
     subprocess.check_call([sys.executable, 'build_data.py'])
     report()

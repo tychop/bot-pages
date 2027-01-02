@@ -6,30 +6,36 @@
 <title>Elektrische auto's Nederland 2027</title>
 <meta name="description" content="Overzicht van elektrische personenauto's die in 2027 nieuw te koop zijn in Nederland, met prijs, WLTP-actieradius, piekvermogen en nominaal vermogen.">
 <style>
-:root{--bg:#f5f6f8;--paper:#fff;--ink:#111418;--ink2:#4b5563;--ink3:#7a8391;--line:#e3e6ea;--accent:#0b5fff;--accent-soft:#e8f0ff;--warn:#8a5a00;--warn-soft:#fff4dc;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--paper:#161a21;--ink:#eef1f5;--ink2:#b3bcc8;--ink3:#8a94a3;--line:#262c36;--accent:#5b8cff;--accent-soft:#1b2740;--warn:#f0c36b;--warn-soft:#3a2e14;--shadow:none}}
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#111418;--ink2:#4b5563;--ink3:#7a8391;--line:#e3e6ea;--accent:#0b5fff;--accent-soft:#e8f0ff;--warn:#8a5a00;--warn-soft:#fff4dc;--fav:#c2185b;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--paper:#161a21;--ink:#eef1f5;--ink2:#b3bcc8;--ink3:#8a94a3;--line:#262c36;--accent:#5b8cff;--accent-soft:#1b2740;--warn:#f0c36b;--warn-soft:#3a2e14;--fav:#ff6b9d;--shadow:none}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--accent)}
-header.top{padding:28px 24px 8px;max-width:1600px;margin:0 auto}
-h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
-.sub{color:var(--ink2);margin:0;max-width:900px}
-.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;max-width:1600px;margin:0 auto;padding:16px 24px 48px}
-aside{position:sticky;top:12px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-height:calc(100vh - 24px);overflow:auto}
-aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:18px 0 8px}
-aside h2:first-child{margin-top:0}
+header.top{padding:22px 24px 4px;max-width:1600px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin:0;max-width:980px}
+.quick{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.quick-in{max-width:1600px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.quick .grow{flex:1 1 240px;min-width:180px}
+.quick input[type=search]{width:100%}
+.chips{max-width:1600px;margin:0 auto;padding:0 24px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:0;cursor:pointer}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;max-width:1600px;margin:0 auto;padding:16px 24px 48px}
+aside{position:sticky;top:64px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-height:calc(100vh - 80px);overflow:auto}
+aside h2,.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:16px 0 8px}
+aside h2:first-child,.panel h2:first-child{margin-top:0}
 label.f{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
-input[type=search],input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=search],input[type=text],input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rng{margin-bottom:12px}
 .rng .vals{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:2px}
 input[type=range]{width:100%;accent-color:var(--accent);margin:0}
-.checks{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.checks{display:flex;flex-direction:column;gap:4px;max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .checks label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
 .checks .cnt{margin-left:auto;color:var(--ink3);font-size:12px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0;cursor:pointer}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 12px}
-button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.on,button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .toolbar .left,.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .count{color:var(--ink2)}
@@ -41,9 +47,14 @@ button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 .badge{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#111}
 .badge.verw{background:#fff4dc;color:#7a4d00}
+.favbtn{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#9aa3af;font-size:18px;line-height:1;padding:0}
+.favbtn.on{color:var(--fav)}
+.phacts{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.phacts button{padding:4px 8px;font-size:12px;background:rgba(255,255,255,.92);color:#111}
 .card .body{padding:14px 16px 16px}
 .brand{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
 .card h3{margin:2px 0 10px;font-size:18px;line-height:1.25}
+.card h3 button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .spec{background:var(--bg);border-radius:10px;padding:7px 10px}
 .spec .k{font-size:11.5px;color:var(--ink3)}
@@ -52,6 +63,8 @@ button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .src{font-size:11px;color:var(--ink3)}
 .src a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--ink3)}.spec .src{display:block;margin-top:1px}
 .note{font-size:12px;color:var(--ink2);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink);background:var(--bg)}
 .tablewrap{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
@@ -64,7 +77,26 @@ td.nw{white-space:normal;min-width:150px}td .unk{color:var(--ink3);font-style:it
 footer{max-width:1600px;margin:0 auto;padding:0 24px 40px;color:var(--ink2);font-size:13.5px}
 footer h2{font-size:16px;color:var(--ink)}
 .empty{padding:40px;text-align:center;color:var(--ink2);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius)}
-@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
+.saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved select{width:auto;min-width:160px}
+.msg{font-size:13px;color:var(--warn)}
+.filters-btn{display:none}
+.drawer-bg{display:none}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;max-width:860px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:16px}
+.dlg .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--bg)}
+.dlg h2{margin:10px 0 4px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside{display:none}
+  .filters-btn{display:inline-flex}
+  .drawer-bg.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
+  aside.open{display:block;position:fixed;z-index:31;top:0;left:0;bottom:0;width:min(360px,92vw);max-height:none;border-radius:0;overflow:auto}
+  .dlg .photos{grid-template-columns:1fr}
+  header.top, .quick-in, .chips, .layout, footer{padding-left:14px;padding-right:14px}
+}
 </style>
 </head>
 <body>
@@ -72,21 +104,41 @@ footer h2{font-size:16px;color:var(--ink)}
   <h1>Elektrische auto's in Nederland · 2027</h1>
   <p class="sub" id="sub">Nieuwe elektrische personenauto's die nu bestelbaar zijn of in 2027 op de Nederlandse markt komen. Per uitvoering: vanafprijs, WLTP-actieradius, piekvermogen en nominaal (continu) vermogen uit de RDW-registratie.</p>
 </header>
+<div class="quick">
+  <div class="quick-in">
+    <button class="filters-btn" id="openFilters" type="button">Filters</button>
+    <div class="grow"><input type="search" id="q" placeholder="Zoek op merk, model, carrosserie, aandrijving, batterij…"></div>
+    <div class="seg" id="statusSeg"><button data-s="alle" class="on">Alle</button><button data-s="bestelbaar">Nu bestelbaar</button><button data-s="verwacht">Verwacht</button></div>
+    <button type="button" id="favFilter">Alleen favorieten (0)</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="drawer-bg" id="drawerBg"></div>
 <div class="layout">
 <aside id="filters">
-  <h2>Zoeken</h2>
-  <input type="search" id="q" placeholder="Merk of model…">
-  <h2>Status</h2>
-  <div class="seg" id="statusSeg"><button data-s="alle" class="on">Alle</button><button data-s="bestelbaar">Nu bestelbaar</button><button data-s="verwacht">Verwacht</button></div>
+  <h2>Filters</h2>
+  <p class="note" style="margin-top:0">Prijs, actieradius en vermogen staan hieronder. Merk en land kun je daarna aanvinken.</p>
+  <h2>Bereik</h2>
+  <div id="ranges"></div>
+  <label class="chk"><input type="checkbox" id="inclUnk" checked> Auto's met 'onbekend' meenemen bij filteren</label>
   <h2>Merk</h2>
   <input type="search" id="merkq" placeholder="Merk zoeken…" style="margin-bottom:6px">
   <div class="checks" id="merken"></div>
   <h2>Land van herkomst (merk)</h2>
   <div class="checks" id="landen"></div>
-  <h2>Bereik</h2>
-  <div id="ranges"></div>
-  <label class="chk"><input type="checkbox" id="inclUnk" checked> Auto's met 'onbekend' meenemen bij filteren</label>
-  <button id="reset" style="width:100%;margin-top:8px">Filters wissen</button>
+  <h2>Opgeslagen zoekopdrachten</h2>
+  <div class="saved">
+    <input type="text" id="saveName" placeholder="Naam, bijv. Tesla tot €50.000" maxlength="60">
+    <button type="button" id="saveBtn" class="primary">Opslaan</button>
+  </div>
+  <div class="saved" style="margin-top:8px">
+    <select id="savedList"><option value="">Kies een opgeslagen zoekopdracht…</option></select>
+    <button type="button" id="loadBtn">Herstellen</button>
+    <button type="button" id="delBtn">Verwijderen</button>
+  </div>
+  <p class="msg" id="saveMsg" hidden></p>
+  <button id="reset" style="width:100%;margin-top:12px">Filters wissen</button>
+  <button type="button" id="closeFilters" class="filters-btn" style="width:100%;margin-top:8px">Filters sluiten</button>
 </aside>
 <main>
   <div class="toolbar">
@@ -111,12 +163,15 @@ footer h2{font-size:16px;color:var(--ink)}
 </main>
 </div>
 <footer id="foot"></footer>
+<dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
 <script>
 (function(){
 "use strict";
-var DATA=null, CARS=[];
-var S={q:"",merkq:"",status:"alle",merken:new Set(),landen:new Set(),inclUnk:true,sort:"merk",view:"kaarten",
+var DATA=null, CARS=[], FAV=new Set(), SAVED=[], PHOTO={};
+var FAV_KEY="evz_favorites", SAVE_KEY="evz_saved_searches";
+var S={q:"",merkq:"",status:"alle",merken:new Set(),landen:new Set(),inclUnk:true,onlyFavs:false,sort:"merk",view:"kaarten",
   r:{prijs:[null,null],wltp:[null,null],piek:[null,null],nom:[null,null]}, tsort:null};
+var applying=false;
 var FIELDS=[
  {k:"prijs",label:"Vanafprijs",step:1000,get:function(c){return c.prijs},fmt:function(v){return euro(v)}},
  {k:"wltp",label:"WLTP-actieradius",step:10,get:function(c){return c.wltp_max},fmt:function(v){return v+" km"}},
@@ -132,6 +187,112 @@ function wltpTxt(c){if(c.wltp_max==null)return"onbekend";return c.wltp_min!=null
 function piekTxt(c){return c.piek_kw==null?"onbekend":num(c.piek_kw)+" kW"+(c.piek_pk?" ("+c.piek_pk+" pk)":"")}
 function nomTxt(c){if(c.nominaal_bereik)return num(c.nominaal_min)+"–"+num(c.nominaal_max)+" kW";return c.nominaal_kw==null?"onbekend":num(c.nominaal_kw)+" kW"}
 function nomKnown(c){return c.nominaal_kw!=null||c.nominaal_bereik}
+function fotoOf(c){return (c.foto||"").replace(/\.jpg$/, ".webp")}
+function showMsg(t){var el=document.getElementById("saveMsg"); if(!t){el.hidden=true;el.textContent="";return} el.hidden=false; el.textContent=t}
+
+function loadStore(){
+  try{
+    var f=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");
+    if(Array.isArray(f)) FAV=new Set(f.map(String));
+  }catch(e){FAV=new Set()}
+  try{
+    var s=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]");
+    SAVED=Array.isArray(s)?s:[];
+  }catch(e){SAVED=[]}
+}
+function saveFavs(){
+  try{localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(FAV))); showMsg("")}
+  catch(e){showMsg("Favorieten konden niet worden bewaard in de browseropslag.")}
+}
+function saveSearches(){
+  try{localStorage.setItem(SAVE_KEY, JSON.stringify(SAVED)); showMsg(""); return true}
+  catch(e){showMsg("De zoekopdracht kon niet worden bewaard: de browseropslag is vol of geblokkeerd."); return false}
+}
+function snapshot(){
+  return {q:S.q,status:S.status,merken:Array.from(S.merken),landen:Array.from(S.landen),inclUnk:S.inclUnk,onlyFavs:S.onlyFavs,sort:S.sort,view:S.view,
+    r:{prijs:S.r.prijs.slice(),wltp:S.r.wltp.slice(),piek:S.r.piek.slice(),nom:S.r.nom.slice()}, tsort:S.tsort?{k:S.tsort.k,dir:S.tsort.dir}:null};
+}
+function applyState(st){
+  if(!st) return;
+  applying=true;
+  S.q=st.q||""; S.status=st.status||"alle"; S.inclUnk=st.inclUnk!==false; S.onlyFavs=!!st.onlyFavs;
+  S.sort=st.sort||"merk"; S.view=st.view==="tabel"?"tabel":"kaarten";
+  S.merken=new Set(st.merken||[]); S.landen=new Set(st.landen||[]);
+  S.tsort=st.tsort&&st.tsort.k?{k:st.tsort.k,dir:st.tsort.dir===-1?-1:1}:null;
+  FIELDS.forEach(function(f){
+    var r=st.r&&st.r[f.k];
+    if(r&&r.length===2&&r[0]!=null&&r[1]!=null){
+      S.r[f.k]=[Math.max(f.mn, Math.min(+r[0], f.mx)), Math.max(f.mn, Math.min(+r[1], f.mx))];
+      if(S.r[f.k][0]>S.r[f.k][1]) S.r[f.k]=[f.mn,f.mx];
+    } else S.r[f.k]=[f.mn,f.mx];
+  });
+  syncUi();
+  applying=false;
+}
+function syncUi(){
+  document.getElementById("q").value=S.q;
+  document.getElementById("inclUnk").checked=S.inclUnk;
+  document.getElementById("sort").value=S.sort;
+  document.querySelectorAll("#statusSeg button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-s")===S.status)});
+  document.querySelectorAll("#viewSeg button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")===S.view)});
+  document.querySelectorAll("#merken input[data-merk]").forEach(function(x){x.checked=S.merken.has(x.getAttribute("data-merk"))});
+  document.querySelectorAll("#landen input[data-land]").forEach(function(x){x.checked=S.landen.has(x.getAttribute("data-land"))});
+  FIELDS.forEach(function(f){
+    document.getElementById(f.k+"_lo").value=S.r[f.k][0];
+    document.getElementById(f.k+"_hi").value=S.r[f.k][1];
+  });
+  updRangeLabels();
+  updFavBtn();
+}
+function updFavBtn(){
+  var b=document.getElementById("favFilter");
+  b.textContent="Alleen favorieten ("+FAV.size+")";
+  b.classList.toggle("on", S.onlyFavs);
+  b.setAttribute("aria-pressed", S.onlyFavs?"true":"false");
+}
+function refreshSavedList(){
+  var sel=document.getElementById("savedList");
+  sel.innerHTML='<option value="">Kies een opgeslagen zoekopdracht…</option>'+SAVED.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join("");
+}
+function hashFromState(){
+  var p=new URLSearchParams();
+  if(S.q) p.set("q", S.q);
+  if(S.status!=="alle") p.set("status", S.status);
+  if(S.merken.size) p.set("merken", Array.from(S.merken).join("|"));
+  if(S.landen.size) p.set("landen", Array.from(S.landen).join("|"));
+  if(!S.inclUnk) p.set("unk","0");
+  if(S.onlyFavs) p.set("fav","1");
+  if(S.sort!=="merk") p.set("sort", S.sort);
+  if(S.view!=="kaarten") p.set("view", S.view);
+  FIELDS.forEach(function(f){
+    if(S.r[f.k][0]!==f.mn || S.r[f.k][1]!==f.mx) p.set(f.k, S.r[f.k][0]+"-"+S.r[f.k][1]);
+  });
+  if(S.tsort) p.set("tsort", S.tsort.k+":"+S.tsort.dir);
+  var h=p.toString();
+  var next=h?("#"+h):"";
+  if(location.hash!==next) history.replaceState(null,"", location.pathname+location.search+next);
+}
+function stateFromHash(){
+  var raw=location.hash.replace(/^#/,"");
+  if(!raw) return null;
+  var p=new URLSearchParams(raw);
+  var st=snapshot();
+  if(p.has("q")) st.q=p.get("q");
+  if(p.has("status")) st.status=p.get("status");
+  if(p.has("merken")) st.merken=p.get("merken").split("|").filter(Boolean);
+  if(p.has("landen")) st.landen=p.get("landen").split("|").filter(Boolean);
+  if(p.get("unk")==="0") st.inclUnk=false;
+  if(p.get("fav")==="1") st.onlyFavs=true;
+  if(p.has("sort")) st.sort=p.get("sort");
+  if(p.has("view")) st.view=p.get("view");
+  FIELDS.forEach(function(f){
+    if(!p.has(f.k)) return;
+    var parts=p.get(f.k).split("-");
+    if(parts.length===2) st.r[f.k]=[+parts[0], +parts[1]];
+  });
+  if(p.has("tsort")){var t=p.get("tsort").split(":"); st.tsort={k:t[0], dir:t[1]==="-1"?-1:1}}
+  return st;
+}
 
 function buildFilters(){
   var mc={},lc={};
@@ -157,7 +318,7 @@ function buildFilters(){
       document.getElementById(f.k+"_"+side).addEventListener("input",function(e){
         var v=+e.target.value, r=S.r[f.k];
         if(side==="lo"){r[0]=Math.min(v,r[1]);e.target.value=r[0]}else{r[1]=Math.max(v,r[0]);e.target.value=r[1]}
-        updRangeLabels();render();
+        updRangeLabels(); changed();
       });
     });
   });
@@ -165,9 +326,28 @@ function buildFilters(){
 }
 function updRangeLabels(){FIELDS.forEach(function(f){document.getElementById(f.k+"_loT").textContent=f.fmt(S.r[f.k][0]);document.getElementById(f.k+"_hiT").textContent=f.fmt(S.r[f.k][1])})}
 
+function normSearch(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function haystack(c){
+  return " "+normSearch([c.merk,c.model,c.carrosserie,c.aandrijving,c.batterij,c.status,c.status_label,c.land,c.land_notitie,c.nominaal_notitie,c.verwacht_maand].filter(Boolean).join(" "))+" ";
+}
+function termHit(hay, term){
+  var from=0, needle=" "+term;
+  while(true){
+    var i=hay.indexOf(needle, from);
+    if(i<0) return false;
+    var after=hay.charAt(i+needle.length);
+    if(!/^\d+$/.test(term) || after===" ") return true;
+    from=i+1;
+  }
+}
 function passes(c){
-  var q=S.q.trim().toLowerCase();
-  if(q && (c.merk+" "+c.model).toLowerCase().indexOf(q)<0) return false;
+  var q=normSearch(S.q);
+  if(q){
+    var hay=haystack(c);
+    var terms=q.split(/\s+/).filter(Boolean);
+    for(var t=0;t<terms.length;t++){ if(!termHit(hay, terms[t])) return false; }
+  }
+  if(S.onlyFavs && !FAV.has(String(c.id))) return false;
   if(S.status!=="alle" && c.status!==S.status) return false;
   if(S.merken.size && !S.merken.has(c.merk)) return false;
   if(S.landen.size && !S.landen.has(c.land)) return false;
@@ -175,7 +355,7 @@ function passes(c){
     var f=FIELDS[i], r=S.r[f.k];
     if(r[0]===f.mn && r[1]===f.mx) continue;
     var v=f.get(c);
-    if(f.k==="nom" && c.nominaal_bereik){ // bereik: overlap telt
+    if(f.k==="nom" && c.nominaal_bereik){
       if(c.nominaal_max<r[0]||c.nominaal_min>r[1]) return false; continue;
     }
     if(f.k==="wltp" && c.wltp_max!=null && c.wltp_min!=null){ if(c.wltp_max<r[0]||c.wltp_min>r[1]) return false; continue; }
@@ -202,65 +382,163 @@ function sorted(list){
     if(k==="land"){return a.land.localeCompare(b.land,"nl")*dir}
     var va=sortVal(a,k), vb=sortVal(b,k);
     if(va==null&&vb==null)return 0;
-    if(va==null)return 1; if(vb==null)return -1; // onbekend altijd onderaan
+    if(va==null)return 1; if(vb==null)return -1;
     return (va-vb)*dir;
   });
   return arr;
 }
 function nomTitle(c){var t=[];if(c.nominaal_rdw)t.push(c.nominaal_rdw);if(c.nominaal_notitie)t.push(c.nominaal_notitie);return t.join(". ")}
+function linkBtns(c){
+  var L=c.links||{}, h="";
+  if(L.model_url) h+='<a href="'+esc(L.model_url)+'" target="_blank" rel="noopener">Modelpagina</a>';
+  if(L.configurator_url) h+='<a href="'+esc(L.configurator_url)+'" target="_blank" rel="noopener">Configurator</a>';
+  return h?'<div class="links">'+h+'</div>':"";
+}
+function photoSrc(c){
+  var mode=PHOTO[c.id]||"ext";
+  if(mode==="int" && c.interieur_foto) return c.interieur_foto;
+  return fotoOf(c);
+}
 function card(c){
-  var b=c.bronnen;
+  var b=c.bronnen, fav=FAV.has(String(c.id));
   function spec(k,v,unk,src,title){return '<div class="spec"'+(title?' title="'+esc(title)+'"':'')+'><div class="k">'+k+'</div><div class="v'+(unk?' unk':'')+'">'+esc(v)+'</div>'+src+'</div>'}
-  return '<article class="card"><div class="ph"><img src="'+esc(c.foto)+'" alt="'+esc(c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span></div>'+
+  var acts="";
+  if(c.interieur_foto){
+    var mode=PHOTO[c.id]||"ext";
+    acts='<div class="phacts"><button type="button" data-photo="ext" data-id="'+esc(c.id)+'" class="'+(mode==="ext"?"on":"")+'">Exterieur</button><button type="button" data-photo="int" data-id="'+esc(c.id)+'" class="'+(mode==="int"?"on":"")+'">Interieur</button></div>';
+  }
+  return '<article class="card" data-id="'+esc(c.id)+'"><div class="ph"><img src="'+esc(photoSrc(c))+'" alt="'+esc(c.merk+" "+c.model)+'" loading="lazy" width="960" height="540"><span class="badge'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span>'+
+   '<button type="button" class="favbtn'+(fav?" on":"")+'" data-fav="'+esc(c.id)+'" aria-label="'+(fav?"Verwijder uit favorieten":"Voeg toe aan favorieten")+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button>'+acts+'</div>'+
    '<div class="body"><div class="brand"><span title="'+esc(c.land_notitie||("Merk uit "+c.land))+'">'+esc(c.vlag||"")+" "+esc(c.land||"")+'</span><span>·</span><span>'+esc(c.merk)+'</span></div>'+
-   '<h3>'+esc(c.model)+'</h3><div class="specs">'+
+   '<h3><button type="button" data-detail="'+esc(c.id)+'">'+esc(c.model)+'</button></h3><div class="specs">'+
    spec("Vanafprijs",prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EV Database'),"Consumentenadviesprijs vanaf, volgens EV Database NL")+
    spec("WLTP-actieradius",wltpTxt(c),c.wltp_max==null,srcLink(b.wltp,'EV Database'),c.wltp_min!==c.wltp_max?"Bereik van laagste tot hoogste WLTP-waarde (afhankelijk van o.a. velgmaat)":"")+
    spec("Piekvermogen",piekTxt(c),c.piek_kw==null,srcLink(b.piek,'EV Database'),"Totaal vermogen volgens EV Database NL")+
    spec("Nominaal vermogen",nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(c.nominaal_notitie||'')+'">geen RDW-koppeling</span>',nomTitle(c))+
-   '</div>'+(c.nominaal_bereik&&c.nominaal_notitie?'<div class="note">'+esc(c.nominaal_notitie)+'</div>':'')+
+   '</div>'+(c.carrosserie||c.aandrijving?'<div class="note">'+esc([c.carrosserie,c.aandrijving,c.batterij].filter(Boolean).join(" · "))+'</div>':'')+
+   (c.nominaal_bereik&&c.nominaal_notitie?'<div class="note">'+esc(c.nominaal_notitie)+'</div>':'')+
    (c.land_notitie?'<div class="note">'+esc(c.land_notitie)+'</div>':'')+
+   linkBtns(c)+
    '</div></article>';
 }
-var TCOLS=[["foto",""],["merk","Merk / model"],["status","Status"],["prijs","Vanafprijs"],["wltp","WLTP"],["piek","Piekvermogen"],["nom","Nominaal vermogen"]];
+var TCOLS=[["fav",""],["foto",""],["merk","Merk / model"],["status","Status"],["prijs","Vanafprijs"],["wltp","WLTP"],["piek","Piekvermogen"],["nom","Nominaal vermogen"],["links","Links"]];
 function table(list){
   var h='<div class="tablewrap"><table><thead><tr>'+TCOLS.map(function(t){var arrow=S.tsort&&S.tsort.k===t[0]?(S.tsort.dir===1?" ▲":" ▼"):"";var cls=["prijs","wltp","piek","nom"].indexOf(t[0])>=0?' class="num"':"";return '<th data-k="'+t[0]+'"'+cls+'>'+t[1]+arrow+'</th>'}).join("")+'</tr></thead><tbody>';
   h+=list.map(function(c){
-    var b=c.bronnen;
-    function td(v,unk,src,title){return '<td class="num'+(unk?'':'')+'"'+(title?' title="'+esc(title)+'"':'')+'>'+(unk?'<span class="unk">onbekend</span>':esc(v))+(src?'<br>'+src:'')+'</td>'}
-    return '<tr><td><img src="'+esc(c.foto)+'" alt="" loading="lazy"></td><td class="nw"><b>'+esc(c.merk)+'</b><br>'+esc(c.model)+'<br><span class="src" title="'+esc(c.land_notitie||'')+'">'+esc(c.vlag||'')+' '+esc(c.land||'')+'</span></td>'+
-     
+    var b=c.bronnen, fav=FAV.has(String(c.id));
+    function td(v,unk,src,title){return '<td class="num"'+(title?' title="'+esc(title)+'"':'')+'>'+(unk?'<span class="unk">onbekend</span>':esc(v))+(src?'<br>'+src:'')+'</td>'}
+    var thumbs='<img src="'+esc(fotoOf(c))+'" alt="" loading="lazy">';
+    if(c.interieur_foto) thumbs+='<img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy" style="margin-top:4px">';
+    return '<tr><td><button type="button" class="favbtn'+(fav?" on":"")+'" style="position:static;background:transparent" data-fav="'+esc(c.id)+'" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"♥":"♡")+'</button></td>'+
+     '<td>'+thumbs+'</td><td class="nw"><button type="button" data-detail="'+esc(c.id)+'" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left"><b>'+esc(c.merk)+'</b><br>'+esc(c.model)+'</button><br><span class="src" title="'+esc(c.land_notitie||'')+'">'+esc(c.vlag||'')+' '+esc(c.land||'')+'</span></td>'+
      '<td><span class="pill'+(c.status==="verwacht"?" verw":"")+'">'+esc(c.status_label)+'</span></td>'+
      td(prijsTxt(c),c.prijs==null,srcLink(b.prijs,'EVDB'))+td(wltpTxt(c),c.wltp_max==null,srcLink(b.wltp,'EVDB'))+td(piekTxt(c),c.piek_kw==null,srcLink(b.piek,'EVDB'))+
-     td(nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(c.nominaal_notitie||'')+'">geen RDW-koppeling</span>',nomTitle(c))+'</tr>';
+     td(nomTxt(c),!nomKnown(c),nomKnown(c)?srcLink(b.nominaal,'RDW'):'<span class="src" title="'+esc(c.nominaal_notitie||'')+'">geen RDW-koppeling</span>',nomTitle(c))+
+     '<td>'+(linkBtns(c)||'<span class="unk">—</span>')+'</td></tr>';
   }).join("");
   return h+'</tbody></table></div>';
 }
+function chips(){
+  var bits=[];
+  if(S.q) bits.push(["q","Zoek: "+S.q]);
+  if(S.status!=="alle") bits.push(["status", S.status==="bestelbaar"?"Nu bestelbaar":"Verwacht"]);
+  if(S.onlyFavs) bits.push(["fav","Alleen favorieten"]);
+  S.merken.forEach(function(m){bits.push(["merk:"+m, m])});
+  S.landen.forEach(function(l){bits.push(["land:"+l, l])});
+  FIELDS.forEach(function(f){
+    if(S.r[f.k][0]!==f.mn || S.r[f.k][1]!==f.mx) bits.push([f.k, f.label+": "+f.fmt(S.r[f.k][0])+" – "+f.fmt(S.r[f.k][1])]);
+  });
+  if(!S.inclUnk) bits.push(["unk","Zonder onbekend"]);
+  document.getElementById("chips").innerHTML=bits.map(function(b){return '<button type="button" class="chip" data-chip="'+esc(b[0])+'">'+esc(b[1])+' ×</button>'}).join("");
+  var n=bits.length;
+  document.getElementById("openFilters").textContent=n?("Filters ("+n+")"):"Filters";
+}
 function render(){
   var list=sorted(CARS.filter(passes));
-  document.getElementById("count").textContent=list.length+" van "+CARS.length+" uitvoeringen";
+  document.getElementById("count").textContent=list.length+" van "+CARS.length+" uitvoeringen · "+FAV.size+" favoriet"+(FAV.size===1?"":"en");
+  chips();
   var out=document.getElementById("out");
   if(!list.length){out.innerHTML='<div class="empty">Geen auto\'s voldoen aan deze filters.</div>';return}
   out.innerHTML=S.view==="kaarten"?'<div class="cards">'+list.map(card).join("")+'</div>':table(list);
-  if(S.view==="tabel"){out.querySelectorAll("th[data-k]").forEach(function(th){th.addEventListener("click",function(){var k=th.getAttribute("data-k");if(k==="foto")return;if(S.tsort&&S.tsort.k===k)S.tsort.dir=-S.tsort.dir;else S.tsort={k:k,dir:(k==="merk"||k==="land"||k==="status"||k==="prijs")?1:-1};render()})})}
+  if(S.view==="tabel"){out.querySelectorAll("th[data-k]").forEach(function(th){th.addEventListener("click",function(){var k=th.getAttribute("data-k");if(k==="foto"||k==="fav"||k==="links")return;if(S.tsort&&S.tsort.k===k)S.tsort.dir=-S.tsort.dir;else S.tsort={k:k,dir:(k==="merk"||k==="land"||k==="status"||k==="prijs")?1:-1};changed()})})}
+}
+function changed(){ if(!applying) hashFromState(); render(); }
+function carById(id){for(var i=0;i<CARS.length;i++) if(String(CARS[i].id)===String(id)) return CARS[i]; return null}
+function openDetail(id){
+  var c=carById(id); if(!c) return;
+  var photos='<div class="photos"><figure style="margin:0"><img src="'+esc(fotoOf(c))+'" alt="Exterieur"><figcaption class="src">Exterieur</figcaption></figure>';
+  if(c.interieur_foto) photos+='<figure style="margin:0"><img src="'+esc(c.interieur_foto)+'" alt="Interieur" loading="lazy"><figcaption class="src">Interieur</figcaption></figure>';
+  photos+='</div>';
+  document.getElementById("detailBody").innerHTML='<button type="button" id="closeDetail" style="float:right">Sluiten</button>'+
+    '<div class="brand">'+esc(c.merk)+'</div><h2>'+esc(c.model)+'</h2>'+photos+
+    '<p>'+esc([c.status_label,c.carrosserie,c.aandrijving,c.batterij].filter(Boolean).join(" · "))+'</p>'+
+    '<p>Vanafprijs: '+esc(prijsTxt(c))+' · WLTP: '+esc(wltpTxt(c))+' · Piek: '+esc(piekTxt(c))+' · Nominaal: '+esc(nomTxt(c))+'</p>'+
+    linkBtns(c);
+  document.getElementById("detail").showModal();
+  document.getElementById("closeDetail").onclick=function(){document.getElementById("detail").close()};
+}
+function setDrawer(open){
+  document.getElementById("filters").classList.toggle("open", open);
+  document.getElementById("drawerBg").classList.toggle("open", open);
+}
+function resetFilters(){
+  S.q="";S.status="alle";S.merken.clear();S.landen.clear();S.inclUnk=true;S.onlyFavs=false;S.tsort=null;S.sort="merk";
+  FIELDS.forEach(function(f){S.r[f.k]=[f.mn,f.mx]});
+  syncUi(); changed();
 }
 function bind(){
-  document.getElementById("q").addEventListener("input",function(e){S.q=e.target.value;render()});
+  document.getElementById("q").addEventListener("input",function(e){S.q=e.target.value;changed()});
   document.getElementById("merkq").addEventListener("input",function(e){var v=e.target.value.toLowerCase();document.querySelectorAll("#merken label").forEach(function(l){l.style.display=l.getAttribute("data-m").indexOf(v)>=0?"flex":"none"})});
-  document.getElementById("merken").addEventListener("change",function(e){var m=e.target.getAttribute("data-merk");if(!m)return;if(e.target.checked)S.merken.add(m);else S.merken.delete(m);render()});
-  document.getElementById("landen").addEventListener("change",function(e){var m=e.target.getAttribute("data-land");if(!m)return;if(e.target.checked)S.landen.add(m);else S.landen.delete(m);render()});
-  document.getElementById("inclUnk").addEventListener("change",function(e){S.inclUnk=e.target.checked;render()});
-  document.getElementById("sort").addEventListener("change",function(e){S.sort=e.target.value;S.tsort=null;render()});
-  document.querySelectorAll("#statusSeg button").forEach(function(b){b.addEventListener("click",function(){S.status=b.getAttribute("data-s");document.querySelectorAll("#statusSeg button").forEach(function(x){x.classList.toggle("on",x===b)});render()})});
-  document.querySelectorAll("#viewSeg button").forEach(function(b){b.addEventListener("click",function(){S.view=b.getAttribute("data-v");document.querySelectorAll("#viewSeg button").forEach(function(x){x.classList.toggle("on",x===b)});render()})});
-  document.getElementById("reset").addEventListener("click",function(){
-    S.q="";S.status="alle";S.merken.clear();S.landen.clear();S.inclUnk=true;S.tsort=null;
-    document.getElementById("q").value="";document.getElementById("inclUnk").checked=true;
-    document.querySelectorAll("#filters input[type=checkbox][data-merk],#filters input[type=checkbox][data-land]").forEach(function(x){x.checked=false});
-    document.querySelectorAll("#statusSeg button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-s")==="alle")});
-    FIELDS.forEach(function(f){S.r[f.k]=[f.mn,f.mx];document.getElementById(f.k+"_lo").value=f.mn;document.getElementById(f.k+"_hi").value=f.mx});
-    updRangeLabels();render();
+  document.getElementById("merken").addEventListener("change",function(e){var m=e.target.getAttribute("data-merk");if(!m)return;if(e.target.checked)S.merken.add(m);else S.merken.delete(m);changed()});
+  document.getElementById("landen").addEventListener("change",function(e){var m=e.target.getAttribute("data-land");if(!m)return;if(e.target.checked)S.landen.add(m);else S.landen.delete(m);changed()});
+  document.getElementById("inclUnk").addEventListener("change",function(e){S.inclUnk=e.target.checked;changed()});
+  document.getElementById("sort").addEventListener("change",function(e){S.sort=e.target.value;S.tsort=null;changed()});
+  document.querySelectorAll("#statusSeg button").forEach(function(b){b.addEventListener("click",function(){S.status=b.getAttribute("data-s");document.querySelectorAll("#statusSeg button").forEach(function(x){x.classList.toggle("on",x===b)});changed()})});
+  document.querySelectorAll("#viewSeg button").forEach(function(b){b.addEventListener("click",function(){S.view=b.getAttribute("data-v");document.querySelectorAll("#viewSeg button").forEach(function(x){x.classList.toggle("on",x===b)});changed()})});
+  document.getElementById("favFilter").addEventListener("click",function(){S.onlyFavs=!S.onlyFavs;updFavBtn();changed()});
+  document.getElementById("reset").addEventListener("click",resetFilters);
+  document.getElementById("openFilters").addEventListener("click",function(){setDrawer(true)});
+  document.getElementById("closeFilters").addEventListener("click",function(){setDrawer(false)});
+  document.getElementById("drawerBg").addEventListener("click",function(){setDrawer(false)});
+  document.getElementById("chips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-chip]"); if(!b) return;
+    var k=b.getAttribute("data-chip");
+    if(k==="q") S.q="";
+    else if(k==="status") S.status="alle";
+    else if(k==="fav") S.onlyFavs=false;
+    else if(k==="unk") S.inclUnk=true;
+    else if(k.indexOf("merk:")===0) S.merken.delete(k.slice(5));
+    else if(k.indexOf("land:")===0) S.landen.delete(k.slice(5));
+    else { var f=FIELDS.filter(function(x){return x.k===k})[0]; if(f) S.r[f.k]=[f.mn,f.mx]; }
+    syncUi(); changed();
   });
+  document.getElementById("out").addEventListener("click",function(e){
+    var fav=e.target.closest("[data-fav]");
+    if(fav){var id=String(fav.getAttribute("data-fav")); if(FAV.has(id)) FAV.delete(id); else FAV.add(id); saveFavs(); updFavBtn(); render(); return}
+    var ph=e.target.closest("[data-photo]");
+    if(ph){PHOTO[ph.getAttribute("data-id")]=ph.getAttribute("data-photo"); render(); return}
+    var d=e.target.closest("[data-detail]");
+    if(d) openDetail(d.getAttribute("data-detail"));
+  });
+  document.getElementById("saveBtn").addEventListener("click",function(){
+    var name=(document.getElementById("saveName").value||"").trim();
+    if(!name){showMsg("Geef de zoekopdracht eerst een naam."); return}
+    var existing=SAVED.findIndex(function(s){return s.name===name});
+    var item={name:name, state:snapshot(), savedAt:new Date().toISOString()};
+    if(existing>=0) SAVED[existing]=item; else SAVED.push(item);
+    if(saveSearches()){refreshSavedList(); document.getElementById("saveName").value=""; showMsg("Zoekopdracht “"+name+"” is opgeslagen.")}
+  });
+  document.getElementById("loadBtn").addEventListener("click",function(){
+    var i=document.getElementById("savedList").value;
+    if(i===""){showMsg("Kies eerst een opgeslagen zoekopdracht."); return}
+    applyState(SAVED[+i].state); changed(); showMsg("Zoekopdracht hersteld.");
+  });
+  document.getElementById("delBtn").addEventListener("click",function(){
+    var i=document.getElementById("savedList").value;
+    if(i===""){showMsg("Kies eerst een opgeslagen zoekopdracht."); return}
+    SAVED.splice(+i,1); saveSearches(); refreshSavedList(); showMsg("Zoekopdracht verwijderd.");
+  });
+  window.addEventListener("hashchange",function(){var st=stateFromHash(); if(st){applyState(st); render()}});
 }
 function footer(){
   var b=DATA.bronnen;
@@ -270,11 +548,15 @@ function footer(){
    '<li><b>Nominaal vermogen:</b> <a href="'+esc(b.rdw.url)+'" target="_blank" rel="noopener">RDW Open Data</a>, dataset "Gekentekende voertuigen brandstof" (8ys7-d773), veld <i>nominaal_continu_maximumvermogen</i>, gekoppeld via het kenteken aan "Gekentekende voertuigen" (m9d7-ebf2) op merk, handelsbenaming en waar nodig type/variant, en gecontroleerd op piekvermogen. Geraadpleegd '+esc(b.rdw.datum)+'. Als de RDW voor één uitvoering meerdere waarden vermeldt, staat er een bereik. Is de koppeling niet eenduidig of zijn er nog geen registraties, dan staat er "onbekend".</li>'+
    '<li><b>Land van herkomst</b> is het land waar het merk vandaan komt, niet waar de auto gebouwd wordt. Beweeg over de vlag voor een toelichting bij merken met een andere eigenaar.</li>'+
    '<li>"Onbekend" staat bij sorteren altijd onderaan en telt niet als getal bij filteren; met het vinkje links bepaal je of die auto\'s toch zichtbaar blijven.</li>'+
-   '<li>Foto\'s: EV Database NL. Gegevens gegenereerd op '+esc(DATA.gegenereerd)+'.</li></ul>';
+   '<li>Zoeken kijkt naar merk, model, carrosserie, aandrijving, batterij, status, land en toelichtingen. Alle ingevoerde woorden moeten voorkomen, en een woord telt vanaf het begin van een kenmerk (bijvoorbeeld “Model Y” of “84 kWh”).</li>'+
+   '<li>Favorieten en opgeslagen zoekopdrachten blijven in deze browser bewaard (lokale opslag). De huidige filters staan ook in de adresbalk, zodat je een weergave kunt delen.</li>'+
+   '<li>Foto\'s: EV Database NL. Een interieurfoto wordt alleen getoond als die in de galerij als interieur is herkend. Officiële model- en configuratorlinks staan er alleen bij als de Nederlandse pagina bereikbaar is. Gegevens gegenereerd op '+esc(DATA.gegenereerd)+'.</li></ul>';
 }
 fetch("data.json").then(function(r){return r.json()}).then(function(d){
-  DATA=d;CARS=d.autos.map(function(c){c.foto=c.foto.replace(/\.jpg$/, ".webp");return c});
-  buildFilters();bind();footer();render();
+  DATA=d;CARS=d.autos.map(function(c){c.foto=fotoOf(c);return c});
+  loadStore(); buildFilters(); bind(); footer(); refreshSavedList();
+  var st=stateFromHash(); if(st) applyState(st); else syncUi();
+  hashFromState(); render();
 }).catch(function(e){document.getElementById("out").innerHTML='<div class="empty">De gegevens konden niet worden geladen (data.json). Open de pagina via een webserver, niet als lokaal bestand.</div>'});
 })();
 </script>

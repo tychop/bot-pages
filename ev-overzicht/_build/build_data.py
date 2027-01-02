@@ -11,6 +11,36 @@ from landen import LANDEN, LANDNOTITIE
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(BASE, '..'))
 os.chdir(BASE)
+
+def load_link_rules():
+    p = os.path.join(BASE, 'official_links.json')
+    if not os.path.exists(p):
+        return []
+    return json.load(open(p)).get('regels') or []
+
+LINK_RULES = load_link_rules()
+
+def official_links(merk, model):
+    hits = []
+    ml = (model or '').lower()
+    for r in LINK_RULES:
+        if r.get('merk') != merk:
+            continue
+        m = (r.get('match') or '').lower()
+        if not m:
+            continue
+        if ml == m or ml.startswith(m):
+            hits.append(r)
+    if not hits:
+        return None
+    hits.sort(key=lambda r: len(r.get('match') or ''), reverse=True)
+    r = hits[0]
+    out = {}
+    if r.get('model_url'):
+        out['model_url'] = r['model_url']
+    if r.get('configurator_url'):
+        out['configurator_url'] = r['configurator_url']
+    return out or None
 meta = json.load(open('sources_meta.json')) if os.path.exists('sources_meta.json') else {}
 EVDB_DATE = meta.get('evdb_date', '2 januari 2027')
 RDW_DATE = meta.get('rdw_date', '2 januari 2027')
@@ -151,6 +181,8 @@ for d in det:
         nominaal_bereik=bool(nom.get('range')),
         nominaal_notitie=nom.get('note'), nominaal_rdw=nom.get('detail'), nominaal_registraties=nom.get('n'),
         foto=f"img/{cid}.jpg",
+        interieur_foto=(f"img/{cid}_int.webp" if os.path.exists(os.path.join(SITE, 'img', f'{cid}_int.webp')) else None),
+        links=official_links(d['brand'], d['model']),
         evdb_url=url,
         bronnen=dict(
             prijs=src_evdb if price else None,

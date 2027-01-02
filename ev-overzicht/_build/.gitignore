@@ -4,6 +4,7 @@ raw/
 rdw/
 img_2x/
 img_large/
+img_int/
 *.pkl
 *.csv
 evdb_list.json
